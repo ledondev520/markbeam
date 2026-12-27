@@ -159,19 +159,22 @@
             last one.</li>
         </ol>
         <p>
-          Long documents take longer. On one laptop, 18 pages took about 3 seconds, 35 pages about
-          5 and 69 pages about 20. Your own computer does the work, so its speed decides the time.
+          Long documents take longer. In a test on 27 December 2026, 13 pages took about 2 seconds,
+          26 pages about 5 and 52 pages about 13. That was Chrome 159 on a desktop computer with an
+          AMD Ryzen 5 3600 processor, using plain text with small tables. You can repeat it with <a
+          href="https://github.com/sharjeelfaiq/markbeam/blob/main/scripts/time-pdf.mjs">the
+          script</a>. Your own computer does the work, so its speed decides the time.
         </p>
 
         <h2>How do page breaks work when converting Markdown to PDF?</h2>
         <p>
           Markbeam measures every paragraph, table, list and code block, and starts a new page
           when the next one does not fit. A block that fits on one page is never cut. A block
-          taller than a page has to be split.
+          taller than a page has to be split. A heading moves to the next page together with the
+          block under it.
         </p>
         <p>
-          The PDF export has two limits here. A heading can be left as the last line of a page,
-          and there is no marker for forcing a page break. Printing handles both: put
+          The PDF export has no marker for forcing a page break, but printing does: put
           <code>&lt;div style="break-after: page"&gt;&lt;/div&gt;</code> on its own line, press
           <code>Ctrl</code>+<code>P</code> and save as PDF from the print dialog.
         </p>
@@ -187,9 +190,9 @@
           text cannot be selected or searched.
         </p>
         <ul>
-          <li><strong>Links:</strong> entries in a <code>[TOC]</code> list jump to the right page.
-            Other links are drawn but cannot be clicked.</li>
-          <li><strong>Selectable text and working links:</strong> press
+          <li><strong>Links:</strong> web and email links can be clicked, and entries in a
+            <code>[TOC]</code> list jump to the right page.</li>
+          <li><strong>Selectable text:</strong> press
             <code>Ctrl</code>+<code>P</code> and save as PDF from the print dialog instead.</li>
           <li><strong>Custom preview CSS:</strong> left out, because a rule the export cannot read
             would produce a blank file.</li>
@@ -209,7 +212,7 @@
             <tr>
               <th scope="row">PDF</th>
               <td>No</td>
-              <td>Only <code>[TOC]</code> entries</td>
+              <td>Yes</td>
             </tr>
             <tr>
               <th scope="row">Print to PDF, <code>Ctrl</code>+<code>P</code></th>

@@ -12,13 +12,13 @@ Open your document in [the editor](https://markbeam.app/), click *Export* and pi
 2. Click *Export* in the toolbar and pick *PDF* — or press `Ctrl`+`S`, which goes straight there.
 3. The button counts pages as it works; the file downloads when it reaches the last one.
 
-Long documents take longer. On one laptop, 18 pages took about 3 seconds, 35 pages about 5 and 69 pages about 20. Your own computer does the work, so its speed decides the time.
+Long documents take longer. In a test on 27 December 2026, 13 pages took about 2 seconds, 26 pages about 5 and 52 pages about 13. That was Chrome 159 on a desktop computer with an AMD Ryzen 5 3600 processor, using plain text with small tables. You can repeat it with [the script](https://github.com/sharjeelfaiq/markbeam/blob/main/scripts/time-pdf.mjs). Your own computer does the work, so its speed decides the time.
 
 ## How do page breaks work when converting Markdown to PDF?
 
-Markbeam measures every paragraph, table, list and code block, and starts a new page when the next one does not fit. A block that fits on one page is never cut. A block taller than a page has to be split.
+Markbeam measures every paragraph, table, list and code block, and starts a new page when the next one does not fit. A block that fits on one page is never cut. A block taller than a page has to be split. A heading moves to the next page together with the block under it.
 
-The PDF export has two limits here. A heading can be left as the last line of a page, and there is no marker for forcing a page break. Printing handles both: put `<div style="break-after: page"></div>` on its own line, press `Ctrl`+`P` and save as PDF from the print dialog.
+The PDF export has no marker for forcing a page break, but printing does: put `<div style="break-after: page"></div>` on its own line, press `Ctrl`+`P` and save as PDF from the print dialog.
 
 Diagrams are turned into images before the page is drawn, so a wide [Mermaid diagram](https://markbeam.app/mermaid-diagrams) keeps its right-hand side.
 
@@ -26,8 +26,8 @@ Diagrams are turned into images before the page is drawn, so a wide [Mermaid dia
 
 The PDF has A4 pages in light colours at a fixed width, so the same document gives the same pages whatever your theme or window size. Each page is an image, which means its text cannot be selected or searched.
 
-- **Links:** entries in a `[TOC]` list jump to the right page. Other links are drawn but cannot be clicked.
-- **Selectable text and working links:** press `Ctrl`+`P` and save as PDF from the print dialog instead.
+- **Links:** web and email links can be clicked, and entries in a `[TOC]` list jump to the right page.
+- **Selectable text:** press `Ctrl`+`P` and save as PDF from the print dialog instead.
 - **Custom preview CSS:** left out, because a rule the export cannot read would produce a blank file.
 
 ## Other ways out
@@ -38,7 +38,7 @@ What each format keeps
 
 | Format | Text can be selected | Links can be clicked |
 | --- | --- | --- |
-| PDF | No | Only `[TOC]` entries |
+| PDF | No | Yes |
 | Print to PDF, `Ctrl`+`P` | Yes | Yes |
 | [Slides as PDF](https://markbeam.app/markdown-slides) | No | No |
 | HTML file | Yes | Yes |
