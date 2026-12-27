@@ -343,6 +343,11 @@ export const suite = {
           name: 'a contents entry jumps to the page its heading is on',
           pass: targets.length === SECTIONS && wrong.length === 0,
           detail: wrong.join('; ') || `${targets.length} entries`
+        },
+        {
+          name: 'a heading is on the same page as the text under it',
+          pass: missing.length === 0 && stranded.length === 0,
+          detail: stranded.join('; ') || `${SECTIONS} sections`
         }
       ];
     });

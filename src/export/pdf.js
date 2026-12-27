@@ -125,28 +125,39 @@ let rasteriseMermaidDiagrams = async (content) => {
 /*
  * Page boundaries that land between top-level blocks, so a heading, table row or code
  * block is never sliced in half. A block taller than one page is split as a fallback.
+ *
+ * A heading, or several in a row, moves to the next page with the block below it (MB-093). The
+ * exception is a block that fits on a page alone but not together with its heading: keeping
+ * those two together would mean slicing the block, which is the worse of the two.
  */
 let computePageOffsets = (content, pageHeightPx) => {
   const contentTop = content.getBoundingClientRect().top;
   const offsets = [];
   let pageStart = 0;
+  let headingsTop = null;
 
   for (const child of Array.from(content.children)) {
     const rect = child.getBoundingClientRect();
     const top = rect.top - contentTop;
     const bottom = rect.bottom - contentTop;
 
-    while (bottom - pageStart > pageHeightPx) {
-      if (top > pageStart) {
-        offsets.push(pageStart);
-        pageStart = top;
-        if (bottom - pageStart <= pageHeightPx) {
-          break;
-        }
-      }
+    const isTallerThanAPage = bottom - top > pageHeightPx;
+    const fitsWithHeadings = headingsTop !== null && bottom - headingsTop <= pageHeightPx;
+    const breakAt = headingsTop !== null && (fitsWithHeadings || isTallerThanAPage) ? headingsTop : top;
 
+    if (bottom - pageStart > pageHeightPx && breakAt > pageStart) {
+      offsets.push(pageStart);
+      pageStart = breakAt;
+    }
+    while (bottom - pageStart > pageHeightPx) {
       offsets.push(pageStart);
       pageStart += pageHeightPx;
+    }
+
+    if (/^H[1-6]$/.test(child.tagName)) {
+      headingsTop = headingsTop ?? top;
+    } else {
+      headingsTop = null;
     }
   }
 
