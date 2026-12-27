@@ -1,4 +1,5 @@
 import { readFile, readdir } from 'node:fs/promises';
+import { readPages, siteFiles } from '../scripts/site-files.mjs';
 import { checkSite, parsePage, RULES } from './siteRules.mjs';
 
 /*
@@ -125,6 +126,19 @@ export const suite = {
       pass: problems.length === 0,
       detail: problems.length ? problems.join('; ') : `${site.sources.size} pages`
     }));
+
+    const stale = [];
+    for (const [name, text] of Object.entries(siteFiles(await readPages()))) {
+      const saved = await readFile(`public/${name}`, 'utf8').catch(() => '');
+      if (saved.replace(/\r\n/g, '\n') !== text) {
+        stale.push(name);
+      }
+    }
+    checks.push({
+      name: 'generated files match the pages they repeat',
+      pass: stale.length === 0,
+      detail: stale.length ? `${stale.join(', ')}: run npm run site-files` : 'up to date'
+    });
 
     const toothless = [];
     for (const name of Object.keys(RULES)) {

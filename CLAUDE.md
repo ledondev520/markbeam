@@ -66,6 +66,7 @@ make clean            # rm -rf dist
 
 npm test              # all browser suites  (needs `npm run dev` running)
 npm test -- mermaid   # one suite: mermaid | pdf | ui
+npm run site-files    # rewrite sitemap.xml and the other files made from the pages
 npm run prerender     # refresh the welcome text in index.html (needs `npm run dev`)
 ```
 
@@ -206,6 +207,14 @@ it until Monaco arrives. **After changing the top of the welcome document, run
 `npm run prerender`** with the dev server running; the `seo` suite fails until the two match.
 The boot script sets `data-returning` when storage holds anything or the address has a fragment,
 which hides that text from people who are about to see their own document.
+
+### Files made from the static pages
+
+`scripts/site-files.mjs` writes everything in `public/` that only repeats what the pages say,
+starting with `sitemap.xml`. It runs before each build, and the results are committed so the dev
+server and the suites see them. **After editing a page, update `dateModified` in its structured
+data and its visible date, then run `npm run site-files`.** The rules for pages, including that
+the files are up to date, are in `tests/siteRules.mjs`.
 
 ### What page-speed reports may contain
 

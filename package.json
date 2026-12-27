@@ -6,6 +6,8 @@
   "scripts": {
     "test": "node tests/run.mjs",
     "dev": "vite",
+    "site-files": "node scripts/site-files.mjs",
+    "prebuild": "npm run site-files",
     "build": "vite build",
     "preview": "vite preview",
     "prerender": "node scripts/prerender.mjs",
