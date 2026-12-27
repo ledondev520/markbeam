@@ -419,6 +419,12 @@ export const RULES = {
         ];
       }),
 
+  'every page starts with a link to its content': ({ pages }) =>
+    pages
+      .filter(({ file }) => file !== 'index.html')
+      .filter(({ links, html }) => links[0] !== '#content' || !/<main id="content"/.test(html))
+      .map(({ file }) => `${file} has no skip link`),
+
   'the deploy smoke test covers every indexable page': ({ pages, workflow }) => {
     const covered = new Set(
       [...workflow.matchAll(/^\s*paths="([^"]*)"/gm)].flatMap(([, list]) => list.split(/\s+/))

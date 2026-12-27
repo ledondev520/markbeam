@@ -63,6 +63,11 @@ header {
 /* A line of text is a small target for a thumb, so navigation links are taller than their text. */
 header a, footer a, th a { display: inline-block; padding: 0.3rem 0; }
 
+/* The first Tab stop. Out of sight until a keyboard reaches it. */
+.skip { position: absolute; left: 1rem; top: -4rem; padding: 0.5rem 0.75rem; background: var(--bg); }
+.skip:focus { top: 0.75rem; }
+main:focus { outline: none; }
+
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 0.2rem; }
 
 h1 { font-size: clamp(1.6rem, 4vw, 2.25rem); line-height: 1.15; margin: 0 0 1rem; }

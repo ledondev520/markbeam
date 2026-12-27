@@ -108,6 +108,8 @@ const BREAKS = {
     edit(site, PAGE, '31 August 2026', '1 August 2026'),
   'social cards are complete on every page': (site) =>
     edit(site, PAGE, 'property="og:image:height" content="630"', 'property="og:image:height" content="600"'),
+  'every page starts with a link to its content': (site) =>
+    edit(site, PAGE, '<main id="content"', '<main'),
   'the deploy smoke test covers every indexable page': (site) => ({
     ...site,
     workflow: site.workflow.replaceAll('markdown-viewer', 'markdown-reader')
