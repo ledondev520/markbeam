@@ -16,7 +16,7 @@ Long documents take longer. In a test on 27 December 2026, 13 pages took about 2
 
 ## How do page breaks work when converting Markdown to PDF?
 
-Markbeam measures every paragraph, table, list and code block, and starts a new page when the next one does not fit. A block that fits on one page is never cut. A block taller than a page has to be split. A heading moves to the next page together with the block under it.
+Markbeam measures every paragraph, table, list and code block, and starts a new page when the next one does not fit ([the code](https://github.com/sharjeelfaiq/markbeam/blob/main/src/export/pdf.js)). A block that fits on one page is never cut. A block taller than a page has to be split. A heading moves to the next page together with the block under it.
 
 The PDF export has no marker for forcing a page break, but printing does: put `<div style="break-after: page"></div>` on its own line, press `Ctrl`+`P` and save as PDF from the print dialog.
 

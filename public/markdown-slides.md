@@ -39,6 +39,6 @@ Click *Export* and choose *Slides as PDF*. You get one landscape A4 page per sli
 
 ## When three dashes do not start a slide
 
-Three dashes start a new slide only where Markdown draws a horizontal line. Inside a code block they stay part of the code, and directly under a line of text they turn that line into a heading. Leave a blank line above the dashes to be sure of a new slide.
+Three dashes start a new slide only where Markdown draws a [horizontal line](https://spec.commonmark.org/0.31.2/#thematic-breaks). Inside a code block they stay part of the code, and directly under a line of text they turn that line into a heading. Leave a blank line above the dashes to be sure of a new slide.
 
 Source: https://markbeam.app/markdown-slides

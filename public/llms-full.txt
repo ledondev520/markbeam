@@ -6,12 +6,12 @@ Markbeam is a free, open source Markdown editor and viewer that runs in the brow
 
 ## What it supports
 
-- **GitHub-Flavored Markdown** — tables, task lists, footnotes, strikethrough and bare autolinks, with a CommonMark mode when you need the stricter parser.
-- **Mermaid diagrams** — flowcharts, sequence diagrams and the rest, rendered from fenced code blocks as you type.
-- **LaTeX math** — inline and display formulas via KaTeX.
+- **[GitHub-Flavored Markdown](https://github.github.com/gfm/)** — tables, task lists, footnotes, strikethrough and bare autolinks, with a [CommonMark](https://commonmark.org/) mode when you need the stricter parser.
+- **[Mermaid](https://mermaid.js.org/) diagrams** — flowcharts, sequence diagrams and the rest, rendered from fenced code blocks as you type.
+- **LaTeX math** — inline and display formulas via [KaTeX](https://katex.org/).
 - **GitHub-style callouts** — Note, Tip, Important, Warning and Caution blockquotes.
 - **`==highlight==` and `:emoji:` shortcodes.**
-- **Definition lists** — a term on one line, `: its definition` on the next, from Markdown Extra.
+- **Definition lists** — a term on one line, `: its definition` on the next, from [Markdown Extra](https://michelf.ca/projects/php-markdown/extra/).
 - **`[TOC]`** — a contents list built from your headings, with links that work in the preview, the PDF, the HTML file and the Word export.
 - **Typographic punctuation** — curly quotes, en dashes and ellipses, off until you switch it on, because it rewrites what you typed.
 - **Local images** — paste or drop PNG, JPEG and WebP files. Large images are resized in your browser and embedded directly in the Markdown; they are never uploaded.
@@ -41,7 +41,7 @@ There are longer walkthroughs of the four things people most often arrive wantin
 
 ## Price and limits
 
-Markbeam is free. There is no paid plan, no account and no limit on how many documents you write, beyond the space your browser allows. These are the limits that exist:
+Markbeam is free. There is no paid plan, no account and no limit on how many documents you write, beyond the space your browser allows. These are the limits that exist, and the code sets them: [documents](https://github.com/sharjeelfaiq/markbeam/blob/main/src/documentLimits.js), [images](https://github.com/sharjeelfaiq/markbeam/blob/main/src/images.js) and [earlier versions](https://github.com/sharjeelfaiq/markbeam/blob/main/src/history.js).
 
 Limits in the current version
 
@@ -59,15 +59,15 @@ Limits in the current version
 
 Everything is held in your browser's local storage. There is no account, no third-party font CDN and no server that sees what you write. There are no visitor analytics and no cookies. The one measurement Markbeam takes is page speed, only while the editor shows its own welcome text. The [privacy page](https://markbeam.app/privacy) lists what those reports contain. Pasted and dropped images are processed and stored there too. Several documents can be kept side by side, and autosave history keeps earlier versions of each one.
 
-**The one exception is a repository you connect yourself.** Saving and opening are manual: each one happens because you just asked for it. If you also switch on *automatic sync*, a document you have *already* saved to a repository is sent again when you stop typing — only that document, only after a change, and never one you have not saved there yourself. It is off until you turn it on, and turning it off stops it immediately.
+**The one exception is a repository you connect yourself.** Saving and opening are manual: each one happens because you just asked for it. If you also switch on *automatic sync*, a document you have *already* saved to a repository is sent again when you stop typing — only that document, only after a change, and never one you have not saved there yourself. It is off until you turn it on, and turning it off stops it immediately. The rules are in [one short file](https://github.com/sharjeelfaiq/markbeam/blob/main/src/autoSync.js).
 
 Markbeam never merges. If the file changed in the repository since you last wrote it, your version and theirs are both kept as separate documents and you choose — nothing is overwritten on either side.
 
-The token you supply is kept only until the tab closes, unless you tick *remember on this device*. It is sent as an authorisation header and never in a web address, so it stays out of your browser history and out of anyone's logs.
+The token you supply is kept only until the tab closes, unless you tick *remember on this device*. It is sent as an authorisation header and never in a web address, so it stays out of your browser history and out of anyone's logs. [This file](https://github.com/sharjeelfaiq/markbeam/blob/main/src/remoteAuth.js) is the only one that handles it.
 
 ## Open source
 
-Markbeam is made by [Sharjeel Faiq](https://github.com/sharjeelfaiq). It is licensed under **AGPL-3.0**, and [all of its code is public](https://github.com/sharjeelfaiq/markbeam). The *Source* link in the status bar goes straight to the code. That link is not a courtesy: the licence obliges anyone running a modified Markbeam as a service to offer their own users the source of their version, and a link in the interface is how that obligation is met. So every claim on this page is one you can check against the code rather than take on trust.
+Markbeam is made by [Sharjeel Faiq](https://github.com/sharjeelfaiq). It is licensed under [**AGPL-3.0**](https://github.com/sharjeelfaiq/markbeam/blob/main/LICENSE), and [all of its code is public](https://github.com/sharjeelfaiq/markbeam). The *Source* link in the status bar goes straight to the code. That link is not a courtesy: the licence obliges anyone running a modified Markbeam as a service to offer their own users the source of their version, and a link in the interface is how that obligation is met. So every claim on this page is one you can check against the code rather than take on trust.
 
 ## Questions people actually ask
 
@@ -174,7 +174,7 @@ Click *Export* and choose *Slides as PDF*. You get one landscape A4 page per sli
 
 ## When three dashes do not start a slide
 
-Three dashes start a new slide only where Markdown draws a horizontal line. Inside a code block they stay part of the code, and directly under a line of text they turn that line into a heading. Leave a blank line above the dashes to be sure of a new slide.
+Three dashes start a new slide only where Markdown draws a [horizontal line](https://spec.commonmark.org/0.31.2/#thematic-breaks). Inside a code block they stay part of the code, and directly under a line of text they turn that line into a heading. Leave a blank line above the dashes to be sure of a new slide.
 
 Source: https://markbeam.app/markdown-slides
 
@@ -198,7 +198,7 @@ Long documents take longer. In a test on 27 December 2026, 13 pages took about 2
 
 ## How do page breaks work when converting Markdown to PDF?
 
-Markbeam measures every paragraph, table, list and code block, and starts a new page when the next one does not fit. A block that fits on one page is never cut. A block taller than a page has to be split. A heading moves to the next page together with the block under it.
+Markbeam measures every paragraph, table, list and code block, and starts a new page when the next one does not fit ([the code](https://github.com/sharjeelfaiq/markbeam/blob/main/src/export/pdf.js)). A block that fits on one page is never cut. A block taller than a page has to be split. A heading moves to the next page together with the block under it.
 
 The PDF export has no marker for forcing a page break, but printing does: put `<div style="break-after: page"></div>` on its own line, press `Ctrl`+`P` and save as PDF from the print dialog.
 
@@ -257,9 +257,9 @@ A `.md` file is a plain text file written in Markdown. [Markdown](https://daring
 
 Markbeam renders GitHub-Flavored Markdown, Mermaid diagrams, LaTeX maths, callouts and code with syntax highlighting. In full:
 
-- [GitHub-Flavored Markdown](https://github.github.com/gfm/) is GitHub's version of Markdown, which adds tables, task lists, strikethrough and automatic links. Markbeam also supports footnotes, and has a stricter CommonMark mode.
+- [GitHub-Flavored Markdown](https://github.github.com/gfm/) is GitHub's version of Markdown, which adds tables, task lists, strikethrough and automatic links. Markbeam also supports footnotes, and has a stricter [CommonMark](https://commonmark.org/) mode.
 - Fenced code with syntax highlighting, and `` ```mermaid `` fences as [rendered diagrams](https://markbeam.app/mermaid-diagrams).
-- LaTeX maths through KaTeX, `> [!NOTE]` callouts, `==highlight==`, definition lists, and `[TOC]` for a contents list built from the headings.
+- LaTeX maths through [KaTeX](https://katex.org/), `> [!NOTE]` callouts, `==highlight==`, definition lists, and `[TOC]` for a contents list built from the headings.
 - Images embedded in the file, including base64 data URLs.
 
 ## How do I view a Markdown file offline?

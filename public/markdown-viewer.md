@@ -22,9 +22,9 @@ A `.md` file is a plain text file written in Markdown. [Markdown](https://daring
 
 Markbeam renders GitHub-Flavored Markdown, Mermaid diagrams, LaTeX maths, callouts and code with syntax highlighting. In full:
 
-- [GitHub-Flavored Markdown](https://github.github.com/gfm/) is GitHub's version of Markdown, which adds tables, task lists, strikethrough and automatic links. Markbeam also supports footnotes, and has a stricter CommonMark mode.
+- [GitHub-Flavored Markdown](https://github.github.com/gfm/) is GitHub's version of Markdown, which adds tables, task lists, strikethrough and automatic links. Markbeam also supports footnotes, and has a stricter [CommonMark](https://commonmark.org/) mode.
 - Fenced code with syntax highlighting, and `` ```mermaid `` fences as [rendered diagrams](https://markbeam.app/mermaid-diagrams).
-- LaTeX maths through KaTeX, `> [!NOTE]` callouts, `==highlight==`, definition lists, and `[TOC]` for a contents list built from the headings.
+- LaTeX maths through [KaTeX](https://katex.org/), `> [!NOTE]` callouts, `==highlight==`, definition lists, and `[TOC]` for a contents list built from the headings.
 - Images embedded in the file, including base64 data URLs.
 
 ## How do I view a Markdown file offline?

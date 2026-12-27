@@ -187,17 +187,19 @@
 
         <h2>What it supports</h2>
         <ul>
-          <li><strong>GitHub-Flavored Markdown</strong> — tables, task lists, footnotes,
-            strikethrough and bare autolinks, with a CommonMark mode when you need the
+          <li><strong><a href="https://github.github.com/gfm/">GitHub-Flavored Markdown</a></strong> — tables, task lists, footnotes,
+            strikethrough and bare autolinks, with a <a
+            href="https://commonmark.org/">CommonMark</a> mode when you need the
             stricter parser.</li>
-          <li><strong>Mermaid diagrams</strong> — flowcharts, sequence diagrams and the rest,
+          <li><strong><a href="https://mermaid.js.org/">Mermaid</a> diagrams</strong> — flowcharts, sequence diagrams and the rest,
             rendered from fenced code blocks as you type.</li>
-          <li><strong>LaTeX math</strong> — inline and display formulas via KaTeX.</li>
+          <li><strong>LaTeX math</strong> — inline and display formulas via <a href="https://katex.org/">KaTeX</a>.</li>
           <li><strong>GitHub-style callouts</strong> — Note, Tip, Important, Warning and
             Caution blockquotes.</li>
           <li><strong><code>==highlight==</code> and <code>:emoji:</code> shortcodes.</strong></li>
           <li><strong>Definition lists</strong> — a term on one line, <code>: its
-            definition</code> on the next, from Markdown Extra.</li>
+            definition</code> on the next, from <a
+            href="https://michelf.ca/projects/php-markdown/extra/">Markdown Extra</a>.</li>
           <li><strong><code>[TOC]</code></strong> — a contents list built from your headings,
             with links that work in the preview, the PDF, the HTML file and the Word export.</li>
           <li><strong>Typographic punctuation</strong> — curly quotes, en dashes and ellipses,
@@ -271,7 +273,10 @@
         <h2>Price and limits</h2>
         <p>
           Markbeam is free. There is no paid plan, no account and no limit on how many documents
-          you write, beyond the space your browser allows. These are the limits that exist:
+          you write, beyond the space your browser allows. These are the limits that exist, and
+          the code sets them: <a href="https://github.com/sharjeelfaiq/markbeam/blob/main/src/documentLimits.js">documents</a>, <a
+          href="https://github.com/sharjeelfaiq/markbeam/blob/main/src/images.js">images</a> and <a
+          href="https://github.com/sharjeelfaiq/markbeam/blob/main/src/history.js">earlier versions</a>.
         </p>
         <table>
           <caption>Limits in the current version</caption>
@@ -326,7 +331,8 @@
           on <em>automatic sync</em>, a document you have <em>already</em> saved to a repository
           is sent again when you stop typing — only that document, only after a change, and
           never one you have not saved there yourself. It is off until you turn it on, and
-          turning it off stops it immediately.
+          turning it off stops it immediately. The rules are in <a
+          href="https://github.com/sharjeelfaiq/markbeam/blob/main/src/autoSync.js">one short file</a>.
         </p>
         <p>
           Markbeam never merges. If the file changed in the repository since you last wrote it,
@@ -336,13 +342,14 @@
         <p>
           The token you supply is kept only until the tab closes, unless you tick
           <em>remember on this device</em>. It is sent as an authorisation header and never in a
-          web address, so it stays out of your browser history and out of anyone's logs.
+          web address, so it stays out of your browser history and out of anyone's logs. <a
+          href="https://github.com/sharjeelfaiq/markbeam/blob/main/src/remoteAuth.js">This file</a> is the only one that handles it.
         </p>
 
         <h2>Open source</h2>
         <p>
           Markbeam is made by <a href="https://github.com/sharjeelfaiq">Sharjeel Faiq</a>. It is
-          licensed under <strong>AGPL-3.0</strong>, and
+          licensed under <a href="https://github.com/sharjeelfaiq/markbeam/blob/main/LICENSE"><strong>AGPL-3.0</strong></a>, and
           <a href="https://github.com/sharjeelfaiq/markbeam">all of its code is public</a>. The
           <em>Source</em> link in the status bar goes straight to the code. That link is not a
           courtesy: the licence obliges anyone running a modified Markbeam as a service to offer
