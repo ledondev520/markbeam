@@ -96,6 +96,8 @@ const BREAKS = {
     edit(site, PAGE, /"publisher": \{\s*"@id": "[^"]*"/, '"publisher": { "@id": "https://markbeam.app/#nobody"'),
   'the breadcrumb on the page matches its markup': (site) =>
     edit(site, PAGE, '<li><a href="/guides">Guides</a></li>', ''),
+  'guides show an author and the dates in their markup': (site) =>
+    edit(site, PAGE, '31 August 2026', '1 August 2026'),
   'the deploy smoke test covers every indexable page': (site) => ({
     ...site,
     workflow: site.workflow.replaceAll('markdown-viewer', 'markdown-reader')

@@ -380,6 +380,28 @@ export const RULES = {
           : [`${page.file} shows ${shown.map(({ name }) => name).join(' / ') || 'none'}, marks up ${marked.map(({ name }) => name).join(' / ') || 'none'}`];
       }),
 
+  'guides show an author and the dates in their markup': ({ pages }) =>
+    pages.flatMap((page) => {
+      const article = nodesOf(page).find((node) => node['@type'] === 'TechArticle');
+      const isGuide = /^(markdown-|mermaid-)/.test(page.file);
+      if (!article) {
+        return isGuide ? [`${page.file} is not marked up as an article`] : [];
+      }
+      const line = page.html.match(/<p class="byline">([\s\S]*?)<\/p>/)?.[1] || '';
+      const times = [...line.matchAll(/<time datetime="([^"]+)">([^<]+)<\/time>/g)];
+      const author = nodesOf(page).find((node) => node['@id'] === article.author?.['@id']);
+      const spoken = (date) =>
+        new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+      const dates = times.map(([, date]) => date);
+      return [
+        ...(author && textOf(line).includes(author.name) ? [] : [`${page.file} does not show its author`]),
+        ...(dates[0] === article.datePublished && dates.at(-1) === article.dateModified && dates.length
+          ? []
+          : [`${page.file} shows ${dates.join(', ') || 'no dates'}, marks up ${article.datePublished}, ${article.dateModified}`]),
+        ...times.filter(([, date, words]) => spoken(date) !== words).map(([, date, words]) => `${page.file} writes ${date} as ${words}`)
+      ];
+    }),
+
   'the deploy smoke test covers every indexable page': ({ pages, workflow }) => {
     const covered = new Set(
       [...workflow.matchAll(/^\s*paths="([^"]*)"/gm)].flatMap(([, list]) => list.split(/\s+/))
