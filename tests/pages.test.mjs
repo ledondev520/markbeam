@@ -124,6 +124,10 @@ const BREAKS = {
     ...site,
     elsewhere: { ...site.elsewhere, 'README.md': '# Markbeam' }
   }),
+  'every page is within two clicks of the homepage, with two links to it': (site) => ({
+    ...site,
+    sources: new Map(site.sources).set('orphan.html', site.sources.get(PAGE))
+  }),
   'the deploy smoke test covers every indexable page': (site) => ({
     ...site,
     workflow: site.workflow.replaceAll('markdown-viewer', 'markdown-reader')

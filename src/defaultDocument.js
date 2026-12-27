@@ -57,6 +57,8 @@ format Markbeam can produce, and the one that opens the palette.
 - [Turn Markdown into a PDF](https://markbeam.app/markdown-to-pdf)
 - [Draw Mermaid diagrams in Markdown](https://markbeam.app/mermaid-diagrams)
 - [Make slides from Markdown](https://markbeam.app/markdown-slides)
+- [Turn CSV or Excel cells into a Markdown table](https://markbeam.app/csv-to-markdown-table)
+- [All guides](https://markbeam.app/guides)
 
 ## Common questions
 

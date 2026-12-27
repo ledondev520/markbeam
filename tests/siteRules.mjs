@@ -443,6 +443,31 @@ export const RULES = {
       (name) => `${name} does not say: ${DEFINITION}`
     ),
 
+  'every page is within two clicks of the homepage, with two links to it': ({ pages }) => {
+    const links = new Map(
+      pages.map(({ url, links: hrefs }) => [
+        internalPath(url),
+        new Set(hrefs.map(internalPath).filter(Boolean))
+      ])
+    );
+    const near = new Set([...links.get('/')]);
+    for (const path of [...near]) {
+      for (const next of links.get(path) ?? []) {
+        near.add(next);
+      }
+    }
+    return pages
+      .filter(({ file }) => file !== 'index.html' && !NOINDEX_FILES.has(file))
+      .map(({ url }) => internalPath(url))
+      .flatMap((path) => {
+        const inbound = [...links].filter(([from, to]) => from !== path && to.has(path)).length;
+        return [
+          ...(near.has(path) ? [] : [`${path} is more than two clicks from the homepage`]),
+          ...(inbound < 2 ? [`${path} has ${inbound} page(s) linking to it`] : [])
+        ];
+      });
+  },
+
   'the deploy smoke test covers every indexable page': ({ pages, workflow }) => {
     const covered = new Set(
       [...workflow.matchAll(/^\s*paths="([^"]*)"/gm)].flatMap(([, list]) => list.split(/\s+/))
