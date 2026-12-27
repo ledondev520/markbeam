@@ -74,6 +74,8 @@ const BREAKS = {
     ...site,
     vercel: { ...site.vercel, trailingSlash: undefined }
   }),
+  'the definition is identical wherever it appears': (site) =>
+    edit(site, 'about.html', 'free, open source', 'free, open-source'),
   'the deploy smoke test covers every indexable page': (site) => ({
     ...site,
     workflow: site.workflow.replaceAll('markdown-viewer', 'markdown-reader')

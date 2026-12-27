@@ -12,6 +12,16 @@
 
 export const ORIGIN = 'https://markbeam.app';
 
+/*
+ * What Markbeam is, in one sentence (MB-069). Search engines and AI assistants quote whichever
+ * sentence says it, so there is one, and it is the same everywhere.
+ */
+export const DEFINITION =
+  'Markbeam is a free, open source Markdown editor and viewer that runs in the browser, made for people who write or read .md files and want to keep them on their own device.';
+
+/** Pages that have to carry the definition word for word. */
+export const DEFINITION_FILES = ['index.html', 'about.html'];
+
 /** Pages that are served but must stay out of the index, and so out of the sitemap. */
 export const NOINDEX_FILES = new Set(['404.html']);
 
@@ -22,10 +32,14 @@ export const decode = (text) =>
     .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
     .replace(/&([a-z]+);/gi, (whole, name) => ENTITIES[name.toLowerCase()] ?? whole);
 
+/** Visible text. Inline tags vanish; anything else ends a word. */
 export const textOf = (html) =>
-  decode(String(html).replace(/<[^>]*>/g, ' '))
+  decode(
+    String(html)
+      .replace(/<\/?(a|abbr|b|code|em|i|kbd|span|strong|time)\b[^>]*>/gi, '')
+      .replace(/<[^>]*>/g, ' ')
+  )
     .replace(/\s+/g, ' ')
-    .replace(/ ([.,;:!?)])/g, '$1')
     .trim();
 
 const withoutComments = (html) => html.replace(/<!--[\s\S]*?-->/g, '');
@@ -57,6 +71,7 @@ export const parsePage = (file, source) => {
     file,
     url: urlFor(file),
     html,
+    text: textOf(markup),
     title: decode(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ?? '').trim(),
     meta: metaOf,
     canonical:
@@ -209,6 +224,12 @@ export const RULES = {
     ...(vercel.cleanUrls === true ? [] : ['vercel.json does not set cleanUrls']),
     ...(vercel.trailingSlash === false ? [] : ['vercel.json does not set trailingSlash to false'])
   ],
+
+  'the definition is identical wherever it appears': ({ pages }) =>
+    pages
+      .filter(({ file }) => DEFINITION_FILES.includes(file))
+      .filter(({ text }) => !text.includes(DEFINITION))
+      .map(({ file }) => `${file} does not carry the definition`),
 
   'the deploy smoke test covers every indexable page': ({ pages, workflow }) => {
     const covered = new Set(
