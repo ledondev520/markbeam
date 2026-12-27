@@ -229,6 +229,14 @@ jobs:
             esac
           done
 
+          # An unknown address has to answer 404 with the site's own page (MB-011). A 200 here
+          # would let search engines index addresses that do not exist.
+          missing=$(curl -s -o /tmp/missing.html -w "%{http_code}" "$PRODUCTION_URL/no-such-page" || echo "000")
+          if [ "$missing" != "404" ] || ! grep -q "Page not found" /tmp/missing.html; then
+            echo "::error::/no-such-page returned $missing, or not the site's own page"
+            exit 1
+          fi
+
           # Written as an explicit `if` rather than `grep -q ... && { ... }`: in the healthy
           # case that grep is *expected* to fail, and leaving the step's exit status riding
           # on it is a trap for whoever edits this next.
