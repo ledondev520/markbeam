@@ -61,7 +61,7 @@ header {
 .crumbs li + li::before { content: "/"; margin: 0 0.5rem; color: var(--muted); }
 
 /* A line of text is a small target for a thumb, so navigation links are taller than their text. */
-header a, footer a { display: inline-block; padding: 0.3rem 0; }
+header a, footer a, th a { display: inline-block; padding: 0.3rem 0; }
 
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 0.2rem; }
 

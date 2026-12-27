@@ -663,7 +663,9 @@ export const suite = {
           heading: heading.getAttribute('aria-label'),
           shown: heading.textContent.trim(),
           title: size('#doc-title'),
-          documents: size('#docs-button')
+          documents: size('#docs-button'),
+          home: size('.brand'),
+          about: size('.statusbar a')
         };
       });
       checks.push({
@@ -674,9 +676,9 @@ export const suite = {
         detail: JSON.stringify(names)
       });
       checks.push({
-        name: 'the title field and the documents button are at least 24px in both directions',
-        pass: names.title >= 24 && names.documents >= 24,
-        detail: `title ${names.title}px, documents ${names.documents}px`
+        name: 'the smallest controls are at least 24px in both directions',
+        pass: [names.title, names.documents, names.home, names.about].every((side) => side >= 24),
+        detail: `title ${names.title}, documents ${names.documents}, home link ${names.home}, about link ${names.about}`
       });
 
       checks.push({

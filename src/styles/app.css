@@ -57,6 +57,7 @@ body {
   color: var(--text-1);
   text-decoration: none;
   white-space: nowrap;
+  min-height: 24px;
 }
 
 /* the mark: a small beam, echoing the divider */
@@ -606,6 +607,11 @@ body[data-view='preview'] .pane--preview {
   display: inline-flex;
   align-items: center;
   gap: var(--sp-1);
+}
+
+/* A link needs a target of 24px; the text alone is 17px tall. */
+a.statusbar__item {
+  min-height: 24px;
 }
 
 .save-dot {
