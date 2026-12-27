@@ -304,6 +304,17 @@ export const RULES = {
     ];
   },
 
+  'the hub and the guides link to each other': ({ pages }) => {
+    const hub = pages.find(({ file }) => file === 'guides.html');
+    const guides = pages.filter(({ file }) => /^(markdown-|mermaid-)/.test(file));
+    return [
+      ...guides
+        .filter(({ url }) => !hub?.links.includes(internalPath(url)))
+        .map(({ file }) => `/guides does not link to ${file}`),
+      ...guides.filter(({ links }) => !links.includes('/guides')).map(({ file }) => `${file} does not link to /guides`)
+    ];
+  },
+
   'the deploy smoke test covers every indexable page': ({ pages, workflow }) => {
     const covered = new Set(
       [...workflow.matchAll(/^\s*paths="([^"]*)"/gm)].flatMap(([, list]) => list.split(/\s+/))

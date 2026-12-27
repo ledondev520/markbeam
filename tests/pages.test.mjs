@@ -84,6 +84,8 @@ const BREAKS = {
     edit(site, 'index.html', /"founder": \{[^}]*\}/, '"founder": {}'),
   'the preloaded editor is the one the app imports': (site) =>
     edit(site, 'index.html', /monaco-editor@[\d.]+/, 'monaco-editor@0.0.0'),
+  'the hub and the guides link to each other': (site) =>
+    edit(site, PAGE, /href="\/guides"/g, 'href="/about"'),
   'the deploy smoke test covers every indexable page': (site) => ({
     ...site,
     workflow: site.workflow.replaceAll('markdown-viewer', 'markdown-reader')
