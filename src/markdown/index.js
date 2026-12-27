@@ -105,6 +105,10 @@ let createRenderer = () => {
    * parser used to set was silently ignored — so anchors, `[TOC]` links and deep links into
    * exported HTML all depend on this override.
    */
+  // The box is a picture of a state, not a control, but a screen reader still announces it.
+  renderer.checkbox = ({ checked }) =>
+    `<input ${checked ? 'checked="" ' : ''}disabled="" type="checkbox" aria-label="${checked ? 'Done' : 'Not done'}">`;
+
   renderer.heading = (token) => {
     const slug = currentHeadings[headingCursor]?.slug;
     headingCursor += 1;

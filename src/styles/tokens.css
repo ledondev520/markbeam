@@ -66,7 +66,7 @@
 
   --text-1: #e8edf5;
   --text-2: #a9b4c6;
-  --text-3: #6b7889;
+  --text-3: #8491a3;
 
   --beam: #4de1d0;
   --beam-soft: #2a8f86;
@@ -114,10 +114,10 @@
 
   --text-1: #0d1219;
   --text-2: #47535f;
-  --text-3: #7a8694;
+  --text-3: #5a6673;
 
-  /* darkened so the accent still passes contrast on a white surface */
-  --beam: #0d9488;
+  /* Dark enough for 4.5:1 on every light surface. `tests/ui.test.mjs` measures it. */
+  --beam: #0a7168;
   --beam-soft: #5eccc2;
   --beam-glow: rgb(13 148 136 / 26%);
   --beam-wash: rgb(13 148 136 / 7%);

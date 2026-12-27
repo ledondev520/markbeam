@@ -83,8 +83,9 @@ body {
   width: 100%;
   min-width: 0;
   padding: var(--sp-1) var(--sp-2);
+  min-height: 24px;
   /* Room for the caret, which is absolutely positioned inside this field. */
-  padding-right: 24px;
+  padding-right: 26px;
   border: 1px solid transparent;
   border-radius: var(--r-sm);
   background: transparent;
@@ -1034,9 +1035,9 @@ kbd {
 /* Inside the title field, at its right edge — the combobox convention. */
 .btn--caret {
   position: absolute;
-  right: 2px;
-  width: 20px;
-  height: 20px;
+  right: 0;
+  width: 24px;
+  height: 24px;
   min-width: 0;
   padding: 0;
 }

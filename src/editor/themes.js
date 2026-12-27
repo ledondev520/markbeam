@@ -19,15 +19,15 @@ const dark = {
     { token: 'string.link', foreground: '4DE1D0' },
     { token: 'string', foreground: 'A9B4C6' },
     { token: 'variable', foreground: '7FD1C6' },
-    { token: 'comment', foreground: '6B7889', fontStyle: 'italic' },
-    { token: 'tag', foreground: '6B7889' }
+    { token: 'comment', foreground: '8491A3', fontStyle: 'italic' },
+    { token: 'tag', foreground: '8491A3' }
   ],
   colors: {
     'editor.background': '#08090C',
     'editor.foreground': '#E8EDF5',
     'editorCursor.foreground': '#4DE1D0',
-    'editorLineNumber.foreground': '#394354',
-    'editorLineNumber.activeForeground': '#8A97AA',
+    'editorLineNumber.foreground': '#7A8799',
+    'editorLineNumber.activeForeground': '#E8EDF5',
     'editor.lineHighlightBackground': '#0E1015',
     'editor.selectionBackground': '#1E4A47',
     'editor.inactiveSelectionBackground': '#152F2D',
@@ -45,27 +45,27 @@ const light = {
   base: 'vs',
   inherit: true,
   rules: [
-    { token: 'keyword', foreground: '0D9488', fontStyle: 'bold' },
+    { token: 'keyword', foreground: '0A7168', fontStyle: 'bold' },
     { token: 'strong', foreground: '0D1219', fontStyle: 'bold' },
     { token: 'emphasis', foreground: '0D1219', fontStyle: 'italic' },
-    { token: 'string.link', foreground: '0D9488' },
+    { token: 'string.link', foreground: '0A7168' },
     { token: 'string', foreground: '47535F' },
     { token: 'variable', foreground: '0B7A70' },
-    { token: 'comment', foreground: '7A8694', fontStyle: 'italic' },
-    { token: 'tag', foreground: '7A8694' }
+    { token: 'comment', foreground: '5A6673', fontStyle: 'italic' },
+    { token: 'tag', foreground: '5A6673' }
   ],
   colors: {
     'editor.background': '#F4F6F8',
     'editor.foreground': '#0D1219',
-    'editorCursor.foreground': '#0D9488',
-    'editorLineNumber.foreground': '#B3BECB',
-    'editorLineNumber.activeForeground': '#47535F',
+    'editorCursor.foreground': '#0A7168',
+    'editorLineNumber.foreground': '#5F6B78',
+    'editorLineNumber.activeForeground': '#0D1219',
     'editor.lineHighlightBackground': '#EAEEF3',
     'editor.selectionBackground': '#BFE9E4',
     'editor.inactiveSelectionBackground': '#DCF0ED',
     'scrollbarSlider.background': '#C2CBD680',
     'scrollbarSlider.hoverBackground': '#A8B4C2B0',
-    'scrollbarSlider.activeBackground': '#0D948880'
+    'scrollbarSlider.activeBackground': '#0A716880'
   }
 };
 

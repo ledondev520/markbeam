@@ -114,7 +114,8 @@ export const initFormatToolbar = ({ editor, formatting, onInsertImage }) => {
     if (headingLabel) headingLabel.textContent = state.heading ? `H${state.heading}` : '¶';
     headingButton.setAttribute(
       'aria-label',
-      state.heading ? `Heading style, Heading ${state.heading}` : 'Heading style, Paragraph'
+      // Starts with the visible text, so people who use voice control can say what they see.
+      state.heading ? `H${state.heading}, heading style` : 'Heading style, paragraph'
     );
     headingItems.forEach((item) => {
       const value =

@@ -1,4 +1,4 @@
-import { editorText, withPage, sleep, ready } from './lib.mjs';
+import { editorText, withPage, sleep, ready, seedDocument } from './lib.mjs';
 
 /*
  * Shell behaviour: view modes, the beam divider, palette, toasts, theme persistence and
@@ -614,6 +614,69 @@ export const suite = {
         detail: landed
           ? `target ${landed.offset}px from the pane top, visible=${landed.visible}, root scrollTop ${backAgain.rootScroll}`
           : 'no target found'
+      });
+
+      // ---- readable and reachable (MB-038) ----
+
+      const contrast = await page.evaluate(() => {
+        const channel = (v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+        const luminance = (hex) => {
+          const [r, g, b] = [1, 3, 5].map((i) => channel(parseInt(hex.slice(i, i + 2), 16) / 255));
+          return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        };
+        const root = document.documentElement;
+        const before = root.dataset.theme;
+        const low = [];
+        for (const theme of ['dark', 'light']) {
+          root.dataset.theme = theme;
+          const token = (name) => getComputedStyle(root).getPropertyValue(name).trim();
+          for (const text of ['--text-1', '--text-2', '--text-3', '--beam']) {
+            for (const surface of ['--void', '--surface-1', '--surface-2']) {
+              const [a, b] = [luminance(token(text)), luminance(token(surface))];
+              const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+              if (ratio < 4.5) low.push(`${theme} ${text} on ${surface} ${ratio.toFixed(2)}`);
+            }
+          }
+        }
+        root.dataset.theme = before;
+        return low;
+      });
+      checks.push({
+        name: 'text and accent colours reach 4.5:1 on every surface, in both themes',
+        pass: contrast.length === 0,
+        detail: contrast.join('; ')
+      });
+
+      await seedDocument(page, '# Tasks\n\n- [x] done\n- [ ] open\n');
+      await page.reload({ waitUntil: 'load' });
+      await ready(page);
+      const names = await page.evaluate(() => {
+        const heading = document.querySelector('[data-format="heading"]');
+        const size = (sel) => {
+          const box = document.querySelector(sel).getBoundingClientRect();
+          return Math.min(box.width, box.height);
+        };
+        return {
+          boxes: [...document.querySelectorAll('#output input[type="checkbox"]')].map((el) =>
+            el.getAttribute('aria-label')
+          ),
+          heading: heading.getAttribute('aria-label'),
+          shown: heading.textContent.trim(),
+          title: size('#doc-title'),
+          documents: size('#docs-button')
+        };
+      });
+      checks.push({
+        name: 'task checkboxes have names, and the heading button name includes what it shows',
+        pass:
+          names.boxes.join() === 'Done,Not done' &&
+          (names.shown === '¶' || names.heading.includes(names.shown)),
+        detail: JSON.stringify(names)
+      });
+      checks.push({
+        name: 'the title field and the documents button are at least 24px in both directions',
+        pass: names.title >= 24 && names.documents >= 24,
+        detail: `title ${names.title}px, documents ${names.documents}px`
       });
 
       checks.push({
