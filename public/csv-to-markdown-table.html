@@ -80,6 +80,39 @@
             ]
           },
           {
+            "@type": "FAQPage",
+            "@id": "https://markbeam.app/csv-to-markdown-table#faq",
+            "isPartOf": {
+              "@id": "https://markbeam.app/csv-to-markdown-table#webpage"
+            },
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I change a table from Excel to Markdown?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Select the cells in Excel or Google Sheets, copy them, and paste them into the first box above. Copied cells are separated by tabs, which the converter recognises. Then choose Copy the table and paste the result into your Markdown file."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I show a CSV file as a table in Markdown?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Not directly. Markdown has no way to load a CSV file, so the rows have to be written as a Markdown table first. Open the CSV file in a text editor, copy its contents and paste them above. If the data changes, convert it again."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why does my table not show as a table?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Tables are an addition to the original Markdown, defined in GitHub-Flavored Markdown, so some apps do not support them. If yours does, check that the second line is the row of dashes and that it has as many columns as the header. Some apps also need an empty line above the table."
+                }
+              }
+            ]
+          },
+          {
             "@type": "Organization",
             "@id": "https://markbeam.app/#organization",
             "name": "Markbeam",

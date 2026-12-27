@@ -100,6 +100,47 @@
             "dateModified": "2026-12-27"
           },
           {
+            "@type": "FAQPage",
+            "@id": "https://markbeam.app/markdown-viewer#faq",
+            "isPartOf": {
+              "@id": "https://markbeam.app/markdown-viewer#webpage"
+            },
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I open a .md file in a browser?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open the editor in your browser and drag the .md file onto the window. The formatted document appears on the right at once. The file picker and pasting work too: Drag the file onto the window. Drop it anywhere on the page. Or press Ctrl+K and choose Open a Markdown file…, which opens the ordinary file picker. Or paste the text straight into the left pane. Anything you paste renders as you paste it. To hide the editor and read the document across the whole window, press Ctrl+3."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is a .md file?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A .md file is a plain text file written in Markdown. Markdown is a way of formatting plain text with simple symbols, such as # for a heading and ** around bold words. Any text editor can open the file, and a viewer shows it formatted."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I view a Markdown file offline?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Visit Markbeam once while you are online. After that the editor opens without a connection, and you can open .md files from your device as usual. Parts you have never used, such as a new type of diagram, need one online run first."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are my files uploaded to a server?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. The file stays in your browser. Code already running in the page reads and formats it, and the text is kept in that browser's local storage so it is there when you come back. Opening a file does not send its contents anywhere, and you can check that in the browser's network panel. Two limits follow from that. Clearing the site data for this domain deletes your documents. A document can hold at most 1 MiB, which matters mainly if you paste large images into it."
+                }
+              }
+            ]
+          },
+          {
             "@type": "Organization",
             "@id": "https://markbeam.app/#organization",
             "name": "Markbeam",

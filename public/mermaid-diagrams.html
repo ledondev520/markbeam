@@ -98,6 +98,47 @@
             "dateModified": "2026-12-27"
           },
           {
+            "@type": "FAQPage",
+            "@id": "https://markbeam.app/mermaid-diagrams#faq",
+            "isPartOf": {
+              "@id": "https://markbeam.app/mermaid-diagrams#webpage"
+            },
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is Mermaid?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Mermaid is an open source tool that draws diagrams and charts from text. You describe the boxes and arrows in a few lines, and Mermaid works out the layout. GitHub draws Mermaid code blocks too, so the same file works in both places."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I render Mermaid diagrams in Markdown?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Start a line with three backticks and the word mermaid, write the diagram, then close it with three more backticks: ```mermaid graph LR A[Write] --> B{Markbeam} B --> C[Preview] B --> D[PDF] ``` The drawing appears in the right-hand pane. Markbeam uses Mermaid 11, so flowcharts, sequence, class, state and entity-relationship diagrams, Gantt charts and pie charts all work."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I change the Mermaid theme in Markdown?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Add a short settings block at the top of the diagram and name one of Mermaid's themes. Without it, Markbeam uses Mermaid's dark theme when the editor is dark and its default theme when the editor is light. ```mermaid --- config: theme: forest --- graph LR A[Write] --> B[Preview] ```"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I export Markdown with Mermaid diagrams to PDF?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Click Export and choose PDF. The drawn diagrams are part of the file, and nothing extra is needed. The other exports contain them too, except the Markdown file, which keeps the code you wrote. PDF — diagrams are drawn as images first, so a wide one is not clipped at the right edge, and the export forces light colours whatever theme you are using. See Markdown to PDF. Print — Ctrl+P re-renders diagrams in light colours before the print dialog opens, so they are legible on paper. HTML and Word — the rendered diagram travels with the document rather than the fence text. Slides — a diagram on a slide is exported at slide size; see presentation mode."
+                }
+              }
+            ]
+          },
+          {
             "@type": "Organization",
             "@id": "https://markbeam.app/#organization",
             "name": "Markbeam",

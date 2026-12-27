@@ -267,7 +267,7 @@ export const RULES = {
       });
       const names = new Set(marked.map(({ name }) => name));
       const unmarked = page.sections
-        .filter(({ level, heading }) => level === 3 && heading.endsWith('?') && !names.has(heading))
+        .filter(({ level, heading }) => level > 1 && heading.endsWith('?') && !names.has(heading))
         .map(({ heading }) => `${page.file} shows "${heading}" without marking it up`);
       return [...problems, ...unmarked];
     }),

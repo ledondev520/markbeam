@@ -98,6 +98,31 @@
             "dateModified": "2026-12-27"
           },
           {
+            "@type": "FAQPage",
+            "@id": "https://markbeam.app/markdown-to-pdf#faq",
+            "isPartOf": {
+              "@id": "https://markbeam.app/markdown-to-pdf#webpage"
+            },
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I convert a Markdown file to PDF?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open your document in the editor, click Export and pick PDF. The file downloads to your device. Open or paste your Markdown. Click Export in the toolbar and pick PDF — or press Ctrl+S, which goes straight there. The button counts pages as it works; the file downloads when it reaches the last one. Long documents take longer. In a test on 27 December 2026, 13 pages took about 2 seconds, 26 pages about 5 and 52 pages about 13. That was Chrome 159 on a desktop computer with an AMD Ryzen 5 3600 processor, using plain text with small tables. You can repeat it with the script. Your own computer does the work, so its speed decides the time."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do page breaks work when converting Markdown to PDF?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Markbeam measures every paragraph, table, list and code block, and starts a new page when the next one does not fit (the code). A block that fits on one page is never cut. A block taller than a page has to be split. A heading moves to the next page together with the block under it. The PDF export has no marker for forcing a page break, but printing does: put <div style=\"break-after: page\"></div> on its own line, press Ctrl+P and save as PDF from the print dialog. Diagrams are turned into images before the page is drawn, so a wide Mermaid diagram keeps its right-hand side."
+                }
+              }
+            ]
+          },
+          {
             "@type": "Organization",
             "@id": "https://markbeam.app/#organization",
             "name": "Markbeam",

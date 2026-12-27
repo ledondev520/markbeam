@@ -58,6 +58,18 @@ format Markbeam can produce, and the one that opens the palette.
 - [Draw Mermaid diagrams in Markdown](https://markbeam.app/mermaid-diagrams)
 - [Make slides from Markdown](https://markbeam.app/markdown-slides)
 
+## Common questions
+
+### Can I edit Markdown online without signing up?
+
+Yes. Markbeam has no accounts. Open the page and write, and your text is saved in this browser
+as you type.
+
+### Do I need to install anything to render Markdown?
+
+No. Everything runs in the browser. Installing Markbeam as an app is optional, and gives it a
+window of its own.
+
 ## What you can write
 
 *Italic*, **bold**, \`inline code\`, ~~strikethrough~~, ==highlight==, and
