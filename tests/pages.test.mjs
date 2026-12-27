@@ -1,0 +1,109 @@
+import { readFile, readdir } from 'node:fs/promises';
+import { checkSite, parsePage, RULES } from './siteRules.mjs';
+
+/*
+ * Every page of the site, checked against `tests/siteRules.mjs` (MB-090).
+ *
+ * Two halves. The first runs the rules over the real files. The second breaks a copy of the
+ * site once per rule and requires that rule to object, so a rule that can no longer fail is
+ * itself a failure. Adding a rule without a way to break it fails too.
+ *
+ * Reads source rather than the build: `public/` is copied verbatim by Vite, and the tags in
+ * `index.html` pass through it unchanged.
+ */
+
+const loadSite = async () => {
+  const files = await readdir('public', { recursive: true });
+  const names = files.filter((name) => name.endsWith('.html') && !/[\\/]/.test(name)).sort();
+  const sources = new Map([['index.html', await readFile('index.html', 'utf8')]]);
+  for (const name of names) {
+    sources.set(name, await readFile(`public/${name}`, 'utf8'));
+  }
+  return {
+    sources,
+    files: new Set(files.map((name) => name.replaceAll('\\', '/'))),
+    sitemap: await readFile('public/sitemap.xml', 'utf8'),
+    workflow: await readFile('.github/workflows/ci.yml', 'utf8')
+  };
+};
+
+const build = ({ sources, ...rest }) => ({
+  ...rest,
+  pages: [...sources].map(([file, source]) => parsePage(file, source))
+});
+
+/** A copy of the site with one page edited. Throws if the edit changed nothing. */
+const edit = (site, file, from, to) => {
+  const before = site.sources.get(file);
+  const after = before.replace(from, to);
+  if (after === before) {
+    throw new Error(`the deliberate break for ${file} matched nothing`);
+  }
+  return { ...site, sources: new Map(site.sources).set(file, after) };
+};
+
+const PAGE = 'markdown-viewer.html';
+const OTHER = 'markdown-to-pdf.html';
+
+/* One deliberate break per rule, keyed by the rule's own name. */
+const BREAKS = {
+  'every page has its own title': (site) =>
+    edit(site, PAGE, /<title>[^<]*<\/title>/, site.sources.get(OTHER).match(/<title>[^<]*<\/title>/)[0]),
+  'every page has its own description': (site) =>
+    edit(site, PAGE, /<meta name="description"[^>]*>/, ''),
+  'every indexable page names itself as canonical': (site) =>
+    edit(site, PAGE, /rel="canonical" href="[^"]*"/, 'rel="canonical" href="https://markbeam.app/"'),
+  'only the listed pages are noindex': (site) =>
+    edit(site, PAGE, '</title>', '</title><meta name="robots" content="noindex">'),
+  'every page has one h1 and skips no heading level': (site) =>
+    edit(site, PAGE, /<h2>([^<]*)<\/h2>/, '<h4>$1</h4>'),
+  'every image has alt text, width and height': (site) =>
+    edit(site, PAGE, '</main>', '<img src="/og.png"></main>'),
+  'social tags match the page they are on': (site) =>
+    edit(site, PAGE, /property="og:image" content="[^"]*"/, 'property="og:image" content="https://markbeam.app/gone.png"'),
+  'structured data parses': (site) =>
+    edit(site, PAGE, '</head>', '<script type="application/ld+json">{"a":}</script></head>'),
+  'the sitemap lists exactly the indexable pages': (site) => ({
+    ...site,
+    sitemap: site.sitemap.replace('/markdown-viewer<', '/markdown-reader<')
+  }),
+  'every internal link has something to point at': (site) =>
+    edit(site, PAGE, 'href="/about"', 'href="/abuot"'),
+  'the deploy smoke test covers every indexable page': (site) => ({
+    ...site,
+    workflow: site.workflow.replaceAll('markdown-viewer', 'markdown-reader')
+  })
+};
+
+export const suite = {
+  name: 'pages',
+  async run() {
+    const site = await loadSite();
+    const checks = checkSite(build(site)).map(({ name, problems }) => ({
+      name,
+      pass: problems.length === 0,
+      detail: problems.length ? problems.join('; ') : `${site.sources.size} pages`
+    }));
+
+    const toothless = [];
+    for (const name of Object.keys(RULES)) {
+      try {
+        const broken = BREAKS[name]?.(site);
+        if (!broken) {
+          toothless.push(`${name}: no deliberate break defined`);
+        } else if (RULES[name](build(broken)).length === 0) {
+          toothless.push(`${name}: did not notice the break`);
+        }
+      } catch (error) {
+        toothless.push(`${name}: ${error.message}`);
+      }
+    }
+    checks.push({
+      name: 'every rule fails when its page is broken on purpose',
+      pass: toothless.length === 0,
+      detail: toothless.length ? toothless.join('; ') : `${Object.keys(RULES).length} rules proved`
+    });
+
+    return checks;
+  }
+};

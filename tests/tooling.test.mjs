@@ -1,4 +1,4 @@
-import { readFile, rm, writeFile } from 'node:fs/promises';
+import { readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { URL as TARGET } from './lib.mjs';
 import { refreshSources, secondsSinceTouched } from './freshness.mjs';
 import { runPool } from './pool.mjs';
@@ -123,11 +123,8 @@ export const suite = {
     const SERVED_SURFACE = [
       'index.html',
       'README.md',
-      'public/about.html',
-      'public/markdown-viewer.html',
-      'public/markdown-to-pdf.html',
-      'public/mermaid-diagrams.html',
-      'public/markdown-slides.html',
+      // Read from disk (MB-090), so a new page cannot be left out of this check.
+      ...(await readdir('public')).filter((name) => name.endsWith('.html')).map((name) => `public/${name}`),
       'public/page.css',
       'public/robots.txt',
       'public/sitemap.xml',
