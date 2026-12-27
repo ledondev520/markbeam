@@ -11,6 +11,10 @@ import { withPage, sleep, editorText } from './lib.mjs';
  * cdn.jsdelivr.net on every load, so without a worker caching that response there is no
  * editor at all — which is exactly the state T31 documented.
  *
+ * The worker has its own connection. `page.setOfflineMode(true)` cuts off the page and leaves the
+ * worker online, so for a while this suite passed while the worker fetched everything from the
+ * network (MB-095). `cutWorker` disconnects it as well, and a check proves that it is.
+ *
  * The manifest checks are guards, not evidence: they would pass against a service worker that
  * caches nothing.
  */
@@ -48,10 +52,35 @@ const editorPresent = (page) =>
     return !!el && el.getBoundingClientRect().height > 50;
   });
 
+/** The service worker's own connection. */
+const cutWorker = async (browser, offline) => {
+  const target = await browser.waitForTarget((entry) => entry.type() === 'service_worker', {
+    timeout: 10000
+  });
+  const session = await target.createCDPSession();
+  await session.send('Network.enable');
+  await session.send('Network.emulateNetworkConditions', {
+    offline,
+    latency: 0,
+    downloadThroughput: -1,
+    uploadThroughput: -1
+  });
+  return target.worker();
+};
+
+/** Whether the worker can still reach the server, going around every cache. */
+const workerReaches = (worker) =>
+  worker.evaluate(() =>
+    fetch(`/robots.txt?${Math.random()}`, { cache: 'no-store' }).then(
+      () => true,
+      () => false
+    )
+  );
+
 export const suite = {
   name: 'offline',
   async run() {
-    return withPage(async (page, errors) => {
+    return withPage(async (page, errors, browser) => {
       const checks = [];
 
       // ---------- warm the caches while online ----------
@@ -85,8 +114,16 @@ export const suite = {
 
       // ---------- cut the network ----------
 
+      const worker = await cutWorker(browser, true);
       await page.setOfflineMode(true);
       await reload(page);
+
+      const reaches = await workerReaches(worker);
+      checks.push({
+        name: 'the service worker is disconnected too, so what follows comes from the cache',
+        pass: !reaches,
+        detail: reaches ? 'the worker still reached the server' : 'its request failed'
+      });
 
       const offlineEditor = await editorPresent(page);
       checks.push({
@@ -116,6 +153,7 @@ export const suite = {
         detail: `title ${JSON.stringify(offlineShell.title)}, toolbar ${offlineShell.toolbar}, preview ${offlineShell.preview}`
       });
 
+      await cutWorker(browser, false);
       await page.setOfflineMode(false);
       await reload(page);
       await waitForController(page);
