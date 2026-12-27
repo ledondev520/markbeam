@@ -323,6 +323,18 @@ export const RULES = {
         .map((path) => `${file} links to ${path}`)
     ),
 
+  'titles and descriptions fit a search result': ({ pages }) =>
+    pages.flatMap(({ file, title, meta }) => {
+      const description = meta('description') || '';
+      return [
+        ...(title.length <= 60 ? [] : [`${file} has a title of ${title.length} characters`]),
+        ...(description.length >= 130 && description.length <= 155
+          ? []
+          : [`${file} has a description of ${description.length} characters`]),
+        ...(/\u2014/.test(title + description) ? [`${file} has an em dash in its title or description`] : [])
+      ];
+    }),
+
   'the deploy smoke test covers every indexable page': ({ pages, workflow }) => {
     const covered = new Set(
       [...workflow.matchAll(/^\s*paths="([^"]*)"/gm)].flatMap(([, list]) => list.split(/\s+/))

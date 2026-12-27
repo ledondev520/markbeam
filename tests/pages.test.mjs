@@ -77,7 +77,7 @@ const BREAKS = {
     vercel: { ...site.vercel, trailingSlash: undefined }
   }),
   'the definition is identical wherever it appears': (site) =>
-    edit(site, 'about.html', 'free, open source', 'free, open-source'),
+    edit(site, 'about.html', 'that runs in the browser', 'that runs in a browser'),
   'FAQ markup says exactly what the page says': (site) =>
     edit(site, 'about.html', '"name": "Do you track me?"', '"name": "Do you track visitors?"'),
   'the homepage says who publishes the site': (site) =>
@@ -88,6 +88,8 @@ const BREAKS = {
     edit(site, PAGE, /href="\/guides"/g, 'href="/about"'),
   'no internal link goes through a redirect': (site) =>
     edit(site, PAGE, 'href="/about"', 'href="/about.html"'),
+  'titles and descriptions fit a search result': (site) =>
+    edit(site, PAGE, /<title>/, '<title>A much longer opening than any search result has room for '),
   'the deploy smoke test covers every indexable page': (site) => ({
     ...site,
     workflow: site.workflow.replaceAll('markdown-viewer', 'markdown-reader')
