@@ -111,6 +111,10 @@ const BREAKS = {
     edit(site, PAGE, 'property="og:image:height" content="630"', 'property="og:image:height" content="600"'),
   'every page starts with a link to its content': (site) =>
     edit(site, PAGE, '<main id="content"', '<main'),
+  'Markdown copies are kept out of search results': (site) => ({
+    ...site,
+    files: new Set([...site.files, 'new-guide.md'])
+  }),
   'the deploy smoke test covers every indexable page': (site) => ({
     ...site,
     workflow: site.workflow.replaceAll('markdown-viewer', 'markdown-reader')

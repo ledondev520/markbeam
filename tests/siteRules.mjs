@@ -425,6 +425,16 @@ export const RULES = {
       .filter(({ links, html }) => links[0] !== '#content' || !/<main id="content"/.test(html))
       .map(({ file }) => `${file} has no skip link`),
 
+  'Markdown copies are kept out of search results': ({ files, vercel }) => {
+    const rules = vercel.headers.filter(({ headers }) =>
+      headers.some(({ key, value }) => key === 'X-Robots-Tag' && value === 'noindex')
+    );
+    return [...files]
+      .filter((name) => name.endsWith('.md') || name === 'llms-full.txt')
+      .filter((name) => !rules.some(({ source }) => new RegExp(`^${source}$`).test(`/${name}`)))
+      .map((name) => `vercel.json does not send noindex for /${name}`);
+  },
+
   'the deploy smoke test covers every indexable page': ({ pages, workflow }) => {
     const covered = new Set(
       [...workflow.matchAll(/^\s*paths="([^"]*)"/gm)].flatMap(([, list]) => list.split(/\s+/))

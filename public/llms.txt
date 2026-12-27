@@ -10,6 +10,8 @@ Markbeam is free, with no paid plan and no account. The source code is open unde
 
 ## Guides
 
+Each guide is also available as Markdown: add .md to its address. All of them are in [one file](https://markbeam.app/llms-full.txt).
+
 - [CSV to Markdown table converter](https://markbeam.app/csv-to-markdown-table): Paste CSV or cells copied from Excel or Google Sheets and get an aligned Markdown table. It runs in your browser, and nothing you paste is uploaded.
 - [Slides from a Markdown file, in the browser](https://markbeam.app/markdown-slides): Turn a Markdown file into slides. Separate them with three dashes, present full-screen from the browser, or export a PDF with one page per slide.
 - [Markdown to PDF, without uploading the document](https://markbeam.app/markdown-to-pdf): Turn Markdown into a PDF in your browser. Page breaks fall between blocks, diagrams and tables are included, and the document is not uploaded anywhere.

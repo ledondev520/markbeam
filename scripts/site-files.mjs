@@ -1,5 +1,6 @@
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
+import { pageToMarkdown } from './markdown.mjs';
 import { DEFINITION, NOINDEX_FILES, nodesOf, ORIGIN, parsePage } from '../tests/siteRules.mjs';
 
 /*
@@ -93,6 +94,8 @@ Markbeam is free, with no paid plan and no account. The source code is open unde
 
 ## Guides
 
+Each guide is also available as Markdown: add .md to its address. All of them are in [one file](${ORIGIN}/llms-full.txt).
+
 ${guidesIn(pages).map(entry).join('\n')}
 
 ## About
@@ -105,7 +108,14 @@ ${named('about.html', 'privacy.html', 'contact.html').join('\n')}
 /** File name in `public/` to the text it should hold. Pure, so the tests can compare. */
 export const siteFiles = (allPages) => {
   const pages = allPages.filter(({ file }) => !NOINDEX_FILES.has(file));
+  // Copies for tools that read Markdown. vercel.json keeps them out of search results.
+  const copies = [pages.find(({ file }) => file === 'about.html'), ...guidesIn(pages)].map((page) => [
+    page.file.replace(/\.html$/, '.md'),
+    pageToMarkdown(page)
+  ]);
   return {
+    ...Object.fromEntries(copies),
+    'llms-full.txt': copies.map(([, text]) => text).join('\n---\n\n'),
     'sitemap.xml': sitemap(pages),
     'feed.xml': feed(pages),
     'llms.txt': llms(pages)
