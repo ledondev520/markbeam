@@ -129,8 +129,8 @@ it rewrites what you typed.
 - **Several at once** — the menu beside the title, and folders to group them. That menu also
   renames the open document, moves it to a folder, empties it, or deletes it
 - **History** — versions are snapshotted as you pause; restore any of them
-- **Undo a deletion** — the message that announces it offers **Undo** for eight seconds, and
-  the document comes back with its history
+- **Deleting a document** — treat it as final for now, because restoring does not work reliably
+  yet. Export a copy first if you may need it
 - **Images** — paste or drop PNG, JPEG or WebP; each one is resized in your browser and
   embedded in the Markdown, never uploaded. Documents are capped at 1 MiB so one
   screenshot cannot evict your saved versions

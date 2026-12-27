@@ -34,8 +34,7 @@ local storage and stays there unless you connect a GitHub or GitLab repository y
   definition lists, `[TOC]` with links that survive every export, KaTeX maths, and optional
   typographic punctuation. GitHub-Flavored by default, CommonMark when you ask for it
 - **Several documents** — grouped into folders, with cross-document search on
-  `Ctrl+Shift+F`, an outline, an autosave history per document, and an Undo that brings
-  back a deleted document *and* its snapshots
+  `Ctrl+Shift+F`, an outline and an autosave history per document
 - **Every export** — PDF, print, standalone HTML, HTML to the clipboard with table borders
   intact, Word, Markdown, and a share link that carries the whole document in the URL
   fragment rather than on a server. Six of them — PDF, slides as PDF, HTML file, clipboard

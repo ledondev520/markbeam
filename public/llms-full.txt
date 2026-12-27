@@ -50,8 +50,9 @@ Limits in the current version
 | Price | Free, with every feature included |
 | One document | 1 MiB of text, including pasted images |
 | Pasted images | PNG, JPEG or WebP, reduced to 300 KiB and 1600 pixels on the longest side |
+| Images from other websites | Not shown on markbeam.app. Paste or drop the image instead |
 | Earlier versions | 20 for each document, and 512 KiB for all documents together |
-| Deleted documents | Undo is offered for 8 seconds after you delete |
+| Deleted documents | Treat a deletion as final. Restoring a document does not work reliably yet |
 | Saving back to a file on disk | Only in browsers that support it, such as Chrome and Edge on a computer |
 | Internet connection | Needed for the first visit, for features you have not used before, and for repositories and Gists |
 
