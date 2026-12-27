@@ -198,6 +198,9 @@ const init = () => {
   const formatting = createFormatting(editor, monaco);
 
   const outputElement = document.querySelector('#output');
+  // The welcome text in index.html has done its job; from here the preview is the app's.
+  outputElement.replaceChildren();
+  delete outputElement.dataset.boot;
   const previewPane = document.querySelector('#preview');
   const beam = document.querySelector('#split-divider');
   const titleInput = document.querySelector('#doc-title');

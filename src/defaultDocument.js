@@ -19,15 +19,20 @@
  * Mermaid is the deliberate exception to that last rule, and predates it. `:emoji:` is not an
  * exception at all: `loadEmoji()` runs at boot regardless of what the document contains.
  *
+ * - The part above "Editing, not just writing" is also served as HTML in `index.html`. After
+ *   changing it, run `npm run prerender`; `tests/seo.test.mjs` fails until the two match.
+ *
  * There is deliberately **no `---`** in here. It would render as a horizontal rule, and it
  * would also cut the document into slides in presentation mode — a tour that presents as
  * three unrelated decks is worse than one that presents as a single slide.
  */
 
-export const DEFAULT_DOCUMENT = `# Welcome to Markbeam
+export const DEFAULT_DOCUMENT = `# Welcome to Markbeam, an online Markdown editor
 
-Write Markdown on the left, watch it render on the right. Everything stays in your
-browser — no account, no upload, nothing to sign up for.
+Markbeam is a free, open source Markdown editor and viewer that runs in the browser, made for people who write or read .md files and want to keep them on their own device.
+
+Write on the left and read the result on the right. There is no account, and your documents
+stay in this browser unless you connect a repository yourself.
 
 [TOC]
 
@@ -45,6 +50,13 @@ browser — no account, no upload, nothing to sign up for.
 Prefer clicking? The toolbar above the editor does all of the formatting. Along the top
 right there are three buttons: **Copy** for the Markdown source, **Export** for every
 format Markbeam can produce, and the one that opens the palette.
+
+## Guides
+
+- [Open and read a .md file](https://markbeam.app/markdown-viewer)
+- [Turn Markdown into a PDF](https://markbeam.app/markdown-to-pdf)
+- [Draw Mermaid diagrams in Markdown](https://markbeam.app/mermaid-diagrams)
+- [Make slides from Markdown](https://markbeam.app/markdown-slides)
 
 ## What you can write
 

@@ -48,7 +48,11 @@ document.head.appendChild(codiconFace);
 export const createEditor = (resolvedTheme, { onPaletteKey, onSearchKey } = {}) => {
   defineThemes(monaco);
 
-  const editor = monaco.editor.create(document.querySelector('#editor'), {
+  const container = document.querySelector('#editor');
+  // The first lines of the welcome document stand here until Monaco is ready to draw them.
+  container.replaceChildren();
+
+  const editor = monaco.editor.create(container, {
     fontSize: 14,
     fontFamily: "'Commit Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
     lineHeight: 1.65,

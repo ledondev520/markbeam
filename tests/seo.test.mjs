@@ -1,4 +1,5 @@
-import { withPage } from './lib.mjs';
+import { readFile } from 'node:fs/promises';
+import { withPage, URL as BASE_URL } from './lib.mjs';
 
 /*
  * Search and social metadata (T27).
@@ -231,39 +232,57 @@ export const suite = {
       // ---------- content a crawler, or a visitor without JavaScript, can read ----------
 
       /*
-       * With scripting enabled the browser parses <noscript> children as raw text rather
-       * than DOM, so `textContent` hands back the markup string. That is enough to assert
-       * the content is there and substantial, without launching a second browser with
-       * JavaScript disabled.
-       *
-       * Measured before this existed: with JS off the page rendered 0 headings and 109
-       * characters, all of it button labels — a dead shell with no explanation of what the
-       * site is.
+       * Read with JavaScript genuinely off, because that is how most AI crawlers read it
+       * (MB-012). Before this the page had an empty preview and button labels.
        */
-      const noscript = await page.evaluate(() => {
-        /*
-         * There is more than one <noscript>: the first is the no-JS stylesheet in <head>.
-         * `querySelector('noscript')` returned that one — 478 characters of CSS and no
-         * heading — so the check failed against a fallback that was in fact correct. Pick
-         * the one that carries the content.
-         */
-        const el = [...document.querySelectorAll('noscript')].find((node) =>
-          /<h1[s>]/i.test(node.textContent)
-        );
-        return el ? el.textContent : null;
+      const plain = await page.browser().newPage();
+      await plain.setJavaScriptEnabled(false);
+      await plain.goto(BASE_URL, { waitUntil: 'load' });
+      const served = await plain.evaluate(() => {
+        const shown = (el) => !!el && el.getBoundingClientRect().height > 0;
+        const output = document.querySelector('#output');
+        return {
+          h1: [...document.querySelectorAll('h1')].filter(shown).map((el) => el.textContent.trim()),
+          words: shown(output) ? output.innerText.split(/\s+/).length : 0,
+          guides: [...(output?.querySelectorAll('a[href^="https://markbeam.app/"]') || [])].map(
+            (a) => new URL(a.href).pathname
+          ),
+          toolbar: shown(document.querySelector('.toolbar')),
+          notice: /needs JavaScript/.test(document.body.innerText),
+          overflow: getComputedStyle(document.body).overflowY
+        };
       });
+      await plain.close();
 
       checks.push({
-        name: 'a noscript fallback explains the app to visitors without JavaScript',
+        name: 'without JavaScript the page shows one heading, real text and links to the guides',
         pass:
-          typeof noscript === 'string' &&
-          /<h1[\s>]/i.test(noscript) &&
-          KEYWORD.test(noscript) &&
-          noscript.replace(/<[^>]*>/g, '').trim().length >= 200,
-        detail:
-          noscript === null
-            ? 'no noscript element'
-            : `${noscript.replace(/<[^>]*>/g, '').trim().length} chars of prose, h1=${/<h1[\s>]/i.test(noscript)}`
+          served.h1.length === 1 &&
+          KEYWORD.test(served.h1[0]) &&
+          served.words >= 250 &&
+          ['/markdown-viewer', '/markdown-to-pdf', '/mermaid-diagrams', '/markdown-slides'].every(
+            (path) => served.guides.includes(path)
+          ) &&
+          served.notice &&
+          !served.toolbar &&
+          served.overflow !== 'hidden',
+        detail: JSON.stringify(served)
+      });
+
+      /*
+       * The served text is a copy of the top of the welcome document. If the two drift apart,
+       * crawlers read something visitors never see, and the page jumps when the app takes over.
+       */
+      const { welcomeOpening } = await import('../scripts/prerender.mjs');
+      const html = await readFile('index.html', 'utf8');
+      const expected = await welcomeOpening(page);
+      const normal = (text) => text.replace(/\s+/g, ' ').trim();
+      checks.push({
+        name: 'the served text is exactly what the app renders for the welcome document',
+        pass:
+          normal(html).includes(normal(expected.preview)) &&
+          normal(html).includes(normal(expected.source)),
+        detail: 'if this fails, run `npm run prerender` with the dev server running'
       });
 
       // The landing page has to be reachable from the app, or nothing links to it.

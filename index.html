@@ -32,6 +32,12 @@
               : 'dark';
           }
           document.documentElement.setAttribute('data-theme', resolved);
+
+          // The welcome text in this file is for a first visit. Anyone with stored documents,
+          // or a shared one in the address, is about to see something else.
+          if (localStorage.length > 0 || location.hash.length > 1) {
+            document.documentElement.setAttribute('data-returning', '');
+          }
         } catch (e) {
           document.documentElement.setAttribute('data-theme', 'dark');
         }
@@ -182,10 +188,11 @@
     <noscript>
       <style>
         body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.6; }
-        .toolbar, .pane-tabs, .workspace, .statusbar, .toasts, .install { display: none; }
-        .noscript { max-width: 42rem; margin: 0 auto; padding: 3rem 1.25rem; }
-        .noscript h1 { font-size: 1.75rem; line-height: 1.2; }
-        .noscript a { color: #0d9488; }
+        html, body { display: block; height: auto; overflow: auto; }
+        .toolbar, .pane-tabs, .pane--editor, .beam, .statusbar, .toasts, .install { display: none; }
+        .workspace, .pane--preview { display: block !important; width: auto !important; height: auto; overflow: visible; border: 0; }
+        .noscript, #output { max-width: 42rem; margin: 0 auto; padding: 1.5rem 1.25rem; }
+        .noscript a { color: #0a7168; }
         @media (prefers-color-scheme: dark) {
           body { background: #0e1015; color: #e8edf5; }
           .noscript a { color: #4de1d0; }
@@ -204,26 +211,14 @@
   </head>
 
   <body data-view="split">
-    <!-- Without this, a visitor with JavaScript disabled got the toolbar and status bar and
-         nothing else: measured at 0 headings and 109 characters, all of it button labels,
-         with an empty editor and an empty preview. Editing genuinely requires JavaScript, so
-         this explains that rather than pretending otherwise, and points at the page that
-         does work without it. -->
+    <!-- With JavaScript off the editor cannot start. The rendered welcome text further down is
+         still readable, and this says why the rest of the page is missing. -->
     <noscript>
       <div class="noscript">
-        <h1>Markbeam — online Markdown editor with live preview</h1>
         <p>
-          Markbeam is a free, open source Markdown editor and viewer that runs in the browser, made
-          for people who write or read .md files and want to keep them on their own device.
-          It renders as you type: source on the left, formatted output on the right. You can also
-          drop a <code>.md</code> file on the window and read it, without uploading it anywhere. It supports GitHub-Flavored Markdown, Mermaid diagrams, LaTeX math, callouts
-          and task lists, and exports to PDF, HTML, Word and Markdown. Documents are stored in
-          your own browser — there is no account and nothing is uploaded.
-        </p>
-        <p>
-          The editor itself needs JavaScript to run, so it cannot start right now. Enable
-          JavaScript for this site to use it, or read
-          <a href="/about.html">what Markbeam does</a> first.
+          The Markbeam editor needs JavaScript to run, so it cannot start right now. Enable
+          JavaScript for this site to use it. Below is the start of the document the editor opens
+          with, and <a href="/about">the about page</a> describes everything Markbeam does.
         </p>
       </div>
     </noscript>
@@ -430,7 +425,14 @@
             </div>
           </div>
         </div>
-        <div id="editor"></div>
+        <div id="editor"><pre class="editor-boot" data-boot aria-hidden="true"><!-- welcome-source:start --># Welcome to Markbeam, an online Markdown editor
+
+Markbeam is a free, open source Markdown editor and viewer that runs in the browser, made for people who write or read .md files and want to keep them on their own device.
+
+Write on the left and read the result on the right. There is no account, and your documents
+stay in this browser unless you connect a repository yourself.
+
+[TOC]<!-- welcome-source:end --></pre></div>
       </section>
 
       <div
@@ -446,7 +448,80 @@
 
       <section class="pane pane--preview" id="preview" aria-label="Preview">
         <div class="preview-body" id="preview-wrapper">
-          <div id="output" class="markdown-body mb-md"></div>
+          <div id="output" class="markdown-body mb-md" data-boot><!-- welcome:start --><h1 id="welcome-to-markbeam-an-online-markdown-editor">Welcome to Markbeam, an online Markdown editor</h1>
+<p>Markbeam is a free, open source Markdown editor and viewer that runs in the browser, made for people who write or read .md files and want to keep them on their own device.</p>
+<p>Write on the left and read the result on the right. There is no account, and your documents
+stay in this browser unless you connect a repository yourself.</p>
+<nav class="mb-toc" aria-label="Table of contents"><ul><li><a href="#welcome-to-markbeam-an-online-markdown-editor">Welcome to Markbeam, an online Markdown editor</a></li><ul><li><a href="#start-here">Start here</a></li><li><a href="#guides">Guides</a></li><li><a href="#what-you-can-write">What you can write</a></li><li><a href="#editing-not-just-writing">Editing, not just writing</a></li><li><a href="#your-documents">Your documents</a></li><li><a href="#getting-it-out-again">Getting it out again</a></li><li><a href="#repositories-if-you-want-them">Repositories, if you want them</a></li><li><a href="#everything-else">Everything else</a></li></ul></ul></nav>
+<h2 id="start-here">Start here</h2>
+<table>
+<thead>
+<tr>
+<th>Do this</th>
+<th>Press</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Command palette — every feature below lives in it</td>
+<td><kbd>Ctrl</kbd>+<kbd>K</kbd></td>
+</tr>
+<tr>
+<td>Switch editor / split / preview</td>
+<td><kbd>Ctrl</kbd>+<kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td>
+</tr>
+<tr>
+<td>Bold, italic, inline code</td>
+<td><kbd>Ctrl</kbd>+<kbd>B</kbd> <kbd>I</kbd> <kbd>E</kbd></td>
+</tr>
+<tr>
+<td>Find in this document</td>
+<td><kbd>Ctrl</kbd>+<kbd>F</kbd></td>
+</tr>
+<tr>
+<td>Search every document</td>
+<td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></td>
+</tr>
+<tr>
+<td>Export a PDF</td>
+<td><kbd>Ctrl</kbd>+<kbd>S</kbd></td>
+</tr>
+</tbody></table>
+<p>Prefer clicking? The toolbar above the editor does all of the formatting. Along the top
+right there are three buttons: <strong>Copy</strong> for the Markdown source, <strong>Export</strong> for every
+format Markbeam can produce, and the one that opens the palette.</p>
+<h2 id="guides">Guides</h2>
+<ul>
+<li><a href="https://markbeam.app/markdown-viewer">Open and read a .md file</a></li>
+<li><a href="https://markbeam.app/markdown-to-pdf">Turn Markdown into a PDF</a></li>
+<li><a href="https://markbeam.app/mermaid-diagrams">Draw Mermaid diagrams in Markdown</a></li>
+<li><a href="https://markbeam.app/markdown-slides">Make slides from Markdown</a></li>
+</ul>
+<h2 id="what-you-can-write">What you can write</h2>
+<p><em>Italic</em>, <strong>bold</strong>, <code>inline code</code>, <del>strikethrough</del>, <mark>highlight</mark>, and
+<a href="https://markbeam.app">links</a>. Footnotes work as well.<sup><a id="footnote-ref-1" href="#footnote-1" data-footnote-ref="" aria-describedby="footnote-label">1</a></sup> Shortcodes like
+🎉 become emoji, and <code>[TOC]</code> — the list above — builds itself from your headings
+and links to them, in the preview, the PDF, the HTML and the Word export alike.</p>
+<ul>
+<li><input checked="" disabled="" type="checkbox" aria-label="Done"> Task lists</li>
+<li><input disabled="" type="checkbox" aria-label="Not done"> Ordered, bulleted and nested lists</li>
+<li>Tables, quotes, and fenced code with syntax highlighting</li>
+</ul>
+<p>Definition lists, from Markdown Extra:</p>
+<dl><dt>Markdown</dt><dd>Plain text that reads fine as plain text.</dd><dt>Markbeam</dt><dd>The thing rendering it half a second after you type it.</dd></dl>
+<div class="markdown-alert markdown-alert-note"><p class="markdown-alert-title"><svg viewBox="0 0 16 16" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.4"></circle><path d="M8 7.4v3.8M8 4.9v.5"></path></svg>Note</p><p>GitHub-style callouts — Note, Tip, Important, Warning and Caution.</p>
+</div>
+<p>For maths, wrap TeX in single dollar signs for an inline formula, or a pair of them on
+their own lines for a display block; KaTeX renders it. Open a <code>mermaid</code> fence for a
+diagram:</p>
+<pre class="mermaid">graph LR
+  A[Write] --&gt; B{Markbeam}
+  B --&gt; C[Preview]
+  B --&gt; D[PDF]
+  B --&gt; E[Slides]</pre>
+<p>Two parsers are available: GitHub-Flavored Markdown by default, and stricter CommonMark
+when you want it — <em>Switch to CommonMark</em> in the palette. <strong>Typographic
+punctuation</strong> — curly quotes, en dashes, ellipses — is off until you turn it on, because
+it rewrites what you typed.</p><!-- welcome:end --></div>
         </div>
       </section>
     </main>

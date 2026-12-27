@@ -256,6 +256,31 @@ body {
   height: auto;
 }
 
+/*
+ * The welcome text served in index.html, before the app has started (MB-012). It stands exactly
+ * where Monaco will draw the same lines, so nothing moves when the editor takes over.
+ */
+#editor {
+  position: relative;
+}
+
+.editor-boot {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 20px 24px 0 54px;
+  overflow: hidden;
+  color: var(--text-1);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 23px;
+  white-space: pre-wrap;
+}
+
+html[data-returning] [data-boot] {
+  visibility: hidden;
+}
+
 /* ============================ editor formatting ============================ */
 
 .format-toolbar {
