@@ -169,11 +169,11 @@ and share links are in the palette.
   paints so a reload never flashes the wrong one
 - **Offline** — after the first visit it works with no connection. *Install Markbeam* in the
   palette gives it its own window, on a desktop or a phone home screen
-- **On a phone** — below about 900 pixels the two panes become tabs, so you switch between
+- **On a phone** — up to 768 pixels wide, the two panes become tabs, so you switch between
   writing and reading instead of splitting a narrow screen
-- **Nothing is uploaded** — no account, no tracking, no font CDN. Outbound requests are the
-  ones a repository you connected makes, plus anonymous page-speed timings that say nothing
-  about you or this document
+- **Nothing is uploaded** — no account, no cookies, no font CDN. Your text leaves this device only when
+  you save it to a repository or publish a Gist. Page speed is measured while this welcome
+  text is on screen, and [the privacy page](https://markbeam.app/privacy) says what that sends
 - **Open source** — AGPL-3.0. The *Source* link in the status bar goes to the code, and it
   is there because the licence requires anyone running a modified Markbeam as a service to
   offer their users the same thing

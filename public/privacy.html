@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Privacy: what Markbeam stores and sends</title>
+    <meta name="description" content="What Markbeam keeps in your browser, what leaves your device and when, and how to delete it. No account, no cookies, no ads, and no copy of your documents.">
+    <meta name="color-scheme" content="dark light">
+
+    <link rel="canonical" href="https://markbeam.app/privacy">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Privacy: what Markbeam stores and sends">
+    <meta property="og:description" content="What Markbeam keeps in your browser, what leaves your device and when, and how to delete it. No account, no cookies, no ads, and no copy of your documents.">
+    <meta property="og:url" content="https://markbeam.app/privacy">
+    <meta property="og:image" content="https://markbeam.app/og.png">
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="alternate icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="stylesheet" href="/page.css">
+  </head>
+
+  <body>
+    <div class="wrap">
+      <header>
+        <nav><a href="/">← Open the editor</a></nav>
+      </header>
+
+      <main>
+        <h1>Privacy</h1>
+
+        <p class="lede">
+          Your documents stay in your browser. Markbeam has no account, sets no cookies, shows no
+          advertising, and keeps no copy of what you write. This page lists everything that is
+          stored and everything that is sent.
+        </p>
+
+        <h2>What is stored in your browser</h2>
+        <p>
+          Your browser keeps the following on your own device:
+        </p>
+        <ul>
+          <li>
+            Your documents, with the images you paste into them.
+          </li>
+          <li>
+            Earlier versions of each document.
+          </li>
+          <li>
+            A copy of recently deleted documents, for up to seven days.
+          </li>
+          <li>
+            Your settings, such as the theme, your custom preview CSS and which repository you
+            use.
+          </li>
+          <li>
+            A GitHub or GitLab access token, only if you tick <em>remember on this device</em>.
+            Otherwise it is forgotten when you close the tab.
+          </li>
+          <li>
+            A copy of the app itself, so that it works offline.
+          </li>
+        </ul>
+
+        <h2>What is sent when you open Markbeam</h2>
+        <p>
+          Your browser downloads the app from this site, which is hosted by <a
+          href="https://vercel.com/legal/privacy-policy">Vercel</a>, and the text editor component
+          from <a href="https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net">jsDelivr</a>.
+          As with any website, both companies receive your IP address and basic browser details
+          with those requests. The requests do not contain your documents.
+        </p>
+
+        <h2>Page-speed measurements</h2>
+        <p>
+          Markbeam uses Vercel Speed Insights to see how fast the editor starts for real visitors.
+          It reports only while the editor shows its own welcome text. Once you open or write a
+          document of your own, nothing more is reported.
+        </p>
+        <p>
+          Each report contains the page path, the timing, the part of the page that was measured,
+          your browser, operating system, device type, connection speed and country. It also
+          contains a device code made from the request, which <a
+          href="https://vercel.com/docs/speed-insights/privacy-policy">Vercel says</a> changes
+          every 24 hours and is not tied to your identity or IP address. There is no other
+          analytics on this site.
+        </p>
+
+        <h2>What is sent only when you ask</h2>
+        <ul>
+          <li>
+            <strong>GitHub or GitLab:</strong> when you save to or open from a repository, your
+            browser contacts that service directly with your access token and the document.
+            Automatic sync is off until you switch it on, and covers only documents you already
+            saved there.
+          </li>
+          <li>
+            <strong>Gists:</strong> when you publish one, the document goes to GitHub.
+          </li>
+          <li>
+            <strong>Share links:</strong> the whole document is inside the link itself, after the
+            <code>#</code>. Browsers do not send that part to a server, but anyone who has the
+            link can read the document.
+          </li>
+        </ul>
+
+        <h2>How to delete your data</h2>
+        <p>
+          Clear the site data for markbeam.app in your browser settings. That removes every
+          document, earlier version, setting and token on that device. Download anything you want
+          to keep first, because Markbeam has no other copy.
+        </p>
+
+        <h2>Questions</h2>
+        <p>
+          Markbeam is made by <a href="https://github.com/sharjeelfaiq">Sharjeel Faiq</a>. The <a
+          href="/contact">contact page</a> explains how to ask a question or report a privacy
+          problem. You can check this page against the <a
+          href="https://github.com/sharjeelfaiq/markbeam">source code</a>.
+        </p>
+      </main>
+
+      <footer>
+        <nav>
+          <a href="/">Markbeam</a>
+          <a href="/markdown-viewer">Markdown viewer</a>
+          <a href="/markdown-to-pdf">Markdown to PDF</a>
+          <a href="/mermaid-diagrams">Mermaid diagrams</a>
+          <a href="/markdown-slides">Slides</a>
+          <a href="/about">About</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/contact">Contact</a>
+          <a href="https://github.com/sharjeelfaiq/markbeam">GitHub</a>
+        </nav>
+      </footer>
+    </div>
+  </body>
+</html>

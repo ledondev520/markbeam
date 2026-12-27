@@ -56,9 +56,9 @@ local storage and stays there unless you connect a GitHub or GitLab repository y
 - **No third-party requests unless you ask for one.** Fonts are self-hosted, there is no
   analytics tag or cookie, and no page carries an external image or badge — the status bar's
   repository link is an inline SVG that fetches nothing until you click it. Page-speed
-  measurements
-  (Web Vitals, no visitor identity, nothing about your document) are collected on this domain
-  in production only. The only outbound calls are the ones repository sync makes,
+  measurements (Vercel Speed Insights) are taken in production, only while the editor shows its
+  own welcome text, and never contain your document. The [privacy page](https://markbeam.app/privacy)
+  lists what they do contain. The only outbound calls are the ones repository sync makes,
   after you connect a repository — on demand, or on a pause in typing if you switched
   automatic sync on.
 
