@@ -116,6 +116,44 @@ const exportPdfFromMenu = async (page) => {
   });
 };
 
+/*
+ * Sections of uneven length, each with one link in its heading and one in its first line. The
+ * links end up as annotations on a numbered page, which shows where the text landed (MB-093)
+ * and that ordinary links can be clicked at all (MB-094).
+ */
+const SECTIONS = 60;
+const LINKED_DOC = [
+  '[TOC]',
+  'Write to [the desk](mailto:desk@example.com), or jump [down](#section-9).',
+  ...Array.from({ length: SECTIONS }, (_, i) =>
+    [
+      `## [Section ${i}](https://example.com/heading/${i})`,
+      `[First words](https://example.com/text/${i}) ${'of a paragraph that fills some lines. '.repeat(3 + ((i * 7) % 23))}`
+    ].join('\n\n')
+  )
+].join('\n\n');
+
+/** The page each contents entry jumps to, in order. A destination names its page by object. */
+const contentsTargets = (page) =>
+  page.evaluate(async () => {
+    const text = new TextDecoder('latin1').decode(await window.__pdfBlob.arrayBuffer());
+    const pages = [...text.matchAll(/(\d+) 0 obj\s*<<\s*\/Type \/Page\b(?!s)/g)].map(([, id]) => id);
+    return [...text.matchAll(/\/Dest \[\s*(\d+) 0 R/g)].map(([, id]) => pages.indexOf(id));
+  });
+
+/** Every web link in the exported file as `[address, page, rect]`, read from the PDF itself. */
+const exportedLinks = (page) =>
+  page.evaluate(async () => {
+    const text = new TextDecoder('latin1').decode(await window.__pdfBlob.arrayBuffer());
+    return [...text.matchAll(/\/Type \/Page\b(?!s)([\s\S]*?)endobj/g)].flatMap(([, body], index) =>
+      [...body.matchAll(/\/Rect \[([^\]]+)\][^>]*?\/URI \(([^)]*)\)/g)].map(([, rect, uri]) => [
+        uri,
+        index,
+        rect.trim().split(/\s+/).map(Number)
+      ])
+    );
+  });
+
 export const suite = {
   name: 'pdf export',
   async run() {
@@ -253,6 +291,62 @@ export const suite = {
       return out;
     });
 
-    return [...checks, ...diagramChecks];
+    const linkChecks = await withPage(async (page) => {
+      await seedDocument(page, LINKED_DOC);
+      await page.evaluateOnNewDocument(() => {
+        const create = URL.createObjectURL.bind(URL);
+        URL.createObjectURL = (blob) => {
+          if ((blob.type || '').includes('pdf')) window.__pdfBlob = blob;
+          return create(blob);
+        };
+      });
+      await page.reload({ waitUntil: 'load' });
+      await ready(page);
+      await exportPdfFromMenu(page);
+      await page.waitForFunction(() => window.__pdfBlob, { timeout: 60000 }).catch(() => {});
+
+      const links = (await page.evaluate(() => !!window.__pdfBlob)) ? await exportedLinks(page) : [];
+      const pageOf = (address) => links.find(([uri]) => uri === address)?.[1];
+      const missing = [];
+      const stranded = [];
+      for (let i = 0; i < SECTIONS; i += 1) {
+        const heading = pageOf(`https://example.com/heading/${i}`);
+        const text = pageOf(`https://example.com/text/${i}`);
+        if (heading === undefined || text === undefined) {
+          missing.push(i);
+        } else if (heading !== text) {
+          stranded.push(`section ${i}: heading on page ${heading + 1}, text on page ${text + 1}`);
+        }
+      }
+      const targets = missing.length ? [] : await contentsTargets(page);
+      const wrong = targets
+        .map((target, i) => [i, target, pageOf(`https://example.com/heading/${i}`)])
+        .filter(([, target, actual]) => target !== actual)
+        .map(([i, target, actual]) => `section ${i}: jumps to ${target + 1}, is on ${actual + 1}`);
+      const boxes = links.map(([, , rect]) => rect);
+      return [
+        {
+          name: 'web and mail links can be clicked in the PDF',
+          pass: missing.length === 0 && pageOf('mailto:desk@example.com') !== undefined,
+          detail: `${links.length} links, ${missing.length} sections without theirs`
+        },
+        {
+          name: 'link areas lie on the page and have a size',
+          pass:
+            boxes.length > 0 &&
+            boxes.every(([x1, y1, x2, y2]) =>
+              Math.abs(x2 - x1) > 5 && Math.abs(y2 - y1) > 5 && Math.min(x1, x2, y1, y2) >= 0 && Math.max(x1, x2) <= 596 && Math.max(y1, y2) <= 842
+            ),
+          detail: JSON.stringify(boxes[0])
+        },
+        {
+          name: 'a contents entry jumps to the page its heading is on',
+          pass: targets.length === SECTIONS && wrong.length === 0,
+          detail: wrong.join('; ') || `${targets.length} entries`
+        }
+      ];
+    });
+
+    return [...checks, ...diagramChecks, ...linkChecks];
   }
 };

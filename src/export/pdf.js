@@ -184,7 +184,7 @@ let groupPagesIntoBands = (pages) => {
  * The coordinate mapping is exact rather than approximate:
  *
  *   pxPerMm = CONTENT_WIDTH_PX / PAGE_WIDTH_MM
- *   page n covers content y in [start, start + pageHeightPx)
+ *   page n covers content y in [start, end), which is a full page or less
  *   the image is drawn at (MARGIN_MM, MARGIN_MM), sized PAGE_WIDTH_MM x PAGE_HEIGHT_MM
  *
  * `RENDER_SCALE` never enters — it changes bitmap resolution, not geometry — and short pages
@@ -193,7 +193,7 @@ let groupPagesIntoBands = (pages) => {
  * **Measured before the band loop runs.** That loop mutates `content.style.marginTop` to shift
  * each band into view, so any rect read during it would be offset by the band's own scroll.
  */
-let collectTocLinks = (content, pages, pageHeightPx, pxPerMm) => {
+let collectTocLinks = (content, pages, pxPerMm) => {
   const anchors = Array.from(content.querySelectorAll('.mb-toc a[href^="#"]'));
   if (anchors.length === 0) {
     return [];
@@ -203,7 +203,9 @@ let collectTocLinks = (content, pages, pageHeightPx, pxPerMm) => {
   const contentLeft = content.getBoundingClientRect().left;
 
   const pageOf = (y) => {
-    const index = pages.findIndex((page) => y >= page.start && y < page.start + pageHeightPx);
+    // `end`, not a full page's height: a page that breaks early stops short of it, and what
+    // was moved to the next page would be counted on this one.
+    const index = pages.findIndex((page) => y >= page.start && y < page.end);
     // A target past the last boundary belongs to the last page rather than to none.
     return index === -1 ? pages.length - 1 : index;
   };
@@ -233,6 +235,37 @@ let collectTocLinks = (content, pages, pageHeightPx, pxPerMm) => {
   });
 
   return links;
+};
+
+/*
+ * Web and mail links, laid over the image the same way and measured at the same moment.
+ *
+ * One area per line of text, from `getClientRects()`: a link that wraps has a bounding box as
+ * wide as the paragraph, which would make the words around it clickable too.
+ */
+let collectWebLinks = (content, pages, pxPerMm) => {
+  const { top: contentTop, left: contentLeft } = content.getBoundingClientRect();
+
+  return Array.from(content.querySelectorAll('a[href]'))
+    .filter((anchor) => ['http:', 'https:', 'mailto:'].includes(anchor.protocol))
+    .filter((anchor) => !anchor.getAttribute('href').startsWith('#'))
+    .flatMap((anchor) =>
+      Array.from(anchor.getClientRects())
+        .filter((rect) => rect.width > 0 && rect.height > 0)
+        .map((rect) => {
+          const top = rect.top - contentTop;
+          const page = pages.findIndex(({ start, end }) => top >= start && top < end);
+          return {
+            page,
+            url: anchor.href,
+            x: MARGIN_MM + (rect.left - contentLeft) / pxPerMm,
+            y: MARGIN_MM + (top - (pages[page]?.start ?? 0)) / pxPerMm,
+            width: rect.width / pxPerMm,
+            height: rect.height / pxPerMm
+          };
+        })
+    )
+    .filter(({ page }) => page !== -1);
 };
 
 /** Cuts one page out of a band canvas, padded to a full page so scaling stays uniform. */
@@ -457,7 +490,8 @@ export const exportPreviewToPdf = async ({ title = 'Untitled', onProgress } = {}
     }));
     const bands = groupPagesIntoBands(pages);
     // Before the band loop: it shifts `content` per band, which would skew every rect.
-    const tocLinks = collectTocLinks(content, pages, pageHeightPx, pxPerMm);
+    const tocLinks = collectTocLinks(content, pages, pxPerMm);
+    const webLinks = collectWebLinks(content, pages, pxPerMm);
 
     const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
     let pageIndex = 0;
@@ -525,6 +559,10 @@ export const exportPreviewToPdf = async ({ title = 'Untitled', onProgress } = {}
       }
       pdf.setPage(link.sourcePage + 1);
       pdf.link(link.x, link.y, link.width, link.height, { pageNumber: link.targetPage + 1 });
+    });
+    webLinks.forEach((link) => {
+      pdf.setPage(link.page + 1);
+      pdf.link(link.x, link.y, link.width, link.height, { url: link.url });
     });
 
     pdf.save(filenameFromTitle(title));
