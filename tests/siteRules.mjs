@@ -364,6 +364,22 @@ export const RULES = {
     });
   },
 
+  'the breadcrumb on the page matches its markup': ({ pages }) =>
+    pages
+      .filter(({ file }) => file !== 'index.html' && !NOINDEX_FILES.has(file))
+      .flatMap((page) => {
+        const visible = page.html.match(/<ol class="crumbs">([\s\S]*?)<\/ol>/)?.[1] || '';
+        const shown = [...visible.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map(([, inner]) => ({
+          name: textOf(inner),
+          url: ORIGIN + (inner.match(/href="([^"]*)"/)?.[1] ?? internalPath(page.url))
+        }));
+        const marked = (nodesOf(page).find((node) => node['@type'] === 'BreadcrumbList')?.itemListElement || [])
+          .map(({ name, item }) => ({ name, url: item }));
+        return shown.length > 1 && JSON.stringify(shown) === JSON.stringify(marked)
+          ? []
+          : [`${page.file} shows ${shown.map(({ name }) => name).join(' / ') || 'none'}, marks up ${marked.map(({ name }) => name).join(' / ') || 'none'}`];
+      }),
+
   'the deploy smoke test covers every indexable page': ({ pages, workflow }) => {
     const covered = new Set(
       [...workflow.matchAll(/^\s*paths="([^"]*)"/gm)].flatMap(([, list]) => list.split(/\s+/))

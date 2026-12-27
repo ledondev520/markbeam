@@ -38,7 +38,34 @@
             },
             "publisher": {
               "@id": "https://markbeam.app/#organization"
+            },
+            "breadcrumb": {
+              "@id": "https://markbeam.app/markdown-to-pdf#breadcrumb"
             }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://markbeam.app/markdown-to-pdf#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Markbeam",
+                "item": "https://markbeam.app/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Guides",
+                "item": "https://markbeam.app/guides"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Markdown to PDF",
+                "item": "https://markbeam.app/markdown-to-pdf"
+              }
+            ]
           },
           {
             "@type": "TechArticle",
@@ -84,7 +111,14 @@
   <body>
     <div class="wrap">
       <header>
-        <nav><a href="/">← Open the editor</a></nav>
+        <nav aria-label="Breadcrumb">
+          <ol class="crumbs">
+            <li><a href="/">Markbeam</a></li>
+            <li><a href="/guides">Guides</a></li>
+            <li aria-current="page">Markdown to PDF</li>
+          </ol>
+        </nav>
+        <a href="/">Open the editor</a>
       </header>
 
       <main>

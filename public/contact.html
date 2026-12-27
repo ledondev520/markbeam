@@ -38,7 +38,28 @@
             },
             "publisher": {
               "@id": "https://markbeam.app/#organization"
+            },
+            "breadcrumb": {
+              "@id": "https://markbeam.app/contact#breadcrumb"
             }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://markbeam.app/contact#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Markbeam",
+                "item": "https://markbeam.app/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Contact",
+                "item": "https://markbeam.app/contact"
+              }
+            ]
           },
           {
             "@type": "Organization",
@@ -67,7 +88,13 @@
   <body>
     <div class="wrap">
       <header>
-        <nav><a href="/">← Open the editor</a></nav>
+        <nav aria-label="Breadcrumb">
+          <ol class="crumbs">
+            <li><a href="/">Markbeam</a></li>
+            <li aria-current="page">Contact</li>
+          </ol>
+        </nav>
+        <a href="/">Open the editor</a>
       </header>
 
       <main>
