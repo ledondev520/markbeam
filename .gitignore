@@ -71,6 +71,9 @@ node_modules/
 # Build output (Vercel builds from source)
 dist/
 
+# Written from the pages every time the dev server or a build starts
+public/sitemap.xml
+
 # Vercel
 .vercel
 

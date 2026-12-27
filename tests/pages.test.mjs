@@ -32,7 +32,7 @@ const loadSite = async () => {
     sources,
     imageSizes,
     files: new Set(files.map((name) => name.replaceAll('\\', '/'))),
-    sitemap: await readFile('public/sitemap.xml', 'utf8'),
+    sitemap: siteFiles(await readPages())['sitemap.xml'],
     workflow: await readFile('.github/workflows/ci.yml', 'utf8'),
     vercel: JSON.parse(await readFile('vercel.json', 'utf8')),
     editorSource: await readFile('src/editor/index.js', 'utf8'),
@@ -178,6 +178,22 @@ export const suite = {
       name: 'the IndexNow key file holds its own name',
       pass: key === KEY && /^[a-zA-Z0-9-]{8,128}$/.test(KEY),
       detail: key === null ? `public/${KEY}.txt is missing` : 'matches'
+    });
+
+    /*
+     * Nobody lists pages by hand: a page that exists is in the sitemap. The file itself is not
+     * in the repository, so there is no saved copy to forget.
+     */
+    const added = parsePage(
+      'brand-new.html',
+      site.sources.get(PAGE).replaceAll('/markdown-viewer"', '/brand-new"')
+    );
+    const listed = siteFiles([...(await readPages()), added])['sitemap.xml'];
+    const ignored = (await readFile('.gitignore', 'utf8')).includes('public/sitemap.xml');
+    checks.push({
+      name: 'a new page appears in the sitemap without anyone adding it',
+      pass: listed.includes('<loc>https://markbeam.app/brand-new</loc>') && ignored,
+      detail: ignored ? 'listed, and no copy is kept in git' : 'public/sitemap.xml is tracked by git'
     });
 
     const toothless = [];

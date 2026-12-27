@@ -211,8 +211,10 @@ which hides that text from people who are about to see their own document.
 ### Files made from the static pages
 
 `scripts/site-files.mjs` writes everything in `public/` that only repeats what the pages say,
-starting with `sitemap.xml`. It runs before each build, and the results are committed so the dev
-server and the suites see them. **After editing a page, update `dateModified` in its structured
+starting with `sitemap.xml`. It runs by itself before each build and each start of the dev server.
+**`sitemap.xml` is not in the repository**: every deploy writes it from the pages that exist, so a
+new page is listed without anyone adding it. The other files are committed so their changes can be
+reviewed. **After editing a page, update `dateModified` in its structured
 data and its visible date, then run `npm run site-files`.** The rules for pages, including that
 the files are up to date, are in `tests/siteRules.mjs`.
 
