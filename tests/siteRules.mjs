@@ -476,6 +476,14 @@ export const RULES = {
       .map((claim) => `${page.file} does not say "${claim}"`);
   },
 
+  'schema text is plain, without HTML tags': ({ pages }) =>
+    pages.flatMap((page) =>
+      nodesOf(page)
+        .flatMap((node) => [node.name, node.headline, node.description])
+        .filter((text) => /<\/?[a-z]+>/i.test(text ?? ''))
+        .map((text) => `${page.file} has a tag in its schema: ${text}`)
+    ),
+
   'the deploy smoke test covers every indexable page': ({ pages, workflow }) => {
     const covered = new Set(
       [...workflow.matchAll(/^\s*paths="([^"]*)"/gm)].flatMap(([, list]) => list.split(/\s+/))

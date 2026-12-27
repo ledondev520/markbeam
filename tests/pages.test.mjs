@@ -134,6 +134,7 @@ const BREAKS = {
     ...site,
     specResults: { ...site.specResults, gfm: { ...site.specResults.gfm, passed: 1 } }
   }),
+  'schema text is plain, without HTML tags': (site) => edit(site, PAGE, '"headline": "', '"headline": "<b>'),
   'the deploy smoke test covers every indexable page': (site) => ({
     ...site,
     workflow: site.workflow.replaceAll('markdown-viewer', 'markdown-reader')
