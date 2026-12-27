@@ -86,11 +86,47 @@
 
         <h2>Other ways out</h2>
         <p>
-          You can also print the document, or export it as a web page (HTML), a Word file
-          (<code>.doc</code>) or the original Markdown. If the document is a deck, export <a
-          href="/markdown-slides">one landscape page per slide</a>. Printing leaves out the
-          toolbar and the editor, and always uses a light background.
+          Print the document if you need selectable text, or export it as a web page, a Word file
+          or the original Markdown. All of them are on the <em>Export</em> button except printing.
         </p>
+        <table>
+          <caption>What each format keeps</caption>
+          <thead>
+            <tr><th scope="col">Format</th><th scope="col">Text can be selected</th><th scope="col">Links can be clicked</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">PDF</th>
+              <td>No</td>
+              <td>Only <code>[TOC]</code> entries</td>
+            </tr>
+            <tr>
+              <th scope="row">Print to PDF, <code>Ctrl</code>+<code>P</code></th>
+              <td>Yes</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="/markdown-slides">Slides as PDF</a></th>
+              <td>No</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <th scope="row">HTML file</th>
+              <td>Yes</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <th scope="row">Word (<code>.doc</code>)</th>
+              <td>Yes</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <th scope="row">Markdown</th>
+              <td>Yes, as source</td>
+              <td>Yes, once it is formatted</td>
+            </tr>
+          </tbody>
+        </table>
         <p>
           If you only need to read the file, start with the <a href="/markdown-viewer">viewer</a>.
         </p>

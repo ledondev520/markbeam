@@ -79,6 +79,11 @@ pre {
 
 pre code { padding: 0; background: none; }
 
+/* Row headers carry the subject of each row, so a table still reads when it wraps on a phone. */
+table { width: 100%; margin: 1rem 0; border-collapse: collapse; font-size: 0.95rem; }
+caption { padding-bottom: 0.5rem; color: var(--muted); text-align: left; }
+th, td { padding: 0.5rem 0.75rem 0.5rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+
 blockquote {
   margin: 1.25rem 0;
   padding: 0.35rem 0 0.35rem 1rem;
