@@ -320,6 +320,9 @@ const init = () => {
 
   editor.onDidChangeModelContent((event) => {
     const value = editor.getValue();
+    if (value && value !== DEFAULT_DOCUMENT) {
+      ownTextShown = true;
+    }
     convert(value);
     ensureMath(value);
 
@@ -2344,9 +2347,29 @@ const init = () => {
  * Vercel Web Analytics was considered at the same time and deliberately left out: page-view
  * counting per visitor is the thing the "no analytics" promise is actually about.
  */
+
+/*
+ * What a timing report may contain (MB-096). Speed Insights sends two things that can hold a
+ * person's own text: the full address, which for a share link includes the whole document after
+ * the `#`, and a CSS path to the measured element, which for a heading is its text as an id.
+ *
+ * The address is cut to its path. The CSS path is out of reach here, so nothing is reported at
+ * all once the editor has held anything but the welcome document. That gives up timings from
+ * people at work in their own documents, which is the right way round for this trade.
+ */
+let ownTextShown = false;
+
+const withoutPersonalText = (event) => {
+  if (ownTextShown) {
+    return null;
+  }
+  const url = new URL(event.url, window.location.origin);
+  return { ...event, url: url.origin + url.pathname };
+};
+
 if (import.meta.env.PROD) {
   import('@vercel/speed-insights')
-    .then(({ injectSpeedInsights }) => injectSpeedInsights())
+    .then(({ injectSpeedInsights }) => injectSpeedInsights({ beforeSend: withoutPersonalText }))
     .catch(() => {
       // Measuring how fast the app is must never be able to stop it loading.
     });

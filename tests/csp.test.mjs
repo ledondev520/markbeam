@@ -298,6 +298,17 @@ const runCommand = async (page, needle) => {
   return clicked;
 };
 
+/*
+ * What Speed Insights would be allowed to send (MB-096). Its real script is not served here, so
+ * this calls the filter that script would call, taken from the queue the build hands to it.
+ */
+const timingReport = (page) =>
+  page.evaluate(() => {
+    const filter = (window.siq || []).find(([name]) => name === 'beforeSend')?.[1];
+    const url = `${location.origin}/page?from=x#doc=SECRET`;
+    return filter ? filter({ type: 'vital', url })?.url ?? null : `no filter: ${url}`;
+  });
+
 export const suite = {
   name: 'content security policy',
   async run() {
@@ -383,6 +394,13 @@ export const suite = {
         // not a degraded editor — it is no editor at all.
         pass: booted === true,
         detail: booted ? 'editor present' : 'no editor: script-src likely blocks the CDN'
+      });
+
+      const firstReport = await timingReport(page);
+      checks.push({
+        name: 'a timing report carries the page path and nothing after it',
+        pass: firstReport === `${origin}/page`,
+        detail: String(firstReport)
       });
 
       // ---------- the lazy paths, each of which loads something new ----------
@@ -529,6 +547,12 @@ export const suite = {
           (document.querySelector('#output')?.textContent || '').includes('Policy check')
         );
       }
+
+      checks.push({
+        name: 'nothing is reported once a personal document has been open',
+        pass: (await timingReport(page)) === null,
+        detail: String(await timingReport(page))
+      });
 
       checks.push({
         name: 'a shared document opens under the policy',
