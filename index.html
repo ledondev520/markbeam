@@ -208,6 +208,9 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="alternate icon" type="image/png" sizes="32x32" href="/favicon.png">
     <script type="module" src="/src/main.js"></script>
+    <!-- src/main.js imports Monaco, and without this the browser finds that out only after it
+         has downloaded the whole bundle. The version must match src/editor/index.js. -->
+    <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/+esm">
   </head>
 
   <body data-view="split">

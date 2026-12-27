@@ -293,6 +293,17 @@ export const RULES = {
     ];
   },
 
+  'the preloaded editor is the one the app imports': ({ pages, editorSource, packageJson }) => {
+    const home = pages.find(({ file }) => file === 'index.html').html;
+    const preloaded = home.match(/rel="modulepreload"[^>]*href="([^"]+)"/)?.[1];
+    const imported = editorSource.match(/from '(https:[^']+)'/)?.[1];
+    const pinned = packageJson.devDependencies?.['monaco-editor'] ?? packageJson.dependencies?.['monaco-editor'];
+    return [
+      ...(preloaded === imported ? [] : [`index.html preloads ${preloaded}, the app imports ${imported}`]),
+      ...(imported?.includes(`@${pinned.replace(/^[^\d]*/, '')}/`) ? [] : [`package.json pins ${pinned}`])
+    ];
+  },
+
   'the deploy smoke test covers every indexable page': ({ pages, workflow }) => {
     const covered = new Set(
       [...workflow.matchAll(/^\s*paths="([^"]*)"/gm)].flatMap(([, list]) => list.split(/\s+/))

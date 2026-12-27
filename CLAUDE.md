@@ -66,6 +66,7 @@ make clean            # rm -rf dist
 
 npm test              # all browser suites  (needs `npm run dev` running)
 npm test -- mermaid   # one suite: mermaid | pdf | ui
+npm run prerender     # refresh the welcome text in index.html (needs `npm run dev`)
 ```
 
 `npm test` drives real Chrome against a **running dev server** — start `npm run dev`
@@ -150,9 +151,9 @@ change has to be carried into both:
   (`cdn.jsdelivr.net/npm/monaco-editor@0.52.2/+esm`), *not* from `node_modules`, so Vite
   never bundles it. The `package.json` entry pins the version to match that URL **and** now
   supplies one real asset: the codicon icon font, imported with `?url` in
-  `src/editor/index.js`. So the version lives in three places — the CDN URL, the
-  `package.json` entry, and that import resolving out of `node_modules`. Keep all three in
-  step.
+  `src/editor/index.js`. So the version lives in four places: the CDN URL, the
+  `modulepreload` link in `index.html`, the `package.json` entry, and that import resolving out
+  of `node_modules`. Keep them in step; the `pages` suite fails when the first three differ.
 
   **The font has to be self-hosted, and this is not cosmetic.** Monaco's own stylesheet asks
   for it relatively (`src: url(./codicon.ttf)`), and the `+esm` build injects that CSS as a
@@ -196,6 +197,22 @@ change has to be carried into both:
 stylesheet **before first paint**, so a reload never flashes the wrong theme. It duplicates
 logic in `src/theme.js` on purpose: it must be synchronous and cannot wait for a module.
 Change one, change the other.
+
+### The homepage carries the start of the welcome document
+
+`index.html` contains the opening of `src/defaultDocument.js`, rendered, inside `#output`, and a
+few lines of its source inside `#editor`. Crawlers without JavaScript read it, and visitors see
+it until Monaco arrives. **After changing the top of the welcome document, run
+`npm run prerender`** with the dev server running; the `seo` suite fails until the two match.
+The boot script sets `data-returning` when storage holds anything or the address has a fragment,
+which hides that text from people who are about to see their own document.
+
+### What page-speed reports may contain
+
+Speed Insights sends the full address, which for a share link includes the document, and a CSS
+path that can contain a heading's text as an id. `withoutPersonalText()` in `src/main.js` cuts
+the address to its path and drops every report once the editor has held anything but the welcome
+document. `/privacy` promises exactly that, so do not relax one without the other.
 
 ### Persistence
 

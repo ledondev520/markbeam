@@ -24,7 +24,9 @@ const loadSite = async () => {
     files: new Set(files.map((name) => name.replaceAll('\\', '/'))),
     sitemap: await readFile('public/sitemap.xml', 'utf8'),
     workflow: await readFile('.github/workflows/ci.yml', 'utf8'),
-    vercel: JSON.parse(await readFile('vercel.json', 'utf8'))
+    vercel: JSON.parse(await readFile('vercel.json', 'utf8')),
+    editorSource: await readFile('src/editor/index.js', 'utf8'),
+    packageJson: JSON.parse(await readFile('package.json', 'utf8'))
   };
 };
 
@@ -80,6 +82,8 @@ const BREAKS = {
     edit(site, 'about.html', '"name": "Do you track me?"', '"name": "Do you track visitors?"'),
   'the homepage says who publishes the site': (site) =>
     edit(site, 'index.html', /"founder": \{[^}]*\}/, '"founder": {}'),
+  'the preloaded editor is the one the app imports': (site) =>
+    edit(site, 'index.html', /monaco-editor@[\d.]+/, 'monaco-editor@0.0.0'),
   'the deploy smoke test covers every indexable page': (site) => ({
     ...site,
     workflow: site.workflow.replaceAll('markdown-viewer', 'markdown-reader')
