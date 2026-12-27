@@ -90,6 +90,8 @@ const BREAKS = {
     edit(site, PAGE, 'href="/about"', 'href="/about.html"'),
   'titles and descriptions fit a search result': (site) =>
     edit(site, PAGE, /<title>/, '<title>A much longer opening than any search result has room for '),
+  'every page links the site icons': (site) =>
+    edit(site, PAGE, /<link rel="apple-touch-icon"[^>]*>/, ''),
   'the deploy smoke test covers every indexable page': (site) => ({
     ...site,
     workflow: site.workflow.replaceAll('markdown-viewer', 'markdown-reader')

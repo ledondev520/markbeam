@@ -335,6 +335,13 @@ export const RULES = {
       ];
     }),
 
+  'every page links the site icons': ({ pages, files }) =>
+    pages.flatMap(({ file, html }) =>
+      ['favicon.ico', 'favicon.svg', 'favicon-96.png', 'apple-touch-icon.png']
+        .filter((icon) => !files.has(icon) || !html.includes(`href="/${icon}"`))
+        .map((icon) => `${file} does not link ${icon}`)
+    ),
+
   'the deploy smoke test covers every indexable page': ({ pages, workflow }) => {
     const covered = new Set(
       [...workflow.matchAll(/^\s*paths="([^"]*)"/gm)].flatMap(([, list]) => list.split(/\s+/))
