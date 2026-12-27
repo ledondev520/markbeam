@@ -1,6 +1,6 @@
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
-import { NOINDEX_FILES, nodesOf, parsePage } from '../tests/siteRules.mjs';
+import { NOINDEX_FILES, nodesOf, ORIGIN, parsePage } from '../tests/siteRules.mjs';
 
 /*
  * Writes the files in `public/` that only repeat what the pages already say (MB-008).
@@ -15,6 +15,9 @@ import { NOINDEX_FILES, nodesOf, parsePage } from '../tests/siteRules.mjs';
 
 const escapeXml = (text) =>
   String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/** Guides are named after their subject; /about and the like are not guides. */
+const GUIDE = /^(csv-|markdown-|mermaid-)/;
 
 const dateIn = (page, key) => nodesOf(page).find((node) => node[key])?.[key];
 
@@ -33,11 +36,50 @@ ${entries.join('')}</urlset>
 `;
 };
 
+/** The guides, newest first. The hub is what makes a page one: it lists them. */
+const guidesIn = (pages) => {
+  const listed = pages.find(({ file }) => file === 'guides.html').links;
+  return pages
+    .filter(({ url }) => listed.includes(url.slice(ORIGIN.length)))
+    .filter(({ file }) => GUIDE.test(file))
+    .sort((a, b) => dateIn(b, 'datePublished').localeCompare(dateIn(a, 'datePublished')) || a.file.localeCompare(b.file));
+};
+
+const feed = (pages) => {
+  const day = (date) => new Date(`${date}T00:00:00Z`).toUTCString();
+  const guides = guidesIn(pages);
+  const newest = guides.map((page) => dateIn(page, 'dateModified')).sort().at(-1);
+  const items = guides.map(
+    (page) => `    <item>
+      <title>${escapeXml(page.headings[0].text)}</title>
+      <link>${page.url}</link>
+      <guid>${page.url}</guid>
+      <pubDate>${day(dateIn(page, 'datePublished'))}</pubDate>
+      <description>${escapeXml(page.meta('description'))}</description>
+    </item>
+`
+  );
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<!-- Written by scripts/site-files.mjs from the pages themselves. Do not edit by hand. -->
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Markbeam guides</title>
+    <link>${ORIGIN}/guides</link>
+    <atom:link href="${ORIGIN}/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>${escapeXml(pages.find(({ file }) => file === 'guides.html').meta('description'))}</description>
+    <language>en</language>
+    <lastBuildDate>${day(newest)}</lastBuildDate>
+${items.join('')}  </channel>
+</rss>
+`;
+};
+
 /** File name in `public/` to the text it should hold. Pure, so the tests can compare. */
 export const siteFiles = (allPages) => {
   const pages = allPages.filter(({ file }) => !NOINDEX_FILES.has(file));
   return {
-    'sitemap.xml': sitemap(pages)
+    'sitemap.xml': sitemap(pages),
+    'feed.xml': feed(pages)
   };
 };
 

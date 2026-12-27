@@ -219,7 +219,7 @@ jobs:
           # a page that failed to deploy under its published URL can be caught.
           paths="$paths markdown-viewer markdown-to-pdf mermaid-diagrams markdown-slides"
           # The hub and the pages people need to trust the site (MB-046, MB-056).
-          paths="$paths privacy contact guides csv-to-markdown-table csv-to-markdown-table.js"
+          paths="$paths privacy contact guides csv-to-markdown-table csv-to-markdown-table.js feed.xml"
 
           for path in $paths; do
             live=$(curl -s -o /dev/null -w "%{http_code}" "$PRODUCTION_URL/$path" || echo "000")

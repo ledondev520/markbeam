@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Written by scripts/site-files.mjs from the pages themselves. Do not edit by hand. -->
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Markbeam guides</title>
+    <link>https://markbeam.app/guides</link>
+    <atom:link href="https://markbeam.app/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Short guides to Markdown in your browser: open and read .md files, make a PDF, draw Mermaid diagrams and present slides. Each one starts with the steps.</description>
+    <language>en</language>
+    <lastBuildDate>Sun, 27 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>CSV to Markdown table converter</title>
+      <link>https://markbeam.app/csv-to-markdown-table</link>
+      <guid>https://markbeam.app/csv-to-markdown-table</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Paste CSV or cells copied from Excel or Google Sheets and get an aligned Markdown table. It runs in your browser, and nothing you paste is uploaded.</description>
+    </item>
+    <item>
+      <title>Slides from a Markdown file, in the browser</title>
+      <link>https://markbeam.app/markdown-slides</link>
+      <guid>https://markbeam.app/markdown-slides</guid>
+      <pubDate>Mon, 31 Aug 2026 00:00:00 GMT</pubDate>
+      <description>Turn a Markdown file into slides. Separate them with three dashes, present full-screen from the browser, or export a PDF with one page per slide.</description>
+    </item>
+    <item>
+      <title>Markdown to PDF, without uploading the document</title>
+      <link>https://markbeam.app/markdown-to-pdf</link>
+      <guid>https://markbeam.app/markdown-to-pdf</guid>
+      <pubDate>Mon, 31 Aug 2026 00:00:00 GMT</pubDate>
+      <description>Turn Markdown into a PDF in your browser. Page breaks fall between blocks, diagrams and tables are included, and the document is not uploaded anywhere.</description>
+    </item>
+    <item>
+      <title>Markdown viewer: open a .md file and read it</title>
+      <link>https://markbeam.app/markdown-viewer</link>
+      <guid>https://markbeam.app/markdown-viewer</guid>
+      <pubDate>Mon, 31 Aug 2026 00:00:00 GMT</pubDate>
+      <description>Open a .md file in your browser and read it formatted. No account and no upload: the file is read on your own device, and the viewer also works offline.</description>
+    </item>
+    <item>
+      <title>Mermaid diagrams in Markdown, rendered as you type</title>
+      <link>https://markbeam.app/mermaid-diagrams</link>
+      <guid>https://markbeam.app/mermaid-diagrams</guid>
+      <pubDate>Mon, 31 Aug 2026 00:00:00 GMT</pubDate>
+      <description>Write a Mermaid diagram in Markdown and see it drawn as you type. Change its theme, then export it to PDF, HTML or Word. Free, with no account needed.</description>
+    </item>
+  </channel>
+</rss>
