@@ -468,6 +468,14 @@ export const RULES = {
       });
   },
 
+  'published test results match the saved run': ({ pages, specResults }) => {
+    const page = pages.find(({ file }) => file === 'markdown-support.html');
+    return ['commonmark', 'gfm']
+      .map((name) => `${specResults[name].passed} of ${specResults[name].total} passed`)
+      .filter((claim) => !page.text.includes(claim))
+      .map((claim) => `${page.file} does not say "${claim}"`);
+  },
+
   'the deploy smoke test covers every indexable page': ({ pages, workflow }) => {
     const covered = new Set(
       [...workflow.matchAll(/^\s*paths="([^"]*)"/gm)].flatMap(([, list]) => list.split(/\s+/))

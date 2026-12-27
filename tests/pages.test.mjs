@@ -36,6 +36,7 @@ const loadSite = async () => {
     vercel: JSON.parse(await readFile('vercel.json', 'utf8')),
     editorSource: await readFile('src/editor/index.js', 'utf8'),
     packageJson: JSON.parse(await readFile('package.json', 'utf8')),
+    specResults: JSON.parse(await readFile('docs/spec-results.json', 'utf8')),
     elsewhere: Object.fromEntries(
       await Promise.all(
         DEFINITION_ELSEWHERE.map(async (name) => [name, await readFile(name, 'utf8')])
@@ -127,6 +128,10 @@ const BREAKS = {
   'every page is within two clicks of the homepage, with two links to it': (site) => ({
     ...site,
     sources: new Map(site.sources).set('orphan.html', site.sources.get(PAGE))
+  }),
+  'published test results match the saved run': (site) => ({
+    ...site,
+    specResults: { ...site.specResults, gfm: { ...site.specResults.gfm, passed: 1 } }
   }),
   'the deploy smoke test covers every indexable page': (site) => ({
     ...site,

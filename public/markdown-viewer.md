@@ -25,6 +25,7 @@ Markbeam renders GitHub-Flavored Markdown, Mermaid diagrams, LaTeX maths, callou
 - [GitHub-Flavored Markdown](https://github.github.com/gfm/) is GitHub's version of Markdown, which adds tables, task lists, strikethrough and automatic links. Markbeam also supports footnotes, and has a stricter [CommonMark](https://commonmark.org/) mode.
 - Fenced code with syntax highlighting, and `` ```mermaid `` fences as [rendered diagrams](https://markbeam.app/mermaid-diagrams).
 - LaTeX maths through [KaTeX](https://katex.org/), `> [!NOTE]` callouts, `==highlight==`, definition lists, and `[TOC]` for a contents list built from the headings.
+- The [test results](https://markbeam.app/markdown-support) show how closely the preview follows both specifications.
 - Images embedded in the file, including base64 data URLs.
 
 ## How do I view a Markdown file offline?

@@ -1,0 +1,786 @@
+{
+  "date": "2026-12-27",
+  "browser": "Chrome/159.0.8154.113",
+  "commonmark": {
+    "version": "0.31.2",
+    "url": "https://spec.commonmark.org/0.31.2/spec.json",
+    "passed": 620,
+    "total": 652,
+    "changedBySanitiser": 27,
+    "sections": {
+      "Tabs": {
+        "passed": 9,
+        "total": 11
+      },
+      "Backslash escapes": {
+        "passed": 13,
+        "total": 13
+      },
+      "Entity and numeric character references": {
+        "passed": 15,
+        "total": 17
+      },
+      "Precedence": {
+        "passed": 1,
+        "total": 1
+      },
+      "Thematic breaks": {
+        "passed": 19,
+        "total": 19
+      },
+      "ATX headings": {
+        "passed": 18,
+        "total": 18
+      },
+      "Setext headings": {
+        "passed": 27,
+        "total": 27
+      },
+      "Indented code blocks": {
+        "passed": 12,
+        "total": 12
+      },
+      "Fenced code blocks": {
+        "passed": 25,
+        "total": 29
+      },
+      "HTML blocks": {
+        "passed": 44,
+        "total": 44
+      },
+      "Link reference definitions": {
+        "passed": 27,
+        "total": 27
+      },
+      "Paragraphs": {
+        "passed": 8,
+        "total": 8
+      },
+      "Blank lines": {
+        "passed": 1,
+        "total": 1
+      },
+      "Block quotes": {
+        "passed": 24,
+        "total": 25
+      },
+      "List items": {
+        "passed": 48,
+        "total": 48
+      },
+      "Lists": {
+        "passed": 25,
+        "total": 26
+      },
+      "Inlines": {
+        "passed": 1,
+        "total": 1
+      },
+      "Code spans": {
+        "passed": 22,
+        "total": 22
+      },
+      "Emphasis and strong emphasis": {
+        "passed": 132,
+        "total": 132
+      },
+      "Links": {
+        "passed": 75,
+        "total": 90
+      },
+      "Images": {
+        "passed": 15,
+        "total": 22
+      },
+      "Autolinks": {
+        "passed": 19,
+        "total": 19
+      },
+      "Raw HTML": {
+        "passed": 20,
+        "total": 20
+      },
+      "Hard line breaks": {
+        "passed": 15,
+        "total": 15
+      },
+      "Soft line breaks": {
+        "passed": 2,
+        "total": 2
+      },
+      "Textual content": {
+        "passed": 3,
+        "total": 3
+      }
+    },
+    "failures": [
+      {
+        "example": 2,
+        "section": "Tabs",
+        "markdown": "  \tfoo\tbaz\t\tbim\n",
+        "expected": "<pre><code>foo\tbaz\t\tbim\n</code></pre>\n",
+        "actual": "<pre><code>\tfoo\tbaz\t\tbim\n</code></pre>\n"
+      },
+      {
+        "example": 6,
+        "section": "Tabs",
+        "markdown": ">\t\tfoo\n",
+        "expected": "<blockquote>\n<pre><code>  foo\n</code></pre>\n</blockquote>\n",
+        "actual": "<blockquote>\n<pre><code>foo\n</code></pre>\n</blockquote>\n"
+      },
+      {
+        "example": 32,
+        "section": "Entity and numeric character references",
+        "markdown": "[foo](/f&ouml;&ouml; \"f&ouml;&ouml;\")\n",
+        "expected": "<p><a href=\"/f%C3%B6%C3%B6\" title=\"föö\">foo</a></p>\n",
+        "actual": "<p><a href=\"/föö\" title=\"föö\">foo</a></p>\n"
+      },
+      {
+        "example": 33,
+        "section": "Entity and numeric character references",
+        "markdown": "[foo]\n\n[foo]: /f&ouml;&ouml; \"f&ouml;&ouml;\"\n",
+        "expected": "<p><a href=\"/f%C3%B6%C3%B6\" title=\"föö\">foo</a></p>\n",
+        "actual": "<p><a href=\"/föö\" title=\"föö\">foo</a></p>\n"
+      },
+      {
+        "example": 126,
+        "section": "Fenced code blocks",
+        "markdown": "```\n",
+        "expected": "<pre><code></code></pre>\n",
+        "actual": "<pre><code>\n</code></pre>\n"
+      },
+      {
+        "example": 130,
+        "section": "Fenced code blocks",
+        "markdown": "```\n```\n",
+        "expected": "<pre><code></code></pre>\n",
+        "actual": "<pre><code>\n</code></pre>\n"
+      },
+      {
+        "example": 133,
+        "section": "Fenced code blocks",
+        "markdown": "   ```\n   aaa\n    aaa\n  aaa\n   ```\n",
+        "expected": "<pre><code>aaa\n aaa\naaa\n</code></pre>\n",
+        "actual": "<pre><code>aaa\n aaa\n  aaa\n</code></pre>\n"
+      },
+      {
+        "example": 144,
+        "section": "Fenced code blocks",
+        "markdown": "````;\n````\n",
+        "expected": "<pre><code class=\"language-;\"></code></pre>\n",
+        "actual": "<pre><code class=\"language-;\">\n</code></pre>\n"
+      },
+      {
+        "example": 237,
+        "section": "Block quotes",
+        "markdown": "> ```\nfoo\n```\n",
+        "expected": "<blockquote>\n<pre><code></code></pre>\n</blockquote>\n<p>foo</p>\n<pre><code></code></pre>\n",
+        "actual": "<blockquote>\n<pre><code>\n</code></pre>\n</blockquote>\n<p>foo</p>\n<pre><code>\n</code></pre>\n"
+      },
+      {
+        "example": 318,
+        "section": "Lists",
+        "markdown": "- a\n- ```\n  b\n\n\n  ```\n- c\n",
+        "expected": "<ul>\n<li>a</li>\n<li>\n<pre><code>b\n\n\n</code></pre>\n</li>\n<li>c</li>\n</ul>\n",
+        "actual": "<ul>\n<li>a</li>\n<li><pre><code>b\n\n</code></pre>\n</li>\n<li>c</li>\n</ul>\n"
+      },
+      {
+        "example": 497,
+        "section": "Links",
+        "markdown": "[link](foo(and(bar))\n",
+        "expected": "<p>[link](foo(and(bar))</p>\n",
+        "actual": "<p><a href=\"foo(and(bar)\">link</a></p>\n"
+      },
+      {
+        "example": 503,
+        "section": "Links",
+        "markdown": "[link](foo%20b&auml;)\n",
+        "expected": "<p><a href=\"foo%20b%C3%A4\">link</a></p>\n",
+        "actual": "<p><a href=\"foo%20bä\">link</a></p>\n"
+      },
+      {
+        "example": 507,
+        "section": "Links",
+        "markdown": "[link](/url \"title\")\n",
+        "expected": "<p><a href=\"/url%C2%A0%22title%22\">link</a></p>\n",
+        "actual": "<p><a href=\"/url\" title=\"title\">link</a></p>\n"
+      },
+      {
+        "example": 512,
+        "section": "Links",
+        "markdown": "[link [foo [bar]]](/uri)\n",
+        "expected": "<p><a href=\"/uri\">link [foo [bar]]</a></p>\n",
+        "actual": "<p>[link [foo [bar]]](/uri)</p>\n"
+      },
+      {
+        "example": 518,
+        "section": "Links",
+        "markdown": "[foo [bar](/uri)](/uri)\n",
+        "expected": "<p>[foo <a href=\"/uri\">bar</a>](/uri)</p>\n",
+        "actual": "<p><a href=\"/uri\">foo </a><a href=\"/uri\">bar</a></p>\n"
+      },
+      {
+        "example": 519,
+        "section": "Links",
+        "markdown": "[foo *[bar [baz](/uri)](/uri)*](/uri)\n",
+        "expected": "<p>[foo <em>[bar <a href=\"/uri\">baz</a>](/uri)</em>](/uri)</p>\n",
+        "actual": "<p>[foo <em><a href=\"/uri\">bar </a><a href=\"/uri\">baz</a></em>](/uri)</p>\n"
+      },
+      {
+        "example": 520,
+        "section": "Links",
+        "markdown": "![[[foo](uri1)](uri2)](uri3)\n",
+        "expected": "<p><img src=\"uri3\" alt=\"[foo](uri2)\" /></p>\n",
+        "actual": "<p>![<a href=\"uri2\"></a><a href=\"uri1\">foo</a>](uri3)</p>\n"
+      },
+      {
+        "example": 524,
+        "section": "Links",
+        "markdown": "[foo <bar attr=\"](baz)\">\n",
+        "expected": "<p>[foo <bar attr=\"](baz)\"></p>\n",
+        "actual": "<p><a href=\"baz\">foo &lt;bar attr=\"</a>\"&gt;</p>\n"
+      },
+      {
+        "example": 526,
+        "section": "Links",
+        "markdown": "[foo<https://example.com/?search=](uri)>\n",
+        "expected": "<p>[foo<a href=\"https://example.com/?search=%5D(uri)\">https://example.com/?search=](uri)</a></p>\n",
+        "actual": "<p><a href=\"uri\">foo&lt;https://example.com/?search=</a>&gt;</p>\n"
+      },
+      {
+        "example": 528,
+        "section": "Links",
+        "markdown": "[link [foo [bar]]][ref]\n\n[ref]: /uri\n",
+        "expected": "<p><a href=\"/uri\">link [foo [bar]]</a></p>\n",
+        "actual": "<p>[link [foo [bar]]]<a href=\"/uri\">ref</a></p>\n"
+      },
+      {
+        "example": 532,
+        "section": "Links",
+        "markdown": "[foo [bar](/uri)][ref]\n\n[ref]: /uri\n",
+        "expected": "<p>[foo <a href=\"/uri\">bar</a>]<a href=\"/uri\">ref</a></p>\n",
+        "actual": "<p><a href=\"/uri\">foo </a><a href=\"/uri\">bar</a></p>\n"
+      },
+      {
+        "example": 533,
+        "section": "Links",
+        "markdown": "[foo *bar [baz][ref]*][ref]\n\n[ref]: /uri\n",
+        "expected": "<p>[foo <em>bar <a href=\"/uri\">baz</a></em>]<a href=\"/uri\">ref</a></p>\n",
+        "actual": "<p><a href=\"/uri\">foo <em>bar </em></a><em><a href=\"/uri\">baz</a></em></p>\n"
+      },
+      {
+        "example": 536,
+        "section": "Links",
+        "markdown": "[foo <bar attr=\"][ref]\">\n\n[ref]: /uri\n",
+        "expected": "<p>[foo <bar attr=\"][ref]\"></p>\n",
+        "actual": "<p><a href=\"/uri\">foo &lt;bar attr=\"</a>\"&gt;</p>\n"
+      },
+      {
+        "example": 538,
+        "section": "Links",
+        "markdown": "[foo<https://example.com/?search=][ref]>\n\n[ref]: /uri\n",
+        "expected": "<p>[foo<a href=\"https://example.com/?search=%5D%5Bref%5D\">https://example.com/?search=][ref]</a></p>\n",
+        "actual": "<p><a href=\"/uri\">foo&lt;https://example.com/?search=</a>&gt;</p>\n"
+      },
+      {
+        "example": 540,
+        "section": "Links",
+        "markdown": "[ẞ]\n\n[SS]: /url\n",
+        "expected": "<p><a href=\"/url\">ẞ</a></p>\n",
+        "actual": "<p>[ẞ]</p>\n"
+      },
+      {
+        "example": 573,
+        "section": "Images",
+        "markdown": "![foo *bar*]\n\n[foo *bar*]: train.jpg \"train & tracks\"\n",
+        "expected": "<p><img src=\"train.jpg\" alt=\"foo bar\" title=\"train &amp; tracks\" /></p>\n",
+        "actual": "<p><img src=\"train.jpg\" alt=\"foo *bar*\" title=\"train &amp; tracks\"></p>\n"
+      },
+      {
+        "example": 574,
+        "section": "Images",
+        "markdown": "![foo ![bar](/url)](/url2)\n",
+        "expected": "<p><img src=\"/url2\" alt=\"foo bar\" /></p>\n",
+        "actual": "<p><img src=\"/url2\" alt=\"foo ![bar](/url)\"></p>\n"
+      },
+      {
+        "example": 575,
+        "section": "Images",
+        "markdown": "![foo [bar](/url)](/url2)\n",
+        "expected": "<p><img src=\"/url2\" alt=\"foo bar\" /></p>\n",
+        "actual": "<p><img src=\"/url2\" alt=\"foo [bar](/url)\"></p>\n"
+      },
+      {
+        "example": 576,
+        "section": "Images",
+        "markdown": "![foo *bar*][]\n\n[foo *bar*]: train.jpg \"train & tracks\"\n",
+        "expected": "<p><img src=\"train.jpg\" alt=\"foo bar\" title=\"train &amp; tracks\" /></p>\n",
+        "actual": "<p><img src=\"train.jpg\" alt=\"foo *bar*\" title=\"train &amp; tracks\"></p>\n"
+      },
+      {
+        "example": 577,
+        "section": "Images",
+        "markdown": "![foo *bar*][foobar]\n\n[FOOBAR]: train.jpg \"train & tracks\"\n",
+        "expected": "<p><img src=\"train.jpg\" alt=\"foo bar\" title=\"train &amp; tracks\" /></p>\n",
+        "actual": "<p><img src=\"train.jpg\" alt=\"foo *bar*\" title=\"train &amp; tracks\"></p>\n"
+      },
+      {
+        "example": 585,
+        "section": "Images",
+        "markdown": "![*foo* bar][]\n\n[*foo* bar]: /url \"title\"\n",
+        "expected": "<p><img src=\"/url\" alt=\"foo bar\" title=\"title\" /></p>\n",
+        "actual": "<p><img src=\"/url\" alt=\"*foo* bar\" title=\"title\"></p>\n"
+      },
+      {
+        "example": 589,
+        "section": "Images",
+        "markdown": "![*foo* bar]\n\n[*foo* bar]: /url \"title\"\n",
+        "expected": "<p><img src=\"/url\" alt=\"foo bar\" title=\"title\" /></p>\n",
+        "actual": "<p><img src=\"/url\" alt=\"*foo* bar\" title=\"title\"></p>\n"
+      }
+    ]
+  },
+  "gfm": {
+    "version": "0.29-gfm",
+    "url": "https://raw.githubusercontent.com/github/cmark-gfm/master/test/spec.txt",
+    "passed": 628,
+    "total": 672,
+    "changedBySanitiser": 26,
+    "sections": {
+      "Tabs": {
+        "passed": 9,
+        "total": 11
+      },
+      "Precedence": {
+        "passed": 1,
+        "total": 1
+      },
+      "Thematic breaks": {
+        "passed": 19,
+        "total": 19
+      },
+      "ATX headings": {
+        "passed": 18,
+        "total": 18
+      },
+      "Setext headings": {
+        "passed": 27,
+        "total": 27
+      },
+      "Indented code blocks": {
+        "passed": 12,
+        "total": 12
+      },
+      "Fenced code blocks": {
+        "passed": 25,
+        "total": 29
+      },
+      "HTML blocks": {
+        "passed": 43,
+        "total": 43
+      },
+      "Link reference definitions": {
+        "passed": 28,
+        "total": 28
+      },
+      "Paragraphs": {
+        "passed": 8,
+        "total": 8
+      },
+      "Blank lines": {
+        "passed": 1,
+        "total": 1
+      },
+      "Tables (extension)": {
+        "passed": 8,
+        "total": 8
+      },
+      "Block quotes": {
+        "passed": 24,
+        "total": 25
+      },
+      "List items": {
+        "passed": 48,
+        "total": 48
+      },
+      "Task list items (extension)": {
+        "passed": 2,
+        "total": 2
+      },
+      "Lists": {
+        "passed": 25,
+        "total": 26
+      },
+      "Inlines": {
+        "passed": 1,
+        "total": 1
+      },
+      "Backslash escapes": {
+        "passed": 13,
+        "total": 13
+      },
+      "Entity and numeric character references": {
+        "passed": 15,
+        "total": 17
+      },
+      "Code spans": {
+        "passed": 22,
+        "total": 22
+      },
+      "Emphasis and strong emphasis": {
+        "passed": 122,
+        "total": 131
+      },
+      "Strikethrough (extension)": {
+        "passed": 2,
+        "total": 2
+      },
+      "Links": {
+        "passed": 74,
+        "total": 87
+      },
+      "Images": {
+        "passed": 15,
+        "total": 22
+      },
+      "Autolinks": {
+        "passed": 15,
+        "total": 19
+      },
+      "Autolinks (extension)": {
+        "passed": 11,
+        "total": 11
+      },
+      "Raw HTML": {
+        "passed": 20,
+        "total": 20
+      },
+      "Disallowed Raw HTML (extension)": {
+        "passed": 0,
+        "total": 1
+      },
+      "Hard line breaks": {
+        "passed": 15,
+        "total": 15
+      },
+      "Soft line breaks": {
+        "passed": 2,
+        "total": 2
+      },
+      "Textual content": {
+        "passed": 3,
+        "total": 3
+      }
+    },
+    "failures": [
+      {
+        "example": 2,
+        "section": "Tabs",
+        "markdown": "  \tfoo\tbaz\t\tbim\n",
+        "expected": "<pre><code>foo\tbaz\t\tbim\n</code></pre>\n",
+        "actual": "<pre><code>\tfoo\tbaz\t\tbim\n</code></pre>\n"
+      },
+      {
+        "example": 6,
+        "section": "Tabs",
+        "markdown": ">\t\tfoo\n",
+        "expected": "<blockquote>\n<pre><code>  foo\n</code></pre>\n</blockquote>\n",
+        "actual": "<blockquote>\n<pre><code>foo\n</code></pre>\n</blockquote>\n"
+      },
+      {
+        "example": 96,
+        "section": "Fenced code blocks",
+        "markdown": "```\n",
+        "expected": "<pre><code></code></pre>\n",
+        "actual": "<pre><code>\n</code></pre>\n"
+      },
+      {
+        "example": 100,
+        "section": "Fenced code blocks",
+        "markdown": "```\n```\n",
+        "expected": "<pre><code></code></pre>\n",
+        "actual": "<pre><code>\n</code></pre>\n"
+      },
+      {
+        "example": 103,
+        "section": "Fenced code blocks",
+        "markdown": "   ```\n   aaa\n    aaa\n  aaa\n   ```\n",
+        "expected": "<pre><code>aaa\n aaa\naaa\n</code></pre>\n",
+        "actual": "<pre><code>aaa\n aaa\n  aaa\n</code></pre>\n"
+      },
+      {
+        "example": 114,
+        "section": "Fenced code blocks",
+        "markdown": "````;\n````\n",
+        "expected": "<pre><code class=\"language-;\"></code></pre>\n",
+        "actual": "<pre><code class=\"language-;\">\n</code></pre>\n"
+      },
+      {
+        "example": 215,
+        "section": "Block quotes",
+        "markdown": "> ```\nfoo\n```\n",
+        "expected": "<blockquote>\n<pre><code></code></pre>\n</blockquote>\n<p>foo</p>\n<pre><code></code></pre>\n",
+        "actual": "<blockquote>\n<pre><code>\n</code></pre>\n</blockquote>\n<p>foo</p>\n<pre><code>\n</code></pre>\n"
+      },
+      {
+        "example": 298,
+        "section": "Lists",
+        "markdown": "- a\n- ```\n  b\n\n\n  ```\n- c\n",
+        "expected": "<ul>\n<li>a</li>\n<li>\n<pre><code>b\n\n\n</code></pre>\n</li>\n<li>c</li>\n</ul>\n",
+        "actual": "<ul>\n<li>a</li>\n<li><pre><code>b\n\n</code></pre>\n</li>\n<li>c</li>\n</ul>\n"
+      },
+      {
+        "example": 328,
+        "section": "Entity and numeric character references",
+        "markdown": "[foo](/f&ouml;&ouml; \"f&ouml;&ouml;\")\n",
+        "expected": "<p><a href=\"/f%C3%B6%C3%B6\" title=\"föö\">foo</a></p>\n",
+        "actual": "<p><a href=\"/föö\" title=\"föö\">foo</a></p>\n"
+      },
+      {
+        "example": 329,
+        "section": "Entity and numeric character references",
+        "markdown": "[foo]\n\n[foo]: /f&ouml;&ouml; \"f&ouml;&ouml;\"\n",
+        "expected": "<p><a href=\"/f%C3%B6%C3%B6\" title=\"föö\">foo</a></p>\n",
+        "actual": "<p><a href=\"/föö\" title=\"föö\">foo</a></p>\n"
+      },
+      {
+        "example": 398,
+        "section": "Emphasis and strong emphasis",
+        "markdown": "__foo, __bar__, baz__\n",
+        "expected": "<p><strong>foo, bar, baz</strong></p>\n",
+        "actual": "<p><strong>foo, <strong>bar</strong>, baz</strong></p>\n"
+      },
+      {
+        "example": 426,
+        "section": "Emphasis and strong emphasis",
+        "markdown": "foo******bar*********baz\n",
+        "expected": "<p>foo<strong>bar</strong>***baz</p>\n",
+        "actual": "<p>foo<strong><strong><strong>bar</strong></strong></strong>***baz</p>\n"
+      },
+      {
+        "example": 434,
+        "section": "Emphasis and strong emphasis",
+        "markdown": "__foo __bar__ baz__\n",
+        "expected": "<p><strong>foo bar baz</strong></p>\n",
+        "actual": "<p><strong>foo <strong>bar</strong> baz</strong></p>\n"
+      },
+      {
+        "example": 435,
+        "section": "Emphasis and strong emphasis",
+        "markdown": "____foo__ bar__\n",
+        "expected": "<p><strong>foo bar</strong></p>\n",
+        "actual": "<p><strong><strong>foo</strong> bar</strong></p>\n"
+      },
+      {
+        "example": 436,
+        "section": "Emphasis and strong emphasis",
+        "markdown": "**foo **bar****\n",
+        "expected": "<p><strong>foo bar</strong></p>\n",
+        "actual": "<p><strong>foo <strong>bar</strong></strong></p>\n"
+      },
+      {
+        "example": 473,
+        "section": "Emphasis and strong emphasis",
+        "markdown": "****foo****\n",
+        "expected": "<p><strong>foo</strong></p>\n",
+        "actual": "<p><strong><strong>foo</strong></strong></p>\n"
+      },
+      {
+        "example": 474,
+        "section": "Emphasis and strong emphasis",
+        "markdown": "____foo____\n",
+        "expected": "<p><strong>foo</strong></p>\n",
+        "actual": "<p><strong><strong>foo</strong></strong></p>\n"
+      },
+      {
+        "example": 475,
+        "section": "Emphasis and strong emphasis",
+        "markdown": "******foo******\n",
+        "expected": "<p><strong>foo</strong></p>\n",
+        "actual": "<p><strong><strong><strong>foo</strong></strong></strong></p>\n"
+      },
+      {
+        "example": 477,
+        "section": "Emphasis and strong emphasis",
+        "markdown": "_____foo_____\n",
+        "expected": "<p><em><strong>foo</strong></em></p>\n",
+        "actual": "<p><em><strong><strong>foo</strong></strong></em></p>\n"
+      },
+      {
+        "example": 511,
+        "section": "Links",
+        "markdown": "[link](foo%20b&auml;)\n",
+        "expected": "<p><a href=\"foo%20b%C3%A4\">link</a></p>\n",
+        "actual": "<p><a href=\"foo%20bä\">link</a></p>\n"
+      },
+      {
+        "example": 515,
+        "section": "Links",
+        "markdown": "[link](/url \"title\")\n",
+        "expected": "<p><a href=\"/url%C2%A0%22title%22\">link</a></p>\n",
+        "actual": "<p><a href=\"/url\" title=\"title\">link</a></p>\n"
+      },
+      {
+        "example": 520,
+        "section": "Links",
+        "markdown": "[link [foo [bar]]](/uri)\n",
+        "expected": "<p><a href=\"/uri\">link [foo [bar]]</a></p>\n",
+        "actual": "<p>[link [foo [bar]]](/uri)</p>\n"
+      },
+      {
+        "example": 526,
+        "section": "Links",
+        "markdown": "[foo [bar](/uri)](/uri)\n",
+        "expected": "<p>[foo <a href=\"/uri\">bar</a>](/uri)</p>\n",
+        "actual": "<p><a href=\"/uri\">foo </a><a href=\"/uri\">bar</a></p>\n"
+      },
+      {
+        "example": 527,
+        "section": "Links",
+        "markdown": "[foo *[bar [baz](/uri)](/uri)*](/uri)\n",
+        "expected": "<p>[foo <em>[bar <a href=\"/uri\">baz</a>](/uri)</em>](/uri)</p>\n",
+        "actual": "<p>[foo <em><a href=\"/uri\">bar </a><a href=\"/uri\">baz</a></em>](/uri)</p>\n"
+      },
+      {
+        "example": 528,
+        "section": "Links",
+        "markdown": "![[[foo](uri1)](uri2)](uri3)\n",
+        "expected": "<p><img src=\"uri3\" alt=\"[foo](uri2)\" /></p>\n",
+        "actual": "<p>![<a href=\"uri2\"></a><a href=\"uri1\">foo</a>](uri3)</p>\n"
+      },
+      {
+        "example": 532,
+        "section": "Links",
+        "markdown": "[foo <bar attr=\"](baz)\">\n",
+        "expected": "<p>[foo <bar attr=\"](baz)\"></p>\n",
+        "actual": "<p><a href=\"baz\">foo &lt;bar attr=\"</a>\"&gt;</p>\n"
+      },
+      {
+        "example": 534,
+        "section": "Links",
+        "markdown": "[foo<http://example.com/?search=](uri)>\n",
+        "expected": "<p>[foo<a href=\"http://example.com/?search=%5D(uri)\">http://example.com/?search=](uri)</a></p>\n",
+        "actual": "<p><a href=\"uri\">foo&lt;http://example.com/?search=</a>&gt;</p>\n"
+      },
+      {
+        "example": 536,
+        "section": "Links",
+        "markdown": "[link [foo [bar]]][ref]\n\n[ref]: /uri\n",
+        "expected": "<p><a href=\"/uri\">link [foo [bar]]</a></p>\n",
+        "actual": "<p>[link [foo [bar]]]<a href=\"/uri\">ref</a></p>\n"
+      },
+      {
+        "example": 540,
+        "section": "Links",
+        "markdown": "[foo [bar](/uri)][ref]\n\n[ref]: /uri\n",
+        "expected": "<p>[foo <a href=\"/uri\">bar</a>]<a href=\"/uri\">ref</a></p>\n",
+        "actual": "<p><a href=\"/uri\">foo </a><a href=\"/uri\">bar</a></p>\n"
+      },
+      {
+        "example": 541,
+        "section": "Links",
+        "markdown": "[foo *bar [baz][ref]*][ref]\n\n[ref]: /uri\n",
+        "expected": "<p>[foo <em>bar <a href=\"/uri\">baz</a></em>]<a href=\"/uri\">ref</a></p>\n",
+        "actual": "<p><a href=\"/uri\">foo <em>bar </em></a><em><a href=\"/uri\">baz</a></em></p>\n"
+      },
+      {
+        "example": 544,
+        "section": "Links",
+        "markdown": "[foo <bar attr=\"][ref]\">\n\n[ref]: /uri\n",
+        "expected": "<p>[foo <bar attr=\"][ref]\"></p>\n",
+        "actual": "<p><a href=\"/uri\">foo &lt;bar attr=\"</a>\"&gt;</p>\n"
+      },
+      {
+        "example": 546,
+        "section": "Links",
+        "markdown": "[foo<http://example.com/?search=][ref]>\n\n[ref]: /uri\n",
+        "expected": "<p>[foo<a href=\"http://example.com/?search=%5D%5Bref%5D\">http://example.com/?search=][ref]</a></p>\n",
+        "actual": "<p><a href=\"/uri\">foo&lt;http://example.com/?search=</a>&gt;</p>\n"
+      },
+      {
+        "example": 581,
+        "section": "Images",
+        "markdown": "![foo *bar*]\n\n[foo *bar*]: train.jpg \"train & tracks\"\n",
+        "expected": "<p><img src=\"train.jpg\" alt=\"foo bar\" title=\"train &amp; tracks\" /></p>\n",
+        "actual": "<p><img src=\"train.jpg\" alt=\"foo *bar*\" title=\"train &amp; tracks\"></p>\n"
+      },
+      {
+        "example": 582,
+        "section": "Images",
+        "markdown": "![foo ![bar](/url)](/url2)\n",
+        "expected": "<p><img src=\"/url2\" alt=\"foo bar\" /></p>\n",
+        "actual": "<p><img src=\"/url2\" alt=\"foo ![bar](/url)\"></p>\n"
+      },
+      {
+        "example": 583,
+        "section": "Images",
+        "markdown": "![foo [bar](/url)](/url2)\n",
+        "expected": "<p><img src=\"/url2\" alt=\"foo bar\" /></p>\n",
+        "actual": "<p><img src=\"/url2\" alt=\"foo [bar](/url)\"></p>\n"
+      },
+      {
+        "example": 584,
+        "section": "Images",
+        "markdown": "![foo *bar*][]\n\n[foo *bar*]: train.jpg \"train & tracks\"\n",
+        "expected": "<p><img src=\"train.jpg\" alt=\"foo bar\" title=\"train &amp; tracks\" /></p>\n",
+        "actual": "<p><img src=\"train.jpg\" alt=\"foo *bar*\" title=\"train &amp; tracks\"></p>\n"
+      },
+      {
+        "example": 585,
+        "section": "Images",
+        "markdown": "![foo *bar*][foobar]\n\n[FOOBAR]: train.jpg \"train & tracks\"\n",
+        "expected": "<p><img src=\"train.jpg\" alt=\"foo bar\" title=\"train &amp; tracks\" /></p>\n",
+        "actual": "<p><img src=\"train.jpg\" alt=\"foo *bar*\" title=\"train &amp; tracks\"></p>\n"
+      },
+      {
+        "example": 593,
+        "section": "Images",
+        "markdown": "![*foo* bar][]\n\n[*foo* bar]: /url \"title\"\n",
+        "expected": "<p><img src=\"/url\" alt=\"foo bar\" title=\"title\" /></p>\n",
+        "actual": "<p><img src=\"/url\" alt=\"*foo* bar\" title=\"title\"></p>\n"
+      },
+      {
+        "example": 597,
+        "section": "Images",
+        "markdown": "![*foo* bar]\n\n[*foo* bar]: /url \"title\"\n",
+        "expected": "<p><img src=\"/url\" alt=\"foo bar\" title=\"title\" /></p>\n",
+        "actual": "<p><img src=\"/url\" alt=\"*foo* bar\" title=\"title\"></p>\n"
+      },
+      {
+        "example": 610,
+        "section": "Autolinks",
+        "markdown": "<http://foo.bar/baz bim>\n",
+        "expected": "<p>&lt;http://foo.bar/baz bim&gt;</p>\n",
+        "actual": "<p>&lt;<a href=\"http://foo.bar/baz\">http://foo.bar/baz</a> bim&gt;</p>\n"
+      },
+      {
+        "example": 616,
+        "section": "Autolinks",
+        "markdown": "< http://foo.bar >\n",
+        "expected": "<p>&lt; http://foo.bar &gt;</p>\n",
+        "actual": "<p>&lt; <a href=\"http://foo.bar\">http://foo.bar</a> &gt;</p>\n"
+      },
+      {
+        "example": 619,
+        "section": "Autolinks",
+        "markdown": "http://example.com\n",
+        "expected": "<p>http://example.com</p>\n",
+        "actual": "<p><a href=\"http://example.com\">http://example.com</a></p>\n"
+      },
+      {
+        "example": 620,
+        "section": "Autolinks",
+        "markdown": "foo@bar.example.com\n",
+        "expected": "<p>foo@bar.example.com</p>\n",
+        "actual": "<p><a href=\"mailto:foo@bar.example.com\">foo@bar.example.com</a></p>\n"
+      },
+      {
+        "example": 652,
+        "section": "Disallowed Raw HTML (extension)",
+        "markdown": "<strong> <title> <style> <em>\n\n<blockquote>\n  <xmp> is disallowed.  <XMP> is also disallowed.\n</blockquote>\n",
+        "expected": "<p><strong> &lt;title> &lt;style> <em></p>\n<blockquote>\n  &lt;xmp> is disallowed.  &lt;XMP> is also disallowed.\n</blockquote>\n",
+        "actual": "<p><strong> <title> &lt;style&gt; &lt;em&gt;&lt;/p&gt;\n&lt;blockquote&gt;\n  &lt;xmp&gt; is disallowed.  &lt;XMP&gt; is also disallowed.\n&lt;/blockquote&gt;\n</title></strong></p>"
+      }
+    ]
+  }
+}

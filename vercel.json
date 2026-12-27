@@ -34,7 +34,7 @@
       ]
     },
     {
-      "source": "/(about|csv-to-markdown-table|markdown-slides|markdown-to-pdf|markdown-viewer|mermaid-diagrams).md",
+      "source": "/(about|csv-to-markdown-table|markdown-slides|markdown-support|markdown-to-pdf|markdown-viewer|mermaid-diagrams).md",
       "headers": [
         { "key": "Content-Type", "value": "text/markdown; charset=utf-8" },
         { "key": "X-Robots-Tag", "value": "noindex" },

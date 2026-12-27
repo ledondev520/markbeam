@@ -16,6 +16,13 @@
       <description>Paste CSV or cells copied from Excel or Google Sheets and get an aligned Markdown table. It runs in your browser, and nothing you paste is uploaded.</description>
     </item>
     <item>
+      <title>How closely Markbeam follows CommonMark and GFM</title>
+      <link>https://markbeam.app/markdown-support</link>
+      <guid>https://markbeam.app/markdown-support</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Markbeam passes 620 of 652 CommonMark examples and 628 of 672 GFM examples. See the method, every section with a failure, and how to repeat the test.</description>
+    </item>
+    <item>
       <title>Slides from a Markdown file, in the browser</title>
       <link>https://markbeam.app/markdown-slides</link>
       <guid>https://markbeam.app/markdown-slides</guid>
