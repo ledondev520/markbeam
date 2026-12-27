@@ -131,7 +131,12 @@ export const suite = {
           return { present: false };
         }
         try {
-          return { present: true, data: JSON.parse(node.textContent) };
+          const data = JSON.parse(node.textContent);
+          // The page describes several things (MB-040); this suite is about the app itself.
+          const app = (data['@graph'] || [data]).find((entry) =>
+            [entry['@type']].flat().some((type) => /Application$/.test(type))
+          );
+          return { present: true, context: data['@context'], data: app };
         } catch (error) {
           return { present: true, error: error.message };
         }
@@ -143,8 +148,8 @@ export const suite = {
         pass:
           jsonLd.present &&
           !jsonLd.error &&
-          ld['@context'] === 'https://schema.org' &&
-          ld['@type'] === 'SoftwareApplication' &&
+          jsonLd.context === 'https://schema.org' &&
+          [ld['@type']].flat().includes('SoftwareApplication') &&
           // Both fields, not `name || description`: the name is the brand and never
           // contains the keyword, so the short-circuit made this assert nothing useful.
           KEYWORD.test(`${ld.name || ''} ${ld.description || ''}`) &&

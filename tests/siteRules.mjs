@@ -272,6 +272,27 @@ export const RULES = {
       return [...problems, ...unmarked];
     }),
 
+  'the homepage says who publishes the site': ({ pages, files }) => {
+    const home = pages.find(({ file }) => file === 'index.html');
+    const about = pages.find(({ file }) => file === 'about.html');
+    const find = (type) => nodesOf(home).find((node) => [node['@type']].flat().includes(type));
+    const [organization, website, founder] = ['Organization', 'WebSite', 'Person'].map(find);
+    if (!organization || !website || !founder) {
+      return ['index.html lacks an Organization, a WebSite or a Person'];
+    }
+    const logo = internalPath(organization.logo?.url || '');
+    return [
+      ...(organization.name === website.name ? [] : ['the organization and site names differ']),
+      ...(organization.description === DEFINITION ? [] : ['the description is not the definition']),
+      ...(logo && files.has(logo.slice(1)) ? [] : ['the logo is not a file in public/']),
+      ...(organization.founder?.['@id'] === founder['@id'] ? [] : ['the founder is not linked']),
+      ...(about.text.includes(founder.name) ? [] : ['/about does not name the founder']),
+      ...organization.sameAs
+        .filter((url) => !about.links.includes(url))
+        .map((url) => `/about does not link to ${url}`)
+    ];
+  },
+
   'the deploy smoke test covers every indexable page': ({ pages, workflow }) => {
     const covered = new Set(
       [...workflow.matchAll(/^\s*paths="([^"]*)"/gm)].flatMap(([, list]) => list.split(/\s+/))

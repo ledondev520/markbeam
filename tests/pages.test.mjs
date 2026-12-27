@@ -78,6 +78,8 @@ const BREAKS = {
     edit(site, 'about.html', 'free, open source', 'free, open-source'),
   'FAQ markup says exactly what the page says': (site) =>
     edit(site, 'about.html', '"name": "Do you track me?"', '"name": "Do you track visitors?"'),
+  'the homepage says who publishes the site': (site) =>
+    edit(site, 'index.html', /"founder": \{[^}]*\}/, '"founder": {}'),
   'the deploy smoke test covers every indexable page': (site) => ({
     ...site,
     workflow: site.workflow.replaceAll('markdown-viewer', 'markdown-reader')

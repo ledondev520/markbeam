@@ -97,35 +97,77 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "Markbeam",
-        "alternateName": "Markdown Viewer",
-        "description": "An online Markdown editor with live preview, Mermaid diagrams, math rendering and export to PDF, HTML, Word and Markdown. Runs entirely in the browser.",
-        "url": "https://markbeam.app/",
-        "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "Any",
-        "browserRequirements": "Requires JavaScript",
-        "isAccessibleForFree": true,
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
-        "featureList": [
-          "Live Markdown preview",
-          "Opens and reads .md files locally, with nothing uploaded",
-          "Mermaid diagrams",
-          "LaTeX math rendering",
-          "Table editing: add and remove rows and columns, set column alignment",
-          "Presentation mode with slide export to PDF",
-          "Paste or drop images, processed and stored locally",
-          "Export to PDF, HTML, Word and Markdown",
-          "Custom preview CSS",
-          "Shareable links",
-          "Autosave history and a recoverable trash",
-          "Optional sync to a GitHub or GitLab repository, or a Gist",
-          "Documents stored locally, with no account and nothing uploaded",
-          "Works offline after the first visit"
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://markbeam.app/#organization",
+            "name": "Markbeam",
+            "url": "https://markbeam.app/",
+            "description": "Markbeam is a free, open source Markdown editor and viewer that runs in the browser, made for people who write or read .md files and want to keep them on their own device.",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://markbeam.app/icon-512.png",
+              "width": 512,
+              "height": 512
+            },
+            "founder": {
+              "@id": "https://markbeam.app/#founder"
+            },
+            "sameAs": [
+              "https://github.com/sharjeelfaiq/markbeam"
+            ]
+          },
+          {
+            "@type": "Person",
+            "@id": "https://markbeam.app/#founder",
+            "name": "Sharjeel Faiq",
+            "url": "https://github.com/sharjeelfaiq"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://markbeam.app/#website",
+            "name": "Markbeam",
+            "url": "https://markbeam.app/",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://markbeam.app/#organization"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://markbeam.app/#app",
+            "name": "Markbeam",
+            "description": "Markbeam is a free, open source Markdown editor and viewer that runs in the browser, made for people who write or read .md files and want to keep them on their own device.",
+            "url": "https://markbeam.app/",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires JavaScript",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "Live Markdown preview",
+              "Opens and reads .md files locally, with nothing uploaded",
+              "Mermaid diagrams",
+              "LaTeX math rendering",
+              "Table editing: add and remove rows and columns, set column alignment",
+              "Presentation mode with slide export to PDF",
+              "Paste or drop images, processed and stored locally",
+              "Export to PDF, HTML, Word and Markdown",
+              "Custom preview CSS",
+              "Shareable links",
+              "Autosave history and a recoverable trash",
+              "Optional sync to a GitHub or GitLab repository, or a Gist",
+              "Documents stored locally, with no account and nothing uploaded",
+              "Works offline after the first visit"
+            ],
+            "publisher": {
+              "@id": "https://markbeam.app/#organization"
+            }
+          }
         ]
       }
     </script>
