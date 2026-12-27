@@ -162,7 +162,9 @@ export const suite = {
        */
       const claim = await page.evaluate(async () => {
         const node = document.querySelector('script[type="application/ld+json"]');
-        const ld = node ? JSON.parse(node.textContent) : {};
+        const data = node ? JSON.parse(node.textContent) : {};
+        // The page describes several things in one graph (MB-040); the features are the app's.
+        const ld = (data['@graph'] || [data]).find((entry) => entry.featureList) || {};
         const registrations = await navigator.serviceWorker.getRegistrations();
         return {
           advertises: (ld.featureList || []).some((f) => /offline/i.test(String(f))),
