@@ -12,55 +12,55 @@ local storage and stays there unless you connect a GitHub or GitLab repository y
 
 ## What it does
 
-- **Live preview** — Monaco on the left, rendered Markdown on the right, synced both ways
+- **Live preview**: Monaco on the left, rendered Markdown on the right, synced both ways
   as you scroll
-- **Mermaid diagrams** — ` ```mermaid ` fences render as you type, with a debounce so a
+- **Mermaid diagrams**: ` ```mermaid ` fences render as you type, with a debounce so a
   half-typed diagram does not flash errors at you
-- **Local images** — paste or drop PNG, JPEG and WebP files; they are resized and embedded
+- **Local images**: paste or drop PNG, JPEG and WebP files; they are resized and embedded
   in the Markdown without being uploaded
-- **Edit a file on disk** — open a `.md` from a folder and save back to *that file*, rather than
+- **Edit a file on disk**: open a `.md` from a folder and save back to *that file*, rather than
   copying in and copying out. Chromium only; other browsers keep today's drop-and-download path
-  and are offered nothing that cannot work. A file changed underneath you is never overwritten —
+  and are offered nothing that cannot work. A file changed underneath you is never overwritten:
   both versions are kept, the same rule repository sync follows
-- **PDF export** — page breaks fall between blocks, so a heading or a table row is never
+- **PDF export**: page breaks fall between blocks, so a heading or a table row is never
   sliced in half
-- **Table editing** — add and remove rows and columns and change a column's alignment from
+- **Table editing**: add and remove rows and columns and change a column's alignment from
   the palette, with the cursor in the table. The source is rewritten aligned, and a cell
   containing a pipe stays escaped
-- **Presentation mode** — `---` separates slides; present full-screen with the arrow keys, or
+- **Presentation mode**: `---` separates slides; present full-screen with the arrow keys, or
   export the deck as a PDF with one landscape page per slide
-- **GitHub-style alerts** — `> [!NOTE]`, `TIP`, `IMPORTANT`, `WARNING`, `CAUTION`
-- **The rest of the syntax** — footnotes, task lists, `==highlight==`, `:emoji:` shortcodes,
+- **GitHub-style alerts**: `> [!NOTE]`, `TIP`, `IMPORTANT`, `WARNING`, `CAUTION`
+- **The rest of the syntax**: footnotes, task lists, `==highlight==`, `:emoji:` shortcodes,
   definition lists, `[TOC]` with links that survive every export, KaTeX maths, and optional
   typographic punctuation. GitHub-Flavored by default, CommonMark when you ask for it
-- **Several documents** — grouped into folders, with cross-document search on
+- **Several documents**: grouped into folders, with cross-document search on
   `Ctrl+Shift+F`, an outline and an autosave history per document
-- **Every export** — PDF, print, standalone HTML, HTML to the clipboard with table borders
+- **Every export**: PDF, print, standalone HTML, HTML to the clipboard with table borders
   intact, Word, Markdown, and a share link that carries the whole document in the URL
-  fragment rather than on a server. Six of them — PDF, slides as PDF, HTML file, clipboard
-  HTML, Word, Markdown — sit on one **Export** button rather than only in the palette
-- **Custom preview CSS** — scoped to the preview and carried into the HTML and Word exports.
+  fragment rather than on a server. Six of them (PDF, slides as PDF, HTML file, clipboard
+  HTML, Word, Markdown) sit on one **Export** button rather than only in the palette
+- **Custom preview CSS**: scoped to the preview and carried into the HTML and Word exports.
   The PDF excludes it on purpose: that export rasterises the page, and CSS its renderer
   cannot parse yields a blank document rather than an error
-- **Three view modes** — edit, split, read, with a draggable divider
+- **Three view modes**: edit, split, read, with a draggable divider
 - **Light, dark and system themes**, resolved before first paint so a reload never flashes
-- **Offline, and installable** — a service worker serves a second visit with no connection,
+- **Offline, and installable**: a service worker serves a second visit with no connection,
   and Markbeam offers to install itself once you have actually used it: never on arrival,
   never twice after you decline, and always available from the palette
 - **Command palette** on `Ctrl+K`
-- **GitHub and GitLab sync** — save the open document to a repository, or open one from it,
+- **GitHub and GitLab sync**: save the open document to a repository, or open one from it,
   with a scoped token you supply, and publish to a secret or public Gist. Manual by default.
   **Automatic sync is opt-in**: once on, a document you have already saved is resent when you
-  pause typing — never one you have not saved there yourself, and never on a blind timer
-- **Conflicts are never merged** — if the remote moved since you last wrote it, both versions
+  pause typing. It never sends one you have not saved there yourself, and never runs on a blind timer
+- **Conflicts are never merged**: if the remote moved since you last wrote it, both versions
   are kept as separate documents and you pick. Nothing is overwritten
 - **No third-party requests unless you ask for one.** Fonts are self-hosted, there is no
-  analytics tag or cookie, and no page carries an external image or badge — the status bar's
+  analytics tag or cookie, and no page carries an external image or badge. The status bar's
   repository link is an inline SVG that fetches nothing until you click it. Page-speed
   measurements (Vercel Speed Insights) are taken in production, only while the editor shows its
   own welcome text, and never contain your document. The [privacy page](https://markbeam.app/privacy)
   lists what they do contain. The only outbound calls are the ones repository sync makes,
-  after you connect a repository — on demand, or on a pause in typing if you switched
+  after you connect a repository: on demand, or on a pause in typing if you switched
   automatic sync on.
 
 ## Getting started
@@ -77,12 +77,12 @@ Requires Node 22+.
 
 ## Tests
 
-The suites drive a real Chrome against a **running dev server** — Monaco, Mermaid and
+The suites drive a real Chrome against a **running dev server**, because Monaco, Mermaid and
 canvas rasterisation cannot be meaningfully tested without one.
 
 ```
 npm run dev          # in one terminal
-npm test             # in another — runs every suite
+npm test             # in another, runs every suite
 npm test -- mermaid  # substring match on a suite name; several names may be given
 ```
 
@@ -120,7 +120,7 @@ they need a credential and they write to a real repository, and a suite that qui
 without one would report success for a run that never happened.
 
 ```
-cp .env.example .env     # then put a real token in it — .env is gitignored
+cp .env.example .env     # then put a real token in it (.env is gitignored)
 node tests/live/github.mjs
 node tests/live/gitlab.mjs
 ```
@@ -128,7 +128,7 @@ node tests/live/gitlab.mjs
 The four variables can equally be real environment variables, which win over `.env` so a stale
 file cannot silently override a one-off run. GitHub wants a fine-grained token with
 **Contents: read and write on a single scratch repository**; GitLab wants `api` scope, and a
-**project** access token if your plan has them — a personal one is account-wide.
+**project** access token if your plan has them, because a personal one is account-wide.
 
 Each creates a file, updates it, lists it, reads it back, checks a rejected token is refused
 with a 401 whose message names no credential, then deletes what it made. The GitLab one also
@@ -156,7 +156,7 @@ src/
   share.js           document <-> URL fragment codec
   openFile.js        reading and validating a dropped or picked file
   fileSystem.js      opening and writing a real file on disk; the no-merge rule
-  fileHandles.js     where a file handle lives — the app's only IndexedDB
+  fileHandles.js     where a file handle lives, the app's only IndexedDB
   images.js          paste/drop decode, resize to WebP, embed
   documentLimits.js  the 1 MiB ceiling images are measured against
   customCss.js       user stylesheet, parsed and scoped to the preview
@@ -179,7 +179,7 @@ Every colour, space, radius and duration is a design token in `src/styles/tokens
 two themes are the same token names with different ramps.
 
 **Read [`CLAUDE.md`](CLAUDE.md) before changing anything.** Several parts of this codebase
-look arbitrary and are not — the Mermaid render-version guard, the deliberately
+look arbitrary and are not: the Mermaid render-version guard, the deliberately
 inconsistent dependency loading, and the reason the PDF exporter depends on
 `html2canvas-pro` rather than `html2canvas`. Each is documented there with the failure that
 produced it.
@@ -189,7 +189,7 @@ measurements kept for every completed item.
 
 ## Contributing
 
-Pull requests are welcome — see [`CONTRIBUTING.md`](CONTRIBUTING.md). Commits need a DCO
+Pull requests are welcome. See [`CONTRIBUTING.md`](CONTRIBUTING.md). Commits need a DCO
 sign-off (`git commit -s`), and a change needs a test that failed before it.
 
 New here? Start with an issue labeled
@@ -203,8 +203,8 @@ reported privately as [SECURITY.md](SECURITY.md) describes.
 [AGPL-3.0-only](LICENSE) © Sharjeel Faiq
 
 Read it, fork it, change it, run it. The one obligation: if you run a **modified** version as a
-service other people can reach, you must offer them the source of your version — §13, and the
-reason this licence rather than a permissive one. A link in the interface satisfies it, which is
+service other people can reach, you must offer them the source of your version. That is §13, and the
+reason for this licence rather than a permissive one. A link in the interface satisfies it, which is
 what the *Source* link in the status bar is.
 
 Markbeam was MIT until 2026-09-01. Anything published before that date stays MIT for whoever

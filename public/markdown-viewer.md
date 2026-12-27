@@ -42,9 +42,9 @@ Two limits follow from that. Clearing the site data for this domain deletes your
 
 Use the outline to jump between headings, search to find a word, and synced scrolling to keep the source beside the text you are reading.
 
-- **Outline** — `Ctrl`+`K` → *Document outline* lists every heading and jumps to it.
-- **Find** — `Ctrl`+`F` inside the document, `Ctrl`+`Shift`+`F` across every document you have open.
-- **Sync scroll** — the two panes follow each other, so the source stays beside whatever you are reading.
+- **Outline**: `Ctrl`+`K` → *Document outline* lists every heading and jumps to it.
+- **Find**: `Ctrl`+`F` inside the document, `Ctrl`+`Shift`+`F` across every document you have open.
+- **Sync scroll**: the two panes follow each other, so the source stays beside whatever you are reading.
 
 Shortcuts for reading. On a Mac, use Cmd in place of Ctrl.
 

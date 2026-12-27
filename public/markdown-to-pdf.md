@@ -9,7 +9,7 @@ To turn Markdown into a PDF, open or paste the document in Markbeam, click *Expo
 Open your document in [the editor](https://markbeam.app/), click *Export* and pick *PDF*. The file downloads to your device.
 
 1. Open or paste your Markdown.
-2. Click *Export* in the toolbar and pick *PDF* — or press `Ctrl`+`S`, which goes straight there.
+2. Click *Export* in the toolbar and pick *PDF*, or press `Ctrl`+`S`, which goes straight there.
 3. The button counts pages as it works; the file downloads when it reaches the last one.
 
 Long documents take longer. In a test on 27 December 2026, 13 pages took about 2 seconds, 26 pages about 5 and 52 pages about 13. That was Chrome 159 on a desktop computer with an AMD Ryzen 5 3600 processor, using plain text with small tables. You can repeat it with [the script](https://github.com/sharjeelfaiq/markbeam/blob/main/scripts/time-pdf.mjs). Your own computer does the work, so its speed decides the time.

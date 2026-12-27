@@ -80,6 +80,8 @@ const BREAKS = {
     edit(site, PAGE, '</main>', '<img src="/og.png"></main>'),
   'social tags match the page they are on': (site) =>
     edit(site, PAGE, /property="og:image" content="[^"]*"/, 'property="og:image" content="https://markbeam.app/gone.png"'),
+  'no page text uses an em dash': (site) =>
+    edit(site, PAGE, '</main>', '<p>One \u2014 two</p></main>'),
   'structured data parses': (site) =>
     edit(site, PAGE, '</head>', '<script type="application/ld+json">{"a":}</script></head>'),
   'the sitemap lists exactly the indexable pages': (site) => ({

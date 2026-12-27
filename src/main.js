@@ -677,7 +677,7 @@ const init = () => {
    */
   let announceDeletion = (kept, removedId) => {
     if (!kept) {
-      toast('Document deleted — too large to keep a copy');
+      toast('Document deleted. It was too large to keep a copy');
       return;
     }
 
@@ -1173,7 +1173,7 @@ const init = () => {
     if (result.url) {
       try {
         await navigator.clipboard.writeText(result.url);
-        toast(`Gist published — link copied (${isPublic ? 'public' : 'secret'})`);
+        toast(`Gist published, link copied (${isPublic ? 'public' : 'secret'})`);
         return;
       } catch (error) {
         // Clipboard denied; the URL still has to reach them somehow.
@@ -1331,7 +1331,7 @@ const init = () => {
     if (!handle) {
       toastError(
         binding
-          ? `Open “${binding.name}” from disk again — this browser did not keep the file`
+          ? `Open “${binding.name}” from disk again. This browser did not keep the file`
           : 'This document did not come from a file on disk'
       );
       return;
@@ -1348,7 +1348,7 @@ const init = () => {
     try {
       ({ file } = await readHandle(handle));
     } catch (error) {
-      toastError('Could not read that file — it may have been moved or deleted');
+      toastError('Could not read that file. It may have been moved or deleted');
       return;
     }
 
@@ -1363,11 +1363,11 @@ const init = () => {
         // path uses this helper rather than `createDocument()`.
         addDocumentSilently(`${theirs.title} (on disk)`, theirs.text);
         toastError(
-          `“${handle.name}” changed on disk — kept both, the file's version is a separate document`
+          `“${handle.name}” changed on disk. Kept both: the file's version is a separate document`
         );
         return;
       }
-      toastError(`“${handle.name}” changed on disk and could not be read — nothing was written`);
+      toastError(`“${handle.name}” changed on disk and could not be read. Nothing was written`);
       return;
     }
 
@@ -1435,7 +1435,7 @@ const init = () => {
      */
     onConflict: ({ binding, remoteText }) => {
       addDocumentSilently(`${titleFromFilename(binding.path)} (from ${remoteLabel(binding.provider)})`, remoteText);
-      toastError(`${binding.path} changed on ${remoteLabel(binding.provider)} — kept both copies`);
+      toastError(`${binding.path} changed on ${remoteLabel(binding.provider)}. Kept both copies`);
     },
     /*
      * Deliberately silent on success. A background operation that announces itself every
@@ -1463,7 +1463,7 @@ const init = () => {
       }
       toast(
         autoSyncOn
-          ? 'Automatic sync on — saved documents resync when you pause'
+          ? 'Automatic sync is on. Saved documents resync when you pause'
           : 'Automatic sync off'
       );
     }
@@ -1639,7 +1639,7 @@ const init = () => {
       await navigator.clipboard.writeText(editor.getValue());
       toast('Markdown copied to clipboard');
     } catch (error) {
-      toastError('Could not copy — clipboard access was denied');
+      toastError('Could not copy. Clipboard access was denied');
     }
   };
 
@@ -1652,7 +1652,7 @@ const init = () => {
       await copyPreviewAsHtml(outputElement);
       toast('Rendered HTML copied to clipboard');
     } catch (error) {
-      toastError('Could not copy — clipboard access was denied');
+      toastError('Could not copy. Clipboard access was denied');
     }
   };
 
@@ -1676,7 +1676,7 @@ const init = () => {
       await navigator.clipboard.writeText(url);
       toast(
         url.length > LONG_LINK
-          ? `Share link copied — ${url.length} characters, which some chat apps will truncate`
+          ? `Share link copied. It has ${url.length} characters, which some chat apps will truncate`
           : 'Share link copied to clipboard'
       );
     } catch (error) {
@@ -1788,7 +1788,7 @@ const init = () => {
     }
 
     if (!deferredInstall) {
-      toast('Use your browser menu — look for Install or Add to Home screen');
+      toast('Use your browser menu and look for Install or Add to Home screen');
       return;
     }
 
@@ -1858,7 +1858,7 @@ const init = () => {
     });
 
     if (!slides) {
-      toast('Nothing to present — separate slides with ---');
+      toast('Nothing to present. Separate slides with ---');
     }
   };
 
@@ -1891,7 +1891,7 @@ const init = () => {
       });
 
       if (!result.pages) {
-        toast('Nothing to export — separate slides with ---');
+        toast('Nothing to export. Separate slides with ---');
       } else {
         toast(`Exported ${result.pages} slide${result.pages === 1 ? '' : 's'}`);
       }
@@ -1947,7 +1947,7 @@ const init = () => {
     syncButton.setAttribute('aria-disabled', String(!available));
     syncButton.title = available
       ? `Sync scroll ${scrollSync ? 'on' : 'off'}`
-      : 'Sync scroll — available in Split view';
+      : 'Sync scroll, available in Split view';
   };
 
   let toggleScrollSync = () => {
@@ -2010,7 +2010,7 @@ const init = () => {
     }
 
     const label = preference === 'system' ? `Theme: system (${resolved})` : `Theme: ${preference}`;
-    themeButton.setAttribute('aria-label', `${label} — click to change`);
+    themeButton.setAttribute('aria-label', `${label}, click to change`);
     themeButton.title = label;
 
     const darkIcon = themeButton.querySelector('.icon-dark');

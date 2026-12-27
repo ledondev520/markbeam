@@ -48,7 +48,7 @@ export const readMarkdownFile = async (file) => {
   if (file.size > MAX_DOCUMENT_BYTES) {
     return {
       ok: false,
-      reason: `“${file.name}” is ${describeSize(file.size)} — too large to store in the browser`
+      reason: `“${file.name}” is ${describeSize(file.size)}, too large to store in the browser`
     };
   }
 

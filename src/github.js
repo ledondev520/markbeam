@@ -52,12 +52,12 @@ let describeFailure = (status, payload) => {
   const detail = payload && typeof payload.message === 'string' ? payload.message : '';
 
   if (status === 401) {
-    return 'GitHub rejected that token — check it has not expired';
+    return 'GitHub rejected that token. Check it has not expired';
   }
   if (status === 403) {
     return detail.includes('rate limit')
-      ? 'GitHub rate limit reached — try again shortly'
-      : 'That token is not permitted to do this — it needs Contents write access';
+      ? 'GitHub rate limit reached. Try again shortly'
+      : 'That token is not permitted to do this. It needs Contents write access';
   }
   if (status === 404) {
     return 'Repository not found, or the token cannot see it';

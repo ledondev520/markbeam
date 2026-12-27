@@ -476,6 +476,17 @@ export const RULES = {
       .map((claim) => `${page.file} does not say "${claim}"`);
   },
 
+  'no page text uses an em dash': ({ pages }) =>
+    pages
+      .filter(({ html }) => {
+        const body = withoutComments(html)
+          .replace(/^[\s\S]*?<body\b/i, '<body')
+          .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '');
+        // Attributes count too: labels, tooltips and alt text are read by people.
+        return decode(body).includes('\u2014');
+      })
+      .map(({ file }) => `${file} has an em dash in its text`),
+
   'schema text is plain, without HTML tags': ({ pages }) =>
     pages.flatMap((page) =>
       nodesOf(page)

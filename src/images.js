@@ -28,14 +28,14 @@ export const classifyImageFile = (file) => {
   if (mime === 'image/svg+xml' || SVG_EXTENSION.test(name)) {
     return {
       kind: 'unsupported-image',
-      reason: 'SVG images are not supported — use PNG, JPEG, or WebP'
+      reason: 'SVG images are not supported. Use PNG, JPEG, or WebP'
     };
   }
 
   if (mime === 'image/gif' || GIF_EXTENSION.test(name)) {
     return {
       kind: 'unsupported-image',
-      reason: 'Animated GIFs are not supported — use a static PNG, JPEG, or WebP image'
+      reason: 'Animated GIFs are not supported. Use a static PNG, JPEG, or WebP image'
     };
   }
 
@@ -46,7 +46,7 @@ export const classifyImageFile = (file) => {
   if (mime.startsWith('image/') || IMAGE_EXTENSION.test(name)) {
     return {
       kind: 'unsupported-image',
-      reason: `“${name}” uses an unsupported image format — use PNG, JPEG, or WebP`
+      reason: `“${name}” uses an unsupported image format. Use PNG, JPEG, or WebP`
     };
   }
 

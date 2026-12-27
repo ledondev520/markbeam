@@ -57,7 +57,7 @@ let renderResults = () => {
 
   if (tooShort) {
     setNote('');
-    renderEmpty(`Keep typing — at least ${MIN_QUERY} characters`);
+    renderEmpty(`Type at least ${MIN_QUERY} characters`);
     return;
   }
 
@@ -108,7 +108,7 @@ let renderResults = () => {
   const where = spread === 1 ? '1 document' : `${spread} documents`;
   setNote(
     truncated
-      ? `Showing the first ${hits.length} matches across ${where} — narrow the search for more`
+      ? `Showing the first ${hits.length} matches across ${where}. Narrow the search for more`
       : `${hits.length} ${hits.length === 1 ? 'match' : 'matches'} across ${where}`
   );
 };

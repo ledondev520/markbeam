@@ -51,7 +51,7 @@ let describeFailure = (status, payload) => {
   const detail = payload && typeof payload.message === 'string' ? payload.message : '';
 
   if (status === 401) {
-    return 'GitLab rejected that token — check it has not expired';
+    return 'GitLab rejected that token. Check it has not expired';
   }
   /*
    * **A 403 must carry GitLab's own explanation.** Guessing here actively misleads, and T63
@@ -67,8 +67,8 @@ let describeFailure = (status, payload) => {
   if (status === 403) {
     const reason = detail.replace(/^403\s+Forbidden\s*-\s*/i, '').trim();
     return reason
-      ? `GitLab refused that — ${reason}`
-      : 'That token is not permitted to do this — it needs the api scope and a role that may write';
+      ? `GitLab refused that: ${reason}`
+      : 'That token is not permitted to do this. It needs the api scope and a role that may write';
   }
   if (status === 404) {
     return 'Project not found, or the token cannot see it';

@@ -40,7 +40,7 @@ stay in this browser unless you connect a repository yourself.
 
 | Do this | Press |
 | --- | --- |
-| Command palette — every feature below lives in it | <kbd>Ctrl</kbd>+<kbd>K</kbd> |
+| Command palette, which holds every feature below | <kbd>Ctrl</kbd>+<kbd>K</kbd> |
 | Switch editor / split / preview | <kbd>Ctrl</kbd>+<kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> |
 | Bold, italic, inline code | <kbd>Ctrl</kbd>+<kbd>B</kbd> <kbd>I</kbd> <kbd>E</kbd> |
 | Find in this document | <kbd>Ctrl</kbd>+<kbd>F</kbd> |
@@ -76,7 +76,7 @@ window of its own.
 
 *Italic*, **bold**, \`inline code\`, ~~strikethrough~~, ==highlight==, and
 [links](https://markbeam.app). Footnotes work as well.[^1] Shortcodes like
-:tada: become emoji, and \`[TOC]\` — the list above — builds itself from your headings
+:tada: become emoji, and \`[TOC]\` (the list above) builds itself from your headings
 and links to them, in the preview, the PDF, the HTML and the Word export alike.
 
 - [x] Task lists
@@ -92,7 +92,7 @@ Markbeam
 : The thing rendering it half a second after you type it.
 
 > [!NOTE]
-> GitHub-style callouts — Note, Tip, Important, Warning and Caution.
+> GitHub-style callouts: Note, Tip, Important, Warning and Caution.
 
 For maths, wrap TeX in single dollar signs for an inline formula, or a pair of them on
 their own lines for a display block; KaTeX renders it. Open a \`mermaid\` fence for a
@@ -107,18 +107,18 @@ graph LR
 \`\`\`
 
 Two parsers are available: GitHub-Flavored Markdown by default, and stricter CommonMark
-when you want it — *Switch to CommonMark* in the palette. **Typographic
-punctuation** — curly quotes, en dashes, ellipses — is off until you turn it on, because
+when you want it, with *Switch to CommonMark* in the palette. **Typographic
+punctuation** (curly quotes, en dashes, ellipses) is off until you turn it on, because
 it rewrites what you typed.
 
 ## Editing, not just writing
 
-- **Format toolbar** — headings, lists, quotes, code, links and tables, above the editor
-- **Table editor** — put the cursor in a table, then *Table: add row*, *add column*,
+- **Format toolbar**: headings, lists, quotes, code, links and tables, above the editor
+- **Table editor**: put the cursor in a table, then *Table: add row*, *add column*,
   *remove* either, or *change column alignment*. The source is rewritten aligned, and one
   <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes the whole change
-- **Find and replace** — <kbd>Ctrl</kbd>+<kbd>F</kbd> and <kbd>Ctrl</kbd>+<kbd>H</kbd>
-- **Search every document** — <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>, with matches
+- **Find and replace**: <kbd>Ctrl</kbd>+<kbd>F</kbd> and <kbd>Ctrl</kbd>+<kbd>H</kbd>
+- **Search every document**: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>, with matches
   in context
 - **Outline** — jump between the headings of a long document
 - **Sync scroll** — the two panes follow each other, either way; turn it off from the
@@ -126,16 +126,16 @@ it rewrites what you typed.
 
 ## Your documents
 
-- **Several at once** — the menu beside the title, and folders to group them. That menu also
+- **Several at once**: the menu beside the title, and folders to group them. That menu also
   renames the open document, moves it to a folder, empties it, or deletes it
-- **History** — versions are snapshotted as you pause; restore any of them
-- **Deleting a document** — treat it as final for now, because restoring does not work reliably
+- **History**: versions are snapshotted as you pause; restore any of them
+- **Deleting a document**: treat it as final for now, because restoring does not work reliably
   yet. Export a copy first if you may need it
-- **Images** — paste or drop PNG, JPEG or WebP; each one is resized in your browser and
+- **Images**: paste or drop PNG, JPEG or WebP; each one is resized in your browser and
   embedded in the Markdown, never uploaded. Documents are capped at 1 MiB so one
   screenshot cannot evict your saved versions
-- **Open a file** — drop a \`.md\` file anywhere on the window, or pick one from the palette
-- **Edit a file on disk** — in Chrome and Edge, *Open a file from disk…* opens a \`.md\` and
+- **Open a file**: drop a \`.md\` file anywhere on the window, or pick one from the palette
+- **Edit a file on disk**: in Chrome and Edge, *Open a file from disk…* opens a \`.md\` and
   <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> saves back to **that file**, so your text is
   never trapped in this app. If the file changed underneath you it is never overwritten: both
   versions are kept and you choose. Other browsers keep the drop-and-download route above
@@ -146,54 +146,54 @@ The **Export** button holds six of these — PDF, slides as PDF, an HTML file, r
 on the clipboard, Word and Markdown — so none of them is hidden behind a shortcut. Printing
 and share links are in the palette.
 
-- **PDF** — page breaks fall between blocks, so a heading, table row or diagram is never
+- **PDF**: page breaks fall between blocks, so a heading, table row or diagram is never
   sliced in half
-- **Print** — the document, not the app: no toolbar, no editor pane, light background
+- **Print**: the document without the toolbar or the editor pane, on a light background
   whatever theme you use
-- **Slides** — separate them with three dashes on their own line, then *Present slides…*
+- **Slides**: separate them with three dashes on their own line, then *Present slides…*
   for a full-screen deck with arrow keys, or *Export slides as PDF…* for one landscape
   page per slide
-- **HTML** — a standalone file with its styles inlined, or copied to the clipboard with
+- **HTML**: a standalone file with its styles inlined, or copied to the clipboard with
   table borders intact so it survives a paste into an email
-- **Word** (\`.doc\`) **and Markdown** — the original source, unchanged
-- **Share link** — the whole document is compressed into the URL itself, so the link works
+- **Word** (\`.doc\`) **and Markdown**: the original source, unchanged
+- **Share link**: the whole document is compressed into the URL itself, so the link works
   without anything being stored on a server
-- **Custom preview CSS** — your own stylesheet, scoped to the preview, applied to the HTML
+- **Custom preview CSS**: your own stylesheet, scoped to the preview, applied to the HTML
   and Word exports too. The PDF ignores it on purpose: that export rasterises the page, and
   CSS its renderer cannot read produces a blank document rather than an error
 
 ## Repositories, if you want them
 
-- **GitHub and GitLab** — save this document to a repository, or open one from it, with a
+- **GitHub and GitLab**: save this document to a repository, or open one from it, with a
   scoped token you supply. The token is kept only until the tab closes unless you ask
   otherwise
-- **Gists** — publish to a secret or public Gist; the link lands on your clipboard
-- **Automatic sync** — off until you switch it on. Once on, it resends only a document you
-  have *already* saved to a repository, only after you change it, and only when you pause —
-  never a document you have not sent there yourself, and never on a blind timer
-- **Conflicts are never merged** — if the file moved in the repository since you last wrote
+- **Gists**: publish to a secret or public Gist; the link lands on your clipboard
+- **Automatic sync**: off until you switch it on. Once on, it resends only a document you
+  have *already* saved to a repository, only after you change it, and only when you pause.
+  It never sends a document you have not sent there yourself, and never runs on a blind timer
+- **Conflicts are never merged**: if the file moved in the repository since you last wrote
   it, both versions are kept as separate documents and you choose. Nothing is overwritten
 
 ## Everything else
 
-- **Status bar** — words, characters, reading time and where the cursor is, and a dot that
+- **Status bar**: words, characters, reading time and where the cursor is, and a dot that
   says when the document was last saved. It saves on every keystroke, so that dot is
   reassurance rather than a button
-- **Themes** — light, dark, or whatever your system is set to, resolved before the page
+- **Themes**: light, dark, or whatever your system is set to, resolved before the page
   paints so a reload never flashes the wrong one
-- **Offline** — after the first visit it works with no connection. *Install Markbeam* in the
+- **Offline**: after the first visit it works with no connection. *Install Markbeam* in the
   palette gives it its own window, on a desktop or a phone home screen
-- **On a phone** — up to 768 pixels wide, the two panes become tabs, so you switch between
+- **On a phone**: up to 768 pixels wide, the two panes become tabs, so you switch between
   writing and reading instead of splitting a narrow screen
-- **Nothing is uploaded** — no account, no cookies, no font CDN. Your text leaves this device only when
+- **Nothing is uploaded**: no account, no cookies, no font CDN. Your text leaves this device only when
   you save it to a repository or publish a Gist. Page speed is measured while this welcome
   text is on screen, and [the privacy page](https://markbeam.app/privacy) says what that sends
-- **Open source** — AGPL-3.0. The *Source* link in the status bar goes to the code, and it
+- **Open source**: AGPL-3.0. The *Source* link in the status bar goes to the code, and it
   is there because the licence requires anyone running a modified Markbeam as a service to
   offer their users the same thing
 
 Everything above is in the command palette. When you are ready, *Clear document* empties
 this one — or *Reset to welcome document* brings this text back if you want it again.
 
-[^1]: Like this one — click the arrow to jump back up.
+[^1]: Like this one. Click the arrow to jump back up.
 `;

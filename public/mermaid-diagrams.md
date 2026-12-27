@@ -46,10 +46,10 @@ graph LR
 
 Click *Export* and choose *PDF*. The drawn diagrams are part of the file, and nothing extra is needed. The other exports contain them too, except the Markdown file, which keeps the code you wrote.
 
-- **PDF** — diagrams are drawn as images first, so a wide one is not clipped at the right edge, and the export forces light colours whatever theme you are using. See [Markdown to PDF](https://markbeam.app/markdown-to-pdf).
-- **Print** — `Ctrl`+`P` re-renders diagrams in light colours before the print dialog opens, so they are legible on paper.
-- **HTML and Word** — the rendered diagram travels with the document rather than the fence text.
-- **Slides** — a diagram on a slide is exported at slide size; see [presentation mode](https://markbeam.app/markdown-slides).
+- **PDF**: diagrams are drawn as images first, so a wide one is not clipped at the right edge, and the export forces light colours whatever theme you are using. See [Markdown to PDF](https://markbeam.app/markdown-to-pdf).
+- **Print**: `Ctrl`+`P` re-renders diagrams in light colours before the print dialog opens, so they are legible on paper.
+- **HTML and Word**: the rendered diagram travels with the document rather than the fence text.
+- **Slides**: a diagram on a slide is exported at slide size; see [presentation mode](https://markbeam.app/markdown-slides).
 
 ## What needs a connection
 

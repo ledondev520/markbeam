@@ -6,36 +6,36 @@ Markbeam is a free, open source Markdown editor and viewer that runs in the brow
 
 ## What it supports
 
-- **[GitHub-Flavored Markdown](https://github.github.com/gfm/)** — tables, task lists, footnotes, strikethrough and bare autolinks, with a [CommonMark](https://commonmark.org/) mode when you need the stricter parser.
-- **[Mermaid](https://mermaid.js.org/) diagrams** — flowcharts, sequence diagrams and the rest, rendered from fenced code blocks as you type.
-- **LaTeX math** — inline and display formulas via [KaTeX](https://katex.org/).
-- **GitHub-style callouts** — Note, Tip, Important, Warning and Caution blockquotes.
+- **[GitHub-Flavored Markdown](https://github.github.com/gfm/)**: tables, task lists, footnotes, strikethrough and bare autolinks, with a [CommonMark](https://commonmark.org/) mode when you need the stricter parser.
+- **[Mermaid](https://mermaid.js.org/) diagrams**: flowcharts, sequence diagrams and the rest, rendered from fenced code blocks as you type.
+- **LaTeX math**: inline and display formulas via [KaTeX](https://katex.org/).
+- **GitHub-style callouts**: Note, Tip, Important, Warning and Caution blockquotes.
 - **`==highlight==` and `:emoji:` shortcodes.**
-- **Definition lists** — a term on one line, `: its definition` on the next, from [Markdown Extra](https://michelf.ca/projects/php-markdown/extra/).
-- **`[TOC]`** — a contents list built from your headings, with links that work in the preview, the PDF, the HTML file and the Word export.
-- **Typographic punctuation** — curly quotes, en dashes and ellipses, off until you switch it on, because it rewrites what you typed.
-- **Local images** — paste or drop PNG, JPEG and WebP files. Large images are resized in your browser and embedded directly in the Markdown; they are never uploaded.
-- **Table editing** — with the cursor in a table, add or remove rows and columns and cycle a column's alignment; the source is rewritten aligned, and a cell containing a pipe stays escaped.
-- **Several documents** — grouped into folders, searchable across all of them at once, with an autosave history per document.
-- **Editing a file on disk** — in Chrome and Edge, open a `.md` from a folder and save straight back to that file, instead of copying in and copying out. If it changed underneath you, Markbeam never overwrites it: both versions are kept and you choose. Browsers without the API are offered nothing that cannot work and keep the drop-and-download route.
-- **The editing around the writing** — a formatting toolbar, find and replace, an outline for jumping between headings, three view modes on `Ctrl`+`1`/`2`/`3` with a draggable divider, scroll that keeps both panes together, and a command palette on `Ctrl`+`K` holding all of it.
+- **Definition lists**: a term on one line, `: its definition` on the next, from [Markdown Extra](https://michelf.ca/projects/php-markdown/extra/).
+- **`[TOC]`**: a contents list built from your headings, with links that work in the preview, the PDF, the HTML file and the Word export.
+- **Typographic punctuation**: curly quotes, en dashes and ellipses, off until you switch it on, because it rewrites what you typed.
+- **Local images**: paste or drop PNG, JPEG and WebP files. Large images are resized in your browser and embedded directly in the Markdown; they are never uploaded.
+- **Table editing**: with the cursor in a table, add or remove rows and columns and cycle a column's alignment; the source is rewritten aligned, and a cell containing a pipe stays escaped.
+- **Several documents**: grouped into folders, searchable across all of them at once, with an autosave history per document.
+- **Editing a file on disk**: in Chrome and Edge, open a `.md` from a folder and save straight back to that file, instead of copying in and copying out. If it changed underneath you, Markbeam never overwrites it: both versions are kept and you choose. Browsers without the API are offered nothing that cannot work and keep the drop-and-download route.
+- **The editing around the writing**: a formatting toolbar, find and replace, an outline for jumping between headings, three view modes on `Ctrl`+`1`/`2`/`3` with a draggable divider, scroll that keeps both panes together, and a command palette on `Ctrl`+`K` holding all of it.
 
 ## Getting the document out again
 
-One **Export** button in the toolbar holds six of these — PDF, slides as PDF, an HTML file, rendered HTML on the clipboard, Word and Markdown — so none of them is reachable only by knowing a shortcut. Printing and share links are in the command palette.
+One **Export** button in the toolbar holds six of these: PDF, slides as PDF, an HTML file, rendered HTML on the clipboard, Word and Markdown. None of them is reachable only by knowing a shortcut. Printing and share links are in the command palette.
 
-- **PDF** — paginated so headings, tables, code blocks and diagrams are not sliced across a page break, unless one is taller than a page.
-- **Print** — the document, not the application: no toolbar, no editor pane, and always on a light background whatever theme you use.
-- **HTML** — a standalone file with its styles inlined, or copied to the clipboard with table borders intact so it survives a paste into an email.
+- **PDF**: paginated so headings, tables, code blocks and diagrams are not sliced across a page break, unless one is taller than a page.
+- **Print**: the document without the toolbar or the editor pane, always on a light background whatever theme you use.
+- **HTML**: a standalone file with its styles inlined, or copied to the clipboard with table borders intact so it survives a paste into an email.
 - **Word (`.doc`)** and the original **Markdown** source.
-- **Shareable links** — the document is compressed into the URL fragment, so it never touches a server.
-- **Slides** — three dashes on their own line separate them. Present full-screen with the arrow keys, or export the deck as a PDF with one landscape page per slide.
-- **Custom preview CSS** — your own stylesheet, scoped to the preview and carried into the HTML and Word exports. The PDF ignores it deliberately: that export rasterises the page, and CSS its renderer cannot read would produce a blank document rather than an error.
-- **GitHub and GitLab** — save the open document to a repository you name, or open one from it, with a scoped token you supply. You can also publish to a secret or public **Gist**. Saving and opening are manual; automatic sync exists and is off until you switch it on, as described below.
+- **Shareable links**: the document is compressed into the URL fragment, so it never touches a server.
+- **Slides**: three dashes on their own line separate them. Present full-screen with the arrow keys, or export the deck as a PDF with one landscape page per slide.
+- **Custom preview CSS**: your own stylesheet, scoped to the preview and carried into the HTML and Word exports. The PDF ignores it deliberately: that export rasterises the page, and CSS its renderer cannot read would produce a blank document rather than an error.
+- **GitHub and GitLab**: save the open document to a repository you name, or open one from it, with a scoped token you supply. You can also publish to a secret or public **Gist**. Saving and opening are manual; automatic sync exists and is off until you switch it on, as described below.
 
 ## Reading a Markdown file
 
-Markbeam is a viewer as well as an editor: drop a `.md` file anywhere on the window — or pick one from the command palette — and it renders immediately, with no upload step. `Ctrl`+`3` hides the editor and gives the rendered document the whole window, which is the closest thing here to a plain reader.
+Markbeam is a viewer as well as an editor: drop a `.md` file anywhere on the window, or pick one from the command palette, and it renders immediately, with no upload step. `Ctrl`+`3` hides the editor and gives the rendered document the whole window, which is the closest thing here to a plain reader.
 
 There are longer walkthroughs of the four things people most often arrive wanting: [opening and reading a `.md` file](https://markbeam.app/markdown-viewer), [exporting Markdown to PDF](https://markbeam.app/markdown-to-pdf), [Mermaid diagrams](https://markbeam.app/mermaid-diagrams), and [presenting a document as slides](https://markbeam.app/markdown-slides).
 
@@ -60,9 +60,9 @@ Limits in the current version
 
 Everything is held in your browser's local storage. There is no account, no third-party font CDN and no server that sees what you write. There are no visitor analytics and no cookies. The one measurement Markbeam takes is page speed, only while the editor shows its own welcome text. The [privacy page](https://markbeam.app/privacy) lists what those reports contain. Pasted and dropped images are processed and stored there too. Several documents can be kept side by side, and autosave history keeps earlier versions of each one.
 
-**The one exception is a repository you connect yourself.** Saving and opening are manual: each one happens because you just asked for it. If you also switch on *automatic sync*, a document you have *already* saved to a repository is sent again when you stop typing — only that document, only after a change, and never one you have not saved there yourself. It is off until you turn it on, and turning it off stops it immediately. The rules are in [one short file](https://github.com/sharjeelfaiq/markbeam/blob/main/src/autoSync.js).
+**The one exception is a repository you connect yourself.** Saving and opening are manual: each one happens because you just asked for it. If you also switch on *automatic sync*, a document you have *already* saved to a repository is sent again when you stop typing. That covers only that document, only after a change, and never one you have not saved there yourself. It is off until you turn it on, and turning it off stops it immediately. The rules are in [one short file](https://github.com/sharjeelfaiq/markbeam/blob/main/src/autoSync.js).
 
-Markbeam never merges. If the file changed in the repository since you last wrote it, your version and theirs are both kept as separate documents and you choose — nothing is overwritten on either side.
+Markbeam never merges. If the file changed in the repository since you last wrote it, your version and theirs are both kept as separate documents and you choose. Nothing is overwritten on either side.
 
 The token you supply is kept only until the tab closes, unless you tick *remember on this device*. It is sent as an authorisation header and never in a web address, so it stays out of your browser history and out of anyone's logs. [This file](https://github.com/sharjeelfaiq/markbeam/blob/main/src/remoteAuth.js) is the only one that handles it.
 
@@ -262,7 +262,7 @@ To turn Markdown into a PDF, open or paste the document in Markbeam, click *Expo
 Open your document in [the editor](https://markbeam.app/), click *Export* and pick *PDF*. The file downloads to your device.
 
 1. Open or paste your Markdown.
-2. Click *Export* in the toolbar and pick *PDF* — or press `Ctrl`+`S`, which goes straight there.
+2. Click *Export* in the toolbar and pick *PDF*, or press `Ctrl`+`S`, which goes straight there.
 3. The button counts pages as it works; the file downloads when it reaches the last one.
 
 Long documents take longer. In a test on 27 December 2026, 13 pages took about 2 seconds, 26 pages about 5 and 52 pages about 13. That was Chrome 159 on a desktop computer with an AMD Ryzen 5 3600 processor, using plain text with small tables. You can repeat it with [the script](https://github.com/sharjeelfaiq/markbeam/blob/main/scripts/time-pdf.mjs). Your own computer does the work, so its speed decides the time.
@@ -348,9 +348,9 @@ Two limits follow from that. Clearing the site data for this domain deletes your
 
 Use the outline to jump between headings, search to find a word, and synced scrolling to keep the source beside the text you are reading.
 
-- **Outline** — `Ctrl`+`K` → *Document outline* lists every heading and jumps to it.
-- **Find** — `Ctrl`+`F` inside the document, `Ctrl`+`Shift`+`F` across every document you have open.
-- **Sync scroll** — the two panes follow each other, so the source stays beside whatever you are reading.
+- **Outline**: `Ctrl`+`K` → *Document outline* lists every heading and jumps to it.
+- **Find**: `Ctrl`+`F` inside the document, `Ctrl`+`Shift`+`F` across every document you have open.
+- **Sync scroll**: the two panes follow each other, so the source stays beside whatever you are reading.
 
 Shortcuts for reading. On a Mac, use Cmd in place of Ctrl.
 
@@ -421,10 +421,10 @@ graph LR
 
 Click *Export* and choose *PDF*. The drawn diagrams are part of the file, and nothing extra is needed. The other exports contain them too, except the Markdown file, which keeps the code you wrote.
 
-- **PDF** — diagrams are drawn as images first, so a wide one is not clipped at the right edge, and the export forces light colours whatever theme you are using. See [Markdown to PDF](https://markbeam.app/markdown-to-pdf).
-- **Print** — `Ctrl`+`P` re-renders diagrams in light colours before the print dialog opens, so they are legible on paper.
-- **HTML and Word** — the rendered diagram travels with the document rather than the fence text.
-- **Slides** — a diagram on a slide is exported at slide size; see [presentation mode](https://markbeam.app/markdown-slides).
+- **PDF**: diagrams are drawn as images first, so a wide one is not clipped at the right edge, and the export forces light colours whatever theme you are using. See [Markdown to PDF](https://markbeam.app/markdown-to-pdf).
+- **Print**: `Ctrl`+`P` re-renders diagrams in light colours before the print dialog opens, so they are legible on paper.
+- **HTML and Word**: the rendered diagram travels with the document rather than the fence text.
+- **Slides**: a diagram on a slide is exported at slide size; see [presentation mode](https://markbeam.app/markdown-slides).
 
 ## What needs a connection
 
