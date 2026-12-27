@@ -92,6 +92,8 @@ const BREAKS = {
     edit(site, PAGE, /<title>/, '<title>A much longer opening than any search result has room for '),
   'every page links the site icons': (site) =>
     edit(site, PAGE, /<link rel="apple-touch-icon"[^>]*>/, ''),
+  'structured data is one connected graph': (site) =>
+    edit(site, PAGE, /"publisher": \{\s*"@id": "[^"]*"/, '"publisher": { "@id": "https://markbeam.app/#nobody"'),
   'the deploy smoke test covers every indexable page': (site) => ({
     ...site,
     workflow: site.workflow.replaceAll('markdown-viewer', 'markdown-reader')

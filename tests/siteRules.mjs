@@ -342,6 +342,28 @@ export const RULES = {
         .map((icon) => `${file} does not link ${icon}`)
     ),
 
+  'structured data is one connected graph': (site) => {
+    const { pages } = site;
+    const indexable = pages.filter(({ file }) => !NOINDEX_FILES.has(file));
+    const referencesIn = (value) =>
+      Object.entries(value || {}).flatMap(([, inner]) => {
+        if (!inner || typeof inner !== 'object') return [];
+        const keys = Object.keys(inner);
+        return keys.length === 1 && keys[0] === '@id' ? [inner['@id']] : referencesIn(inner);
+      });
+    return indexable.flatMap((page) => {
+      const nodes = nodesOf(page);
+      const defined = new Set(nodes.map((node) => node['@id']));
+      // The app itself is described once, on the homepage.
+      defined.add(`${ORIGIN}/#app`);
+      return [
+        ...(nodes.length ? [] : [`${page.file} has no structured data`]),
+        ...nodes.filter((node) => !node['@id']).map((node) => `${page.file}: ${node['@type']} has no @id`),
+        ...nodes.flatMap(referencesIn).filter((id) => !defined.has(id)).map((id) => `${page.file} refers to ${id}, which it does not define`)
+      ];
+    });
+  },
+
   'the deploy smoke test covers every indexable page': ({ pages, workflow }) => {
     const covered = new Set(
       [...workflow.matchAll(/^\s*paths="([^"]*)"/gm)].flatMap(([, list]) => list.split(/\s+/))

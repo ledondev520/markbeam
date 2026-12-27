@@ -150,7 +150,7 @@ export const suite = {
           jsonLd.present &&
           !jsonLd.error &&
           jsonLd.context === 'https://schema.org' &&
-          [ld['@type']].flat().includes('SoftwareApplication') &&
+          [ld['@type']].flat().includes('WebApplication') &&
           // Both fields, not `name || description`: the name is the brand and never
           // contains the keyword, so the short-circuit made this assert nothing useful.
           KEYWORD.test(`${ld.name || ''} ${ld.description || ''}`) &&

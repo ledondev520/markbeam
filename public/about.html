@@ -32,47 +32,91 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
+        "@graph": [
           {
-            "@type": "Question",
-            "name": "Is Markbeam free?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Markbeam costs nothing, has no paid plan and needs no account. The source code is open under the AGPL-3.0 licence."
+            "@type": "AboutPage",
+            "@id": "https://markbeam.app/about#webpage",
+            "url": "https://markbeam.app/about",
+            "name": "About Markbeam, a free online Markdown editor",
+            "description": "Markbeam is a free, open source Markdown editor and viewer for the browser. See what it supports, what it costs, its limits and where documents are kept.",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://markbeam.app/#website"
+            },
+            "about": {
+              "@id": "https://markbeam.app/#app"
+            },
+            "publisher": {
+              "@id": "https://markbeam.app/#organization"
             }
           },
           {
-            "@type": "Question",
-            "name": "Does Markbeam work offline?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, after the first visit. A service worker keeps what you have already loaded, so the editor opens again without a connection, with your documents intact. You can also install it as an app that opens in its own window. Anything you have never used needs one online run first, such as PDF export or syntax highlighting for a language you have not opened before."
-            }
+            "@type": "FAQPage",
+            "@id": "https://markbeam.app/about#faq",
+            "isPartOf": {
+              "@id": "https://markbeam.app/about#webpage"
+            },
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is Markbeam free?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Markbeam costs nothing, has no paid plan and needs no account. The source code is open under the AGPL-3.0 licence."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Markbeam work offline?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes, after the first visit. A service worker keeps what you have already loaded, so the editor opens again without a connection, with your documents intact. You can also install it as an app that opens in its own window. Anything you have never used needs one online run first, such as PDF export or syntax highlighting for a language you have not opened before."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is anything uploaded?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Not unless you ask for it. Documents and pasted images stay in your browser's local storage. Your text is sent somewhere only when you save it to a GitHub or GitLab repository, publish it as a Gist, or switch on automatic sync for a document you already saved to a repository. Opening the editor does download code: the app from this site, and its text editor component from the jsDelivr network. Neither request contains your document."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you track me?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Markbeam has no visitor analytics, sets no cookies and never receives what you write. The one measurement is page speed, taken with Vercel Speed Insights and only while the editor shows its own welcome text. A report contains the page path, the timings, your browser, operating system, device type, connection speed and country, and a device code that Vercel says changes every 24 hours."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I use Markbeam on a phone?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. On screens up to 768 pixels wide the two panes become tabs, so you switch between writing and reading instead of splitting a narrow screen."
+                }
+              }
+            ]
           },
           {
-            "@type": "Question",
-            "name": "Is anything uploaded?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Not unless you ask for it. Documents and pasted images stay in your browser's local storage. Your text is sent somewhere only when you save it to a GitHub or GitLab repository, publish it as a Gist, or switch on automatic sync for a document you already saved to a repository. Opening the editor does download code: the app from this site, and its text editor component from the jsDelivr network. Neither request contains your document."
-            }
+            "@type": "Organization",
+            "@id": "https://markbeam.app/#organization",
+            "name": "Markbeam",
+            "url": "https://markbeam.app/",
+            "logo": "https://markbeam.app/icon-512.png"
           },
           {
-            "@type": "Question",
-            "name": "Do you track me?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Markbeam has no visitor analytics, sets no cookies and never receives what you write. The one measurement is page speed, taken with Vercel Speed Insights and only while the editor shows its own welcome text. A report contains the page path, the timings, your browser, operating system, device type, connection speed and country, and a device code that Vercel says changes every 24 hours."
-            }
+            "@type": "Person",
+            "@id": "https://markbeam.app/#founder",
+            "name": "Sharjeel Faiq",
+            "url": "https://github.com/sharjeelfaiq"
           },
           {
-            "@type": "Question",
-            "name": "Can I use Markbeam on a phone?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. On screens up to 768 pixels wide the two panes become tabs, so you switch between writing and reading instead of splitting a narrow screen."
-            }
+            "@type": "WebSite",
+            "@id": "https://markbeam.app/#website",
+            "name": "Markbeam",
+            "url": "https://markbeam.app/"
           }
         ]
       }
