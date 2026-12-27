@@ -201,6 +201,15 @@ export const RULES = {
     );
   },
 
+  /*
+   * Without this Vercel serves `/about/` and `/about` as two pages with the same content
+   * (MB-004). It is a host setting, so the dev server cannot show the duplicate.
+   */
+  'each page answers at one URL only': ({ vercel }) => [
+    ...(vercel.cleanUrls === true ? [] : ['vercel.json does not set cleanUrls']),
+    ...(vercel.trailingSlash === false ? [] : ['vercel.json does not set trailingSlash to false'])
+  ],
+
   'the deploy smoke test covers every indexable page': ({ pages, workflow }) => {
     const covered = new Set(
       [...workflow.matchAll(/^\s*paths="([^"]*)"/gm)].flatMap(([, list]) => list.split(/\s+/))

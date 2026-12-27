@@ -23,7 +23,8 @@ const loadSite = async () => {
     sources,
     files: new Set(files.map((name) => name.replaceAll('\\', '/'))),
     sitemap: await readFile('public/sitemap.xml', 'utf8'),
-    workflow: await readFile('.github/workflows/ci.yml', 'utf8')
+    workflow: await readFile('.github/workflows/ci.yml', 'utf8'),
+    vercel: JSON.parse(await readFile('vercel.json', 'utf8'))
   };
 };
 
@@ -69,6 +70,10 @@ const BREAKS = {
   }),
   'every internal link has something to point at': (site) =>
     edit(site, PAGE, 'href="/about"', 'href="/abuot"'),
+  'each page answers at one URL only': (site) => ({
+    ...site,
+    vercel: { ...site.vercel, trailingSlash: undefined }
+  }),
   'the deploy smoke test covers every indexable page': (site) => ({
     ...site,
     workflow: site.workflow.replaceAll('markdown-viewer', 'markdown-reader')
