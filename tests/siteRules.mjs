@@ -315,6 +315,14 @@ export const RULES = {
     ];
   },
 
+  'no internal link goes through a redirect': ({ pages }) =>
+    pages.flatMap(({ file, links }) =>
+      links
+        .map(internalPath)
+        .filter((path) => path && (path.endsWith('.html') || (path !== '/' && path.endsWith('/'))))
+        .map((path) => `${file} links to ${path}`)
+    ),
+
   'the deploy smoke test covers every indexable page': ({ pages, workflow }) => {
     const covered = new Set(
       [...workflow.matchAll(/^\s*paths="([^"]*)"/gm)].flatMap(([, list]) => list.split(/\s+/))

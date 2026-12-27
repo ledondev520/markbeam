@@ -86,6 +86,8 @@ const BREAKS = {
     edit(site, 'index.html', /monaco-editor@[\d.]+/, 'monaco-editor@0.0.0'),
   'the hub and the guides link to each other': (site) =>
     edit(site, PAGE, /href="\/guides"/g, 'href="/about"'),
+  'no internal link goes through a redirect': (site) =>
+    edit(site, PAGE, 'href="/about"', 'href="/about.html"'),
   'the deploy smoke test covers every indexable page': (site) => ({
     ...site,
     workflow: site.workflow.replaceAll('markdown-viewer', 'markdown-reader')
