@@ -4,7 +4,7 @@
   "commonmark": {
     "version": "0.31.2",
     "url": "https://spec.commonmark.org/0.31.2/spec.json",
-    "passed": 620,
+    "passed": 619,
     "total": 652,
     "changedBySanitiser": 27,
     "sections": {
@@ -45,7 +45,7 @@
         "total": 29
       },
       "HTML blocks": {
-        "passed": 44,
+        "passed": 43,
         "total": 44
       },
       "Link reference definitions": {
@@ -169,6 +169,13 @@
         "markdown": "````;\n````\n",
         "expected": "<pre><code class=\"language-;\"></code></pre>\n",
         "actual": "<pre><code class=\"language-;\">\n</code></pre>\n"
+      },
+      {
+        "example": 173,
+        "section": "HTML blocks",
+        "markdown": "<style\n  type=\"text/css\">\n\nfoo\n",
+        "expected": "<style\n  type=\"text/css\">\n\nfoo\n",
+        "actual": "&lt;style\n  type=\"text/css\">\n\nfoo\n"
       },
       {
         "example": 237,
@@ -376,7 +383,7 @@
         "total": 29
       },
       "HTML blocks": {
-        "passed": 43,
+        "passed": 42,
         "total": 43
       },
       "Link reference definitions": {
@@ -456,7 +463,7 @@
         "total": 20
       },
       "Disallowed Raw HTML (extension)": {
-        "passed": 0,
+        "passed": 1,
         "total": 1
       },
       "Hard line breaks": {
@@ -514,6 +521,13 @@
         "markdown": "````;\n````\n",
         "expected": "<pre><code class=\"language-;\"></code></pre>\n",
         "actual": "<pre><code class=\"language-;\">\n</code></pre>\n"
+      },
+      {
+        "example": 142,
+        "section": "HTML blocks",
+        "markdown": "<style\n  type=\"text/css\">\n\nfoo\n",
+        "expected": "<style\n  type=\"text/css\">\n\nfoo\n",
+        "actual": "&lt;style\n  type=\"text/css\">\n\nfoo\n"
       },
       {
         "example": 215,
@@ -773,13 +787,6 @@
         "markdown": "foo@bar.example.com\n",
         "expected": "<p>foo@bar.example.com</p>\n",
         "actual": "<p><a href=\"mailto:foo@bar.example.com\">foo@bar.example.com</a></p>\n"
-      },
-      {
-        "example": 652,
-        "section": "Disallowed Raw HTML (extension)",
-        "markdown": "<strong> <title> <style> <em>\n\n<blockquote>\n  <xmp> is disallowed.  <XMP> is also disallowed.\n</blockquote>\n",
-        "expected": "<p><strong> &lt;title> &lt;style> <em></p>\n<blockquote>\n  &lt;xmp> is disallowed.  &lt;XMP> is also disallowed.\n</blockquote>\n",
-        "actual": "<p><strong> <title> &lt;style&gt; &lt;em&gt;&lt;/p&gt;\n&lt;blockquote&gt;\n  &lt;xmp&gt; is disallowed.  &lt;XMP&gt; is also disallowed.\n&lt;/blockquote&gt;\n</title></strong></p>"
       }
     ]
   }

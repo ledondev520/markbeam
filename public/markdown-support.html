@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>CommonMark and GFM test results | Markbeam</title>
-    <meta name="description" content="Markbeam passes 620 of 652 CommonMark examples and 628 of 672 GFM examples. See the method, every section with a failure, and how to repeat the test.">
+    <meta name="description" content="Markbeam passes 619 of 652 CommonMark examples and 628 of 672 GFM examples. See the method, every section with a failure, and how to repeat the test.">
     <meta name="color-scheme" content="dark light">
 
     <link rel="canonical" href="https://markbeam.app/markdown-support">
     <meta property="og:type" content="article">
     <meta property="og:title" content="CommonMark and GFM test results | Markbeam">
-    <meta property="og:description" content="Markbeam passes 620 of 652 CommonMark examples and 628 of 672 GFM examples. See the method, every section with a failure, and how to repeat the test.">
+    <meta property="og:description" content="Markbeam passes 619 of 652 CommonMark examples and 628 of 672 GFM examples. See the method, every section with a failure, and how to repeat the test.">
     <meta property="og:url" content="https://markbeam.app/markdown-support">
     <meta property="og:site_name" content="Markbeam">
     <meta property="og:image" content="https://markbeam.app/og.png">
@@ -19,7 +19,7 @@
     <meta property="og:image:alt" content="The Markbeam editor: Markdown source on the left, rendered output on the right.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="CommonMark and GFM test results | Markbeam">
-    <meta name="twitter:description" content="Markbeam passes 620 of 652 CommonMark examples and 628 of 672 GFM examples. See the method, every section with a failure, and how to repeat the test.">
+    <meta name="twitter:description" content="Markbeam passes 619 of 652 CommonMark examples and 628 of 672 GFM examples. See the method, every section with a failure, and how to repeat the test.">
     <meta name="twitter:image" content="https://markbeam.app/og.png">
 
     <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -37,7 +37,7 @@
             "@id": "https://markbeam.app/markdown-support#webpage",
             "url": "https://markbeam.app/markdown-support",
             "name": "CommonMark and GFM test results | Markbeam",
-            "description": "Markbeam passes 620 of 652 CommonMark examples and 628 of 672 GFM examples. See the method, every section with a failure, and how to repeat the test.",
+            "description": "Markbeam passes 619 of 652 CommonMark examples and 628 of 672 GFM examples. See the method, every section with a failure, and how to repeat the test.",
             "inLanguage": "en",
             "isPartOf": {
               "@id": "https://markbeam.app/#website"
@@ -82,7 +82,7 @@
             "@type": "TechArticle",
             "@id": "https://markbeam.app/markdown-support#article",
             "headline": "How closely Markbeam follows CommonMark and GFM",
-            "description": "Markbeam passes 620 of 652 CommonMark examples and 628 of 672 GFM examples. See the method, every section with a failure, and how to repeat the test.",
+            "description": "Markbeam passes 619 of 652 CommonMark examples and 628 of 672 GFM examples. See the method, every section with a failure, and how to repeat the test.",
             "inLanguage": "en",
             "image": "https://markbeam.app/og.png",
             "mainEntityOfPage": {
@@ -117,7 +117,7 @@
                 "name": "Why do some examples fail?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "These are the main causes. The full results below list every case. Brackets inside a link: a link whose text contains another link, a pair of brackets or an HTML tag can end in the wrong place. This is most of the link failures. Image descriptions: formatting symbols stay in the description, so ![a *b*](c.png) is described as \"a *b*\". Empty code blocks: they get one blank line. Letters such as ö in addresses: they stay as they are instead of being written as %C3%B6. Browsers open the same address either way. Bold inside bold: nine GFM examples expect it to be merged. The newer CommonMark version keeps both, and so does Markbeam. Automatic links: four GFM examples come from the part shared with CommonMark, where a plain address is not a link. Markbeam makes it one, as the GFM extension asks. Blocked HTML: GFM shows tags such as <title> as text. In Markbeam, an unclosed <title> hides the text after it."
+                  "text": "These are the main causes. The full results below list every case. Brackets inside a link: a link whose text contains another link, a pair of brackets or an HTML tag can end in the wrong place. This is most of the link failures. Image descriptions: formatting symbols stay in the description, so ![a *b*](c.png) is described as \"a *b*\". Empty code blocks: they get one blank line. Letters such as ö in addresses: they stay as they are instead of being written as %C3%B6. Browsers open the same address either way. Bold inside bold: nine GFM examples expect it to be merged. The newer CommonMark version keeps both, and so does Markbeam. Automatic links: four GFM examples come from the part shared with CommonMark, where a plain address is not a link. Markbeam makes it one, as the GFM extension asks. Unclosed <style> tags: the specifications let one hide the text after it. Markbeam shows the tag as text, so nothing you wrote disappears."
                 }
               }
             ]
@@ -165,9 +165,9 @@
         <p class="byline">By <a href="https://github.com/sharjeelfaiq">Sharjeel Faiq</a>. Published <time datetime="2026-12-27">27 December 2026</time>.</p>
 
         <p class="lede">
-          Markbeam gives the expected result for 620 of the 652 examples in the CommonMark
+          Markbeam gives the expected result for 619 of the 652 examples in the CommonMark
           specification and 628 of the 672 in the GitHub-Flavored Markdown specification. Tables,
-          task lists and strikethrough pass every example. Links and images cause 22 of the 32
+          task lists and strikethrough pass every example. Links and images cause 22 of the 33
           CommonMark failures.
         </p>
 
@@ -183,10 +183,10 @@
 
         <h2>CommonMark results</h2>
         <p>
-          The examples that failed are in seven sections:
+          The examples that failed are in eight sections:
         </p>
         <table>
-          <caption>CommonMark 0.31.2, 620 of 652 passed</caption>
+          <caption>CommonMark 0.31.2, 619 of 652 passed</caption>
           <thead>
             <tr><th scope="col">Section</th><th scope="col">Passed</th><th scope="col">Examples</th></tr>
           </thead>
@@ -205,6 +205,11 @@
               <th scope="row">Fenced code blocks</th>
               <td>25</td>
               <td>29</td>
+            </tr>
+            <tr>
+              <th scope="row">HTML blocks</th>
+              <td>43</td>
+              <td>44</td>
             </tr>
             <tr>
               <th scope="row">Block quotes</th>
@@ -227,9 +232,9 @@
               <td>22</td>
             </tr>
             <tr>
-              <th scope="row">The other 19 sections</th>
-              <td>432</td>
-              <td>432</td>
+              <th scope="row">The other 18 sections</th>
+              <td>388</td>
+              <td>388</td>
             </tr>
           </tbody>
         </table>
@@ -254,6 +259,11 @@
               <th scope="row">Fenced code blocks</th>
               <td>25</td>
               <td>29</td>
+            </tr>
+            <tr>
+              <th scope="row">HTML blocks</th>
+              <td>42</td>
+              <td>43</td>
             </tr>
             <tr>
               <th scope="row">Block quotes</th>
@@ -291,14 +301,9 @@
               <td>19</td>
             </tr>
             <tr>
-              <th scope="row">Disallowed Raw HTML (extension)</th>
-              <td>0</td>
-              <td>1</td>
-            </tr>
-            <tr>
               <th scope="row">The other 21 sections</th>
-              <td>304</td>
-              <td>304</td>
+              <td>262</td>
+              <td>262</td>
             </tr>
           </tbody>
         </table>
@@ -321,8 +326,8 @@
           <li><strong>Automatic links:</strong> four GFM examples come from the part shared with
             CommonMark, where a plain address is not a link. Markbeam makes it one, as the GFM
             extension asks.</li>
-          <li><strong>Blocked HTML:</strong> GFM shows tags such as <code>&lt;title&gt;</code> as
-            text. In Markbeam, an unclosed <code>&lt;title&gt;</code> hides the text after it.</li>
+          <li><strong>Unclosed <code>&lt;style&gt;</code> tags:</strong> the specifications let one hide the
+            text after it. Markbeam shows the tag as text, so nothing you wrote disappears.</li>
         </ul>
 
         <h2>How the results were compared</h2>

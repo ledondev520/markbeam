@@ -8,6 +8,7 @@ import { applyTypography } from './typography.js';
 import { createSlugger } from './slug.js';
 import { createTocExtension } from './toc.js';
 import { displayMathExtension, inlineMathExtension } from './math.js';
+import { showUnclosedTags } from './blockedTags.js';
 
 /*
  * Markdown → sanitised HTML.
@@ -296,7 +297,7 @@ export const renderMarkdown = (markdown, mode = 'gfm', { typography = false } = 
     headingCursor = 0;
   }
 
-  return DOMPurify.sanitize(html, {
+  return DOMPurify.sanitize(showUnclosedTags(html), {
     // KaTeX's accessible MathML tree uses both; keep every other DOMPurify default intact.
     ADD_TAGS: ['semantics', 'annotation']
   });
