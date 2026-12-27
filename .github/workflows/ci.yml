@@ -160,6 +160,16 @@ jobs:
         with:
           node-version: 22
 
+      # Kept for the IndexNow step at the end. Until the key file is live, no page has ever been
+      # sent, so an empty sitemap makes the first run send all of them.
+      - name: Save the sitemap from before the deploy
+        run: |
+          if curl -sf -o /dev/null "$PRODUCTION_URL/99e7bcbb14b144acaaeea9193ebe156f.txt"; then
+            curl -sf -o /tmp/sitemap-before.xml "$PRODUCTION_URL/sitemap.xml" || : > /tmp/sitemap-before.xml
+          else
+            echo "<urlset></urlset>" > /tmp/sitemap-before.xml
+          fi
+
       - name: Deploy
         id: deploy
         env:
@@ -219,7 +229,7 @@ jobs:
           # a page that failed to deploy under its published URL can be caught.
           paths="$paths markdown-viewer markdown-to-pdf mermaid-diagrams markdown-slides"
           # The hub and the pages people need to trust the site (MB-046, MB-056).
-          paths="$paths privacy contact guides markdown-support csv-to-markdown-table csv-to-markdown-table.js feed.xml llms.txt llms-full.txt about.md markdown-viewer.md"
+          paths="$paths privacy contact guides 99e7bcbb14b144acaaeea9193ebe156f.txt markdown-support csv-to-markdown-table csv-to-markdown-table.js feed.xml llms.txt llms-full.txt about.md markdown-viewer.md"
 
           for path in $paths; do
             live=$(curl -s -o /dev/null -w "%{http_code}" "$PRODUCTION_URL/$path" || echo "000")
@@ -273,3 +283,9 @@ jobs:
               exit 1
               ;;
           esac
+
+      # Only pages whose date changed are sent (MB-075). The site is already live and checked by
+      # now, so a problem here must not fail the deploy.
+      - name: Tell IndexNow which pages changed
+        continue-on-error: true
+        run: node scripts/indexnow.mjs /tmp/sitemap-before.xml

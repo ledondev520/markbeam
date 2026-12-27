@@ -1,5 +1,6 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { readPages, siteFiles } from '../scripts/site-files.mjs';
+import { changedUrls, KEY } from '../scripts/indexnow.mjs';
 import { checkSite, parsePage, RULES, DEFINITION_ELSEWHERE } from './siteRules.mjs';
 
 /*
@@ -160,6 +161,22 @@ export const suite = {
       name: 'generated files match the pages they repeat',
       pass: stale.length === 0,
       detail: stale.length ? `${stale.join(', ')}: run npm run site-files` : 'up to date'
+    });
+
+    const entry = (path, date) => `<url><loc>https://markbeam.app${path}</loc><lastmod>${date}</lastmod></url>`;
+    const before = entry('/', '2026-01-01') + entry('/a', '2026-01-01') + entry('/gone', '2026-01-01');
+    const after = entry('/', '2026-01-01') + entry('/a', '2026-01-02') + entry('/new', '2026-01-02');
+    const sent = changedUrls(before, after).map((url) => url.replace('https://markbeam.app', ''));
+    checks.push({
+      name: 'IndexNow is told about changed, new and removed pages, and no others',
+      pass: sent.join() === '/a,/new,/gone' && changedUrls(after, after).length === 0,
+      detail: sent.join(', ')
+    });
+    const key = await readFile(`public/${KEY}.txt`, 'utf8').catch(() => null);
+    checks.push({
+      name: 'the IndexNow key file holds its own name',
+      pass: key === KEY && /^[a-zA-Z0-9-]{8,128}$/.test(KEY),
+      detail: key === null ? `public/${KEY}.txt is missing` : 'matches'
     });
 
     const toothless = [];
