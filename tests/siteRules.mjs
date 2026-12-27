@@ -306,7 +306,7 @@ export const RULES = {
 
   'the hub and the guides link to each other': ({ pages }) => {
     const hub = pages.find(({ file }) => file === 'guides.html');
-    const guides = pages.filter(({ file }) => /^(markdown-|mermaid-)/.test(file));
+    const guides = pages.filter(({ file }) => /^(csv-|markdown-|mermaid-)/.test(file));
     return [
       ...guides
         .filter(({ url }) => !hub?.links.includes(internalPath(url)))

@@ -116,6 +116,37 @@ blockquote {
   color: var(--muted);
 }
 
+/* The converter. Its boxes hold Markdown, so they use the same fixed-width letters as code. */
+.tool { margin: 1.5rem 0 2.5rem; }
+.tool label { display: block; margin: 1rem 0 0.35rem; font-weight: 600; }
+.tool label.check { font-weight: 400; min-height: 24px; }
+.tool label.check input { width: 1.1rem; height: 1.1rem; margin: 0 0.35rem 0 0; vertical-align: -0.15rem; accent-color: var(--accent); }
+.tool textarea {
+  display: block;
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--muted);
+  border-radius: 0.5rem;
+  background: var(--bg);
+  color: var(--fg);
+  font: 1rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre;
+  overflow: auto;
+  resize: vertical;
+}
+.tool button {
+  margin: 1rem 0.75rem 0 0;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.5rem;
+  background: none;
+  color: var(--accent);
+  font: 600 1rem system-ui, -apple-system, "Segoe UI", sans-serif;
+  cursor: pointer;
+}
+.tool button:disabled { border-color: var(--muted); color: var(--muted); cursor: default; }
+.tool :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
 .cta {
   display: inline-block;
   margin: 2rem 0 0;

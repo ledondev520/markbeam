@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CSV to Markdown Table Converter, free | Markbeam</title>
+    <meta name="description" content="Paste CSV or cells copied from Excel or Google Sheets and get an aligned Markdown table. It runs in your browser, and nothing you paste is uploaded.">
+    <meta name="color-scheme" content="dark light">
+
+    <link rel="canonical" href="https://markbeam.app/csv-to-markdown-table">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="CSV to Markdown Table Converter, free | Markbeam">
+    <meta property="og:description" content="Paste CSV or cells copied from Excel or Google Sheets and get an aligned Markdown table. It runs in your browser, and nothing you paste is uploaded.">
+    <meta property="og:url" content="https://markbeam.app/csv-to-markdown-table">
+    <meta property="og:site_name" content="Markbeam">
+    <meta property="og:image" content="https://markbeam.app/og-csv-to-markdown-table.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The converter with CSV in the first box and the aligned Markdown table in the second.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="CSV to Markdown Table Converter, free | Markbeam">
+    <meta name="twitter:description" content="Paste CSV or cells copied from Excel or Google Sheets and get an aligned Markdown table. It runs in your browser, and nothing you paste is uploaded.">
+    <meta name="twitter:image" content="https://markbeam.app/og-csv-to-markdown-table.png">
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="/page.css">
+    <script type="module" src="/csv-to-markdown-table.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://markbeam.app/csv-to-markdown-table#webpage",
+            "url": "https://markbeam.app/csv-to-markdown-table",
+            "name": "CSV to Markdown Table Converter, free | Markbeam",
+            "description": "Paste CSV or cells copied from Excel or Google Sheets and get an aligned Markdown table. It runs in your browser, and nothing you paste is uploaded.",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://markbeam.app/#website"
+            },
+            "about": {
+              "@id": "https://markbeam.app/#app"
+            },
+            "publisher": {
+              "@id": "https://markbeam.app/#organization"
+            },
+            "datePublished": "2026-12-27",
+            "dateModified": "2026-12-27",
+            "breadcrumb": {
+              "@id": "https://markbeam.app/csv-to-markdown-table#breadcrumb"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://markbeam.app/csv-to-markdown-table#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Markbeam",
+                "item": "https://markbeam.app/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Guides",
+                "item": "https://markbeam.app/guides"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "CSV to Markdown table",
+                "item": "https://markbeam.app/csv-to-markdown-table"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://markbeam.app/#organization",
+            "name": "Markbeam",
+            "url": "https://markbeam.app/",
+            "logo": "https://markbeam.app/icon-512.png"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://markbeam.app/#founder",
+            "name": "Sharjeel Faiq",
+            "url": "https://github.com/sharjeelfaiq"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://markbeam.app/#website",
+            "name": "Markbeam",
+            "url": "https://markbeam.app/"
+          }
+        ]
+      }
+    </script>
+  </head>
+
+  <body>
+    <a class="skip" href="#content">Skip to the content</a>
+    <div class="wrap">
+      <header>
+        <nav aria-label="Breadcrumb">
+          <ol class="crumbs">
+            <li><a href="/">Markbeam</a></li>
+            <li><a href="/guides">Guides</a></li>
+            <li aria-current="page">CSV to Markdown table</li>
+          </ol>
+        </nav>
+        <a href="/">Open the editor</a>
+      </header>
+
+      <main id="content" tabindex="-1">
+        <h1>CSV to Markdown table converter</h1>
+        <p class="byline">Published <time datetime="2026-12-27">27 December 2026</time>.</p>
+
+        <p class="lede">
+          Paste CSV, or cells copied from Excel or Google Sheets, and get an aligned Markdown
+          table. The conversion runs in your browser, and nothing you paste is uploaded.
+        </p>
+
+        <noscript><p>The converter needs JavaScript. The explanation below works without it.</p></noscript>
+
+        <div class="tool">
+          <label for="csv">CSV or spreadsheet cells</label>
+          <textarea id="csv" rows="7" spellcheck="false" autocomplete="off">Item,Price,Note
+Notebook,4.50,"Lined, A5"
+Pen,1.20,Blue | black</textarea>
+
+          <label class="check"><input type="checkbox" id="csv-header" checked> The first row is the header</label>
+
+          <label for="table">Markdown table</label>
+          <textarea id="table" rows="7" spellcheck="false" readonly></textarea>
+
+          <button type="button" id="copy-table" disabled>Copy the table</button>
+          <span id="table-status" role="status"></span>
+        </div>
+
+        <h2>How do I change a table from Excel to Markdown?</h2>
+        <p>
+          Select the cells in Excel or Google Sheets, copy them, and paste them into the first box
+          above. Copied cells are separated by tabs, which the converter recognises. Then choose
+          <em>Copy the table</em> and paste the result into your Markdown file.
+        </p>
+
+        <h2>Can I show a CSV file as a table in Markdown?</h2>
+        <p>
+          Not directly. Markdown has no way to load a CSV file, so the rows have to be written as a
+          Markdown table first. Open the CSV file in a text editor, copy its contents and paste them
+          above. If the data changes, convert it again.
+        </p>
+
+        <h2>How special characters are handled</h2>
+        <table>
+          <caption>What the converter does with each kind of cell</caption>
+          <thead>
+            <tr><th scope="col">In your data</th><th scope="col">In the Markdown table</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">A comma inside quotes</th><td>Stays in the same cell</td></tr>
+            <tr><th scope="row">A pipe character</th><td>Written as <code>\|</code>, so it does not start a new cell</td></tr>
+            <tr><th scope="row">A line break inside quotes</th><td>Written as <code>&lt;br&gt;</code></td></tr>
+            <tr><th scope="row">An empty or missing cell</th><td>Left empty, so the columns stay in line</td></tr>
+            <tr><th scope="row">Semicolons between cells</th><td>Recognised when the first row has more of them than commas</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Why does my table not show as a table?</h2>
+        <p>
+          Tables are an addition to the original Markdown, defined in
+          <a href="https://github.github.com/gfm/#tables-extension-">GitHub-Flavored Markdown</a>,
+          so some apps do not support them. If yours does, check that the second line is the row of
+          dashes and that it has as many columns as the header. Some apps also need an empty line above
+          the table.
+        </p>
+
+        <a class="cta" href="/">Open the Markdown editor</a>
+      </main>
+
+      <footer>
+        <nav>
+          <a href="/">Markbeam</a>
+          <a href="/guides">Guides</a>
+          <a href="/markdown-viewer">Markdown viewer</a>
+          <a href="/markdown-to-pdf">Markdown to PDF</a>
+          <a href="/mermaid-diagrams">Mermaid diagrams</a>
+          <a href="/markdown-slides">Slides</a>
+          <a href="/about">About</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/contact">Contact</a>
+          <a href="https://github.com/sharjeelfaiq/markbeam">GitHub</a>
+        </nav>
+      </footer>
+    </div>
+  </body>
+</html>
