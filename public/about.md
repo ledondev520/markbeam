@@ -16,7 +16,7 @@ Markbeam is a free, open source Markdown editor and viewer that runs in the brow
 - **Typographic punctuation** — curly quotes, en dashes and ellipses, off until you switch it on, because it rewrites what you typed.
 - **Local images** — paste or drop PNG, JPEG and WebP files. Large images are resized in your browser and embedded directly in the Markdown; they are never uploaded.
 - **Table editing** — with the cursor in a table, add or remove rows and columns and cycle a column's alignment; the source is rewritten aligned, and a cell containing a pipe stays escaped.
-- **Several documents** — grouped into folders, searchable across all of them at once, with an autosave history per document and a seven-day trash for the ones you delete.
+- **Several documents** — grouped into folders, searchable across all of them at once, with an autosave history per document.
 - **Editing a file on disk** — in Chrome and Edge, open a `.md` from a folder and save straight back to that file, instead of copying in and copying out. If it changed underneath you, Markbeam never overwrites it: both versions are kept and you choose. Browsers without the API are offered nothing that cannot work and keep the drop-and-download route.
 - **The editing around the writing** — a formatting toolbar, find and replace, an outline for jumping between headings, three view modes on `Ctrl`+`1`/`2`/`3` with a draggable divider, scroll that keeps both panes together, and a command palette on `Ctrl`+`K` holding all of it.
 
@@ -24,7 +24,7 @@ Markbeam is a free, open source Markdown editor and viewer that runs in the brow
 
 One **Export** button in the toolbar holds six of these — PDF, slides as PDF, an HTML file, rendered HTML on the clipboard, Word and Markdown — so none of them is reachable only by knowing a shortcut. Printing and share links are in the command palette.
 
-- **PDF** — paginated so headings, tables, code blocks and diagrams are not sliced across a page break.
+- **PDF** — paginated so headings, tables, code blocks and diagrams are not sliced across a page break, unless one is taller than a page.
 - **Print** — the document, not the application: no toolbar, no editor pane, and always on a light background whatever theme you use.
 - **HTML** — a standalone file with its styles inlined, or copied to the clipboard with table borders intact so it survives a paste into an email.
 - **Word (`.doc`)** and the original **Markdown** source.

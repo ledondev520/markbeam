@@ -1,4 +1,9 @@
-# SEO brief — current state
+# SEO brief, as of September 2026
+
+> **Out of date since 2026-12-27.** The site has since gained a guides hub, a CSV converter,
+> privacy and contact pages, one connected structured data graph and a generated sitemap. The
+> current rules for every page are in `tests/siteRules.mjs`, and `CLAUDE.md` explains the files
+> made from the pages. What follows is kept as a record of the earlier work.
 
 A prompt for an agent working on Markbeam's search visibility. Paste it into a fresh session
 on this repo.
