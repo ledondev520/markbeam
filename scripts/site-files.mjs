@@ -1,6 +1,6 @@
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
-import { NOINDEX_FILES, nodesOf, ORIGIN, parsePage } from '../tests/siteRules.mjs';
+import { DEFINITION, NOINDEX_FILES, nodesOf, ORIGIN, parsePage } from '../tests/siteRules.mjs';
 
 /*
  * Writes the files in `public/` that only repeat what the pages already say (MB-008).
@@ -74,12 +74,41 @@ ${items.join('')}  </channel>
 `;
 };
 
+/*
+ * An optional map of the site for AI tools (MB-073). Google Search says it does not use this
+ * file, so nothing on the site may depend on it.
+ */
+const llms = (pages) => {
+  const entry = (page) => `- [${page.headings[0].text}](${page.url}): ${page.meta('description')}`;
+  const named = (...files) => files.map((name) => entry(pages.find(({ file }) => file === name)));
+  return `# Markbeam
+
+> ${DEFINITION}
+
+Markbeam is free, with no paid plan and no account. The source code is open under the AGPL-3.0 licence.
+
+## Use it
+
+- [Editor](${ORIGIN}/): ${pages.find(({ file }) => file === 'index.html').meta('description')}
+
+## Guides
+
+${guidesIn(pages).map(entry).join('\n')}
+
+## About
+
+${named('about.html', 'privacy.html', 'contact.html').join('\n')}
+- [Source code](https://github.com/sharjeelfaiq/markbeam): the public repository
+`;
+};
+
 /** File name in `public/` to the text it should hold. Pure, so the tests can compare. */
 export const siteFiles = (allPages) => {
   const pages = allPages.filter(({ file }) => !NOINDEX_FILES.has(file));
   return {
     'sitemap.xml': sitemap(pages),
-    'feed.xml': feed(pages)
+    'feed.xml': feed(pages),
+    'llms.txt': llms(pages)
   };
 };
 

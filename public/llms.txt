@@ -1,0 +1,24 @@
+# Markbeam
+
+> Markbeam is a free, open source Markdown editor and viewer that runs in the browser, made for people who write or read .md files and want to keep them on their own device.
+
+Markbeam is free, with no paid plan and no account. The source code is open under the AGPL-3.0 licence.
+
+## Use it
+
+- [Editor](https://markbeam.app/): Write Markdown and see it formatted as you type. A free online editor with Mermaid diagrams, maths, slides and PDF export. Documents stay in your browser.
+
+## Guides
+
+- [CSV to Markdown table converter](https://markbeam.app/csv-to-markdown-table): Paste CSV or cells copied from Excel or Google Sheets and get an aligned Markdown table. It runs in your browser, and nothing you paste is uploaded.
+- [Slides from a Markdown file, in the browser](https://markbeam.app/markdown-slides): Turn a Markdown file into slides. Separate them with three dashes, present full-screen from the browser, or export a PDF with one page per slide.
+- [Markdown to PDF, without uploading the document](https://markbeam.app/markdown-to-pdf): Turn Markdown into a PDF in your browser. Page breaks fall between blocks, diagrams and tables are included, and the document is not uploaded anywhere.
+- [Markdown viewer: open a .md file and read it](https://markbeam.app/markdown-viewer): Open a .md file in your browser and read it formatted. No account and no upload: the file is read on your own device, and the viewer also works offline.
+- [Mermaid diagrams in Markdown, rendered as you type](https://markbeam.app/mermaid-diagrams): Write a Mermaid diagram in Markdown and see it drawn as you type. Change its theme, then export it to PDF, HTML or Word. Free, with no account needed.
+
+## About
+
+- [Markbeam: an online Markdown editor with live preview](https://markbeam.app/about): Markbeam is a free, open source Markdown editor and viewer for the browser. See what it supports, what it costs, its limits and where documents are kept.
+- [Privacy](https://markbeam.app/privacy): What Markbeam keeps in your browser, what leaves your device and when, and how to delete it. No account, no cookies, no ads, and no copy of your documents.
+- [Contact](https://markbeam.app/contact): How to reach the maker of Markbeam. Ask a question or report a bug on GitHub, or report a security or privacy problem there in private.
+- [Source code](https://github.com/sharjeelfaiq/markbeam): the public repository
