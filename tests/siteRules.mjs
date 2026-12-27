@@ -22,6 +22,9 @@ export const DEFINITION =
 /** Pages that have to carry the definition word for word. */
 export const DEFINITION_FILES = ['index.html', 'about.html'];
 
+/** Other places that introduce Markbeam, which directories and assistants also read (MB-071). */
+export const DEFINITION_ELSEWHERE = ['public/manifest.webmanifest', 'package.json', 'README.md'];
+
 /** Pages that are served but must stay out of the index, and so out of the sitemap. */
 export const NOINDEX_FILES = new Set(['404.html']);
 
@@ -434,6 +437,11 @@ export const RULES = {
       .filter((name) => !rules.some(({ source }) => new RegExp(`^${source}$`).test(`/${name}`)))
       .map((name) => `vercel.json does not send noindex for /${name}`);
   },
+
+  'Markbeam is described with the same sentence outside the site too': ({ elsewhere }) =>
+    DEFINITION_ELSEWHERE.filter((name) => !elsewhere[name]?.includes(DEFINITION)).map(
+      (name) => `${name} does not say: ${DEFINITION}`
+    ),
 
   'the deploy smoke test covers every indexable page': ({ pages, workflow }) => {
     const covered = new Set(

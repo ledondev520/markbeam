@@ -1,7 +1,7 @@
 {
-  "name": "Markbeam — Online Markdown Editor",
+  "name": "Markbeam",
   "short_name": "Markbeam",
-  "description": "Write Markdown and watch it render as you type. Live preview, Mermaid diagrams, math, and PDF, HTML and Word export.",
+  "description": "Markbeam is a free, open source Markdown editor and viewer that runs in the browser, made for people who write or read .md files and want to keep them on their own device.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

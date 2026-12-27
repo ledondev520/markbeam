@@ -1,7 +1,7 @@
 {
   "name": "markbeam",
   "version": "0.1.0",
-  "description": "Markbeam is an online Markdown editor with live preview, Mermaid diagrams and PDF export.",
+  "description": "Markbeam is a free, open source Markdown editor and viewer that runs in the browser, made for people who write or read .md files and want to keep them on their own device.",
   "main": "index.js",
   "scripts": {
     "test": "node tests/run.mjs",
@@ -31,7 +31,7 @@
   "bugs": {
     "url": "https://github.com/sharjeelfaiq/markbeam/issues"
   },
-  "homepage": "https://github.com/sharjeelfaiq/markbeam#readme",
+  "homepage": "https://markbeam.app/",
   "devDependencies": {
     "http-server": "^14.1.1",
     "puppeteer-core": "^23.11.1",

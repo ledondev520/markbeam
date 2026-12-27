@@ -1,6 +1,6 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { readPages, siteFiles } from '../scripts/site-files.mjs';
-import { checkSite, parsePage, RULES } from './siteRules.mjs';
+import { checkSite, parsePage, RULES, DEFINITION_ELSEWHERE } from './siteRules.mjs';
 
 /*
  * Every page of the site, checked against `tests/siteRules.mjs` (MB-090).
@@ -35,7 +35,12 @@ const loadSite = async () => {
     workflow: await readFile('.github/workflows/ci.yml', 'utf8'),
     vercel: JSON.parse(await readFile('vercel.json', 'utf8')),
     editorSource: await readFile('src/editor/index.js', 'utf8'),
-    packageJson: JSON.parse(await readFile('package.json', 'utf8'))
+    packageJson: JSON.parse(await readFile('package.json', 'utf8')),
+    elsewhere: Object.fromEntries(
+      await Promise.all(
+        DEFINITION_ELSEWHERE.map(async (name) => [name, await readFile(name, 'utf8')])
+      )
+    )
   };
 };
 
@@ -114,6 +119,10 @@ const BREAKS = {
   'Markdown copies are kept out of search results': (site) => ({
     ...site,
     files: new Set([...site.files, 'new-guide.md'])
+  }),
+  'Markbeam is described with the same sentence outside the site too': (site) => ({
+    ...site,
+    elsewhere: { ...site.elsewhere, 'README.md': '# Markbeam' }
   }),
   'the deploy smoke test covers every indexable page': (site) => ({
     ...site,

@@ -3,7 +3,9 @@
 [![CI](https://github.com/sharjeelfaiq/markbeam/actions/workflows/ci.yml/badge.svg)](https://github.com/sharjeelfaiq/markbeam/actions/workflows/ci.yml)
 [![License: AGPL v3](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
 
-An online Markdown editor with live preview — **[markbeam.app](https://markbeam.app)**
+Markbeam is a free, open source Markdown editor and viewer that runs in the browser, made for people who write or read .md files and want to keep them on their own device.
+
+**[markbeam.app](https://markbeam.app)**
 
 Write on the left, read on the right. No account: the document lives in your browser's
 local storage and stays there unless you connect a GitHub or GitLab repository yourself.
