@@ -24,8 +24,9 @@
          once, rather than once per page. See CLAUDE.md. -->
     <link rel="stylesheet" href="/page.css">
 
-    <!-- The questions below, marked up. Google requires the structured answer to match the
-         visible one, so if a Q&A changes on the page it changes here in the same edit. -->
+    <!-- The questions below, marked up word for word. `tests/siteRules.mjs` fails if either side
+         changes without the other. Google stopped showing FAQ rich results in May 2026, so this
+         is for other readers of structured data. -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -36,23 +37,15 @@
             "name": "Is Markbeam free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, and there is nothing to sign up for."
+              "text": "Yes. Markbeam costs nothing, has no paid plan and needs no account. The source code is open under the AGPL-3.0 licence."
             }
           },
           {
             "@type": "Question",
-            "name": "Does it work offline?",
+            "name": "Does Markbeam work offline?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, after the first visit. A service worker keeps what you have already loaded, so once the page has opened with a connection it will open again without one, with your documents intact, and it can be installed as an app. What it does not do is fetch things you have never used: syntax highlighting for a language you have not opened, or PDF export if you have never exported, each need one online run first."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I use it on a phone?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Below roughly 900 pixels the two panes become tabs, so you switch between writing and reading rather than splitting a narrow screen."
+              "text": "Yes, after the first visit. A service worker keeps what you have already loaded, so the editor opens again without a connection, with your documents intact. You can also install it as an app that opens in its own window. Anything you have never used needs one online run first, such as PDF export or syntax highlighting for a language you have not opened before."
             }
           },
           {
@@ -60,7 +53,23 @@
             "name": "Is anything uploaded?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Documents and pasted images are held in your own browser's local storage. The only outbound requests are the ones a GitHub or GitLab repository you connect yourself makes, and those are manual unless you switch automatic sync on."
+              "text": "Not unless you ask for it. Documents and pasted images stay in your browser's local storage. Your text is sent somewhere only when you save it to a GitHub or GitLab repository, publish it as a Gist, or switch on automatic sync for a document you already saved to a repository. Opening the editor does download code: the app from this site, and its text editor component from the jsDelivr network. Neither request contains your document."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you track me?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. There is no analytics tag, no cookie and no visitor identifier, and nobody is sent what you write. Markbeam does collect anonymous speed measurements: how long the page took to become usable, and how much it shifted while loading. They go to this domain and carry nothing that identifies you. You can check this in your browser's network panel."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use Markbeam on a phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. On screens up to 768 pixels wide the two panes become tabs, so you switch between writing and reading instead of splitting a narrow screen."
             }
           }
         ]
@@ -214,38 +223,48 @@
 
         <h2>Questions people actually ask</h2>
 
-        <h3>Is it free?</h3>
-        <p>Yes, and there is nothing to sign up for.</p>
+        <h3>Is Markbeam free?</h3>
+        <p>
+          Yes. Markbeam costs nothing, has no paid plan and needs no account. The source code is
+          open under the AGPL-3.0 licence.
+        </p>
 
-        <h3>Does it work offline?</h3>
+        <h3>Does Markbeam work offline?</h3>
         <p>
           Yes, after the first visit. A service worker keeps what you have already loaded, so
-          once the page has opened once with a connection it will open again without one, with
-          your documents intact — and it can be installed as an app, in its own window. Markbeam
-          offers that once you have actually used it rather than on arrival, takes “not now” for
-          an answer, and the offer is always in the command palette if you change your mind.
+          the editor opens again without a connection, with your documents intact. You can also
+          install it as an app that opens in its own window.
         </p>
         <p>
-          What it does not do is fetch things you have never used. Syntax highlighting for a
-          language you have not opened before, or PDF export if you have never exported, both
-          need one online run first. That is a property of caching on use rather than
-          downloading several megabytes on the off chance.
+          Anything you have never used needs one online run first, such as PDF export or syntax
+          highlighting for a language you have not opened before.
+        </p>
+
+        <h3>Is anything uploaded?</h3>
+        <p>
+          Not unless you ask for it. Documents and pasted images stay in your browser's local
+          storage. Your text is sent somewhere only when you save it to a GitHub or GitLab
+          repository, publish it as a Gist, or switch on automatic sync for a document you
+          already saved to a repository.
+        </p>
+        <p>
+          Opening the editor does download code: the app from this site, and its text editor
+          component from the jsDelivr network. Neither request contains your document.
         </p>
 
         <h3>Do you track me?</h3>
         <p>
-          No. There is no analytics tag, no cookie, no visitor identifier and no record of what
-          you write — the documents never leave your browser to begin with. Markbeam does
-          collect anonymous <em>speed</em> measurements: how long the page took to become
-          usable, and how much it shifted while loading. Those are timings, not visits, they
-          carry nothing that identifies you, and they are sent to this domain rather than to
-          anyone else. Watch the network panel if you would rather check than take our word.
+          No. There is no analytics tag, no cookie and no visitor identifier, and nobody is sent
+          what you write. Markbeam does collect anonymous speed measurements: how long the page
+          took to become usable, and how much it shifted while loading. They go to this domain
+          and carry nothing that identifies you. You can check this in your browser's network
+          panel.
         </p>
 
-        <h3>Can I use it on a phone?</h3>
+        <h3>Can I use Markbeam on a phone?</h3>
         <p>
-          Yes. Below roughly 900 pixels the two panes become tabs, so you switch between
-          writing and reading rather than splitting a narrow screen.
+          Yes. On screens up to 768 pixels wide the two panes become tabs, so you switch between
+          writing and reading instead of splitting a narrow screen.
         </p>
 
         <a class="cta" href="/">Start writing →</a>

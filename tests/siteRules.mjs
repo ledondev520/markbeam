@@ -58,6 +58,22 @@ const attributesOf = (tag) => {
 export const urlFor = (file) =>
   file === 'index.html' ? `${ORIGIN}/` : `${ORIGIN}/${file.replace(/\.html$/, '')}`;
 
+/** Each heading with the text that follows it, up to the next heading or the end of the block. */
+const sectionsOf = (markup) =>
+  [
+    ...markup.matchAll(
+      /<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>([\s\S]*?)(?=<h[1-6]\b|<a class="cta"|<\/main>|$)/gi
+    )
+  ].map(([, level, heading, body]) => ({
+    level: Number(level),
+    heading: textOf(heading),
+    body: textOf(body)
+  }));
+
+/** Every node of a page's structured data, whether it is one object or an `@graph`. */
+export const nodesOf = ({ schema }) =>
+  schema.flatMap(({ data }) => (data ? data['@graph'] || [data] : []));
+
 export const parsePage = (file, source) => {
   const html = withoutComments(source);
   const metas = [...html.matchAll(/<meta\b[^>]*>/gi)].map(([tag]) => attributesOf(tag));
@@ -81,6 +97,7 @@ export const parsePage = (file, source) => {
     headings: [...markup.matchAll(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/gi)].map(
       ([, level, inner]) => ({ level: Number(level), text: textOf(inner) })
     ),
+    sections: sectionsOf(markup),
     images: [...markup.matchAll(/<img\b[^>]*>/gi)].map(([tag]) => attributesOf(tag)),
     links: [...markup.matchAll(/<a\b[^>]*>/gi)]
       .map(([tag]) => attributesOf(tag).href)
@@ -230,6 +247,30 @@ export const RULES = {
       .filter(({ file }) => DEFINITION_FILES.includes(file))
       .filter(({ text }) => !text.includes(DEFINITION))
       .map(({ file }) => `${file} does not carry the definition`),
+
+  'FAQ markup says exactly what the page says': ({ pages }) =>
+    pages.flatMap((page) => {
+      const marked = nodesOf(page)
+        .filter((node) => [node['@type']].flat().includes('FAQPage'))
+        .flatMap((node) => node.mainEntity || []);
+      if (marked.length === 0) {
+        return [];
+      }
+      const problems = marked.flatMap(({ name, acceptedAnswer }) => {
+        const visible = page.sections.find(({ heading }) => heading === name);
+        if (!visible) {
+          return [`${page.file} marks up "${name}", which is not on the page`];
+        }
+        return visible.body === acceptedAnswer?.text
+          ? []
+          : [`${page.file} marks up a different answer to "${name}"`];
+      });
+      const names = new Set(marked.map(({ name }) => name));
+      const unmarked = page.sections
+        .filter(({ level, heading }) => level === 3 && heading.endsWith('?') && !names.has(heading))
+        .map(({ heading }) => `${page.file} shows "${heading}" without marking it up`);
+      return [...problems, ...unmarked];
+    }),
 
   'the deploy smoke test covers every indexable page': ({ pages, workflow }) => {
     const covered = new Set(

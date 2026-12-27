@@ -76,6 +76,8 @@ const BREAKS = {
   }),
   'the definition is identical wherever it appears': (site) =>
     edit(site, 'about.html', 'free, open source', 'free, open-source'),
+  'FAQ markup says exactly what the page says': (site) =>
+    edit(site, 'about.html', '"name": "Do you track me?"', '"name": "Do you track visitors?"'),
   'the deploy smoke test covers every indexable page': (site) => ({
     ...site,
     workflow: site.workflow.replaceAll('markdown-viewer', 'markdown-reader')
