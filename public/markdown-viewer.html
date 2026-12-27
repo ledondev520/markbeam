@@ -31,13 +31,17 @@
         <h1>Markdown viewer: open a <code>.md</code> file and read it</h1>
 
         <p class="lede">
-          A <code>.md</code> file is plain text with markup in it. A viewer turns that markup
-          into headings, tables, task lists and diagrams so you can read the document rather
-          than the syntax. Markbeam does that in the browser, without an account, and without
-          the file leaving your machine.
+          To read a <code>.md</code> file, drag it onto the Markbeam window. It opens formatted,
+          with headings, tables, task lists and diagrams in place of the markup. You need no
+          account and install nothing, and the file stays on your device.
         </p>
 
         <h2>Opening a file</h2>
+        <p>
+          Open <a href="/">the editor</a> in your browser and drag the <code>.md</code> file onto
+          the window. The formatted document appears on the right at once. The file picker and
+          pasting work too:
+        </p>
         <ol class="steps">
           <li><strong>Drag the file onto the window.</strong> Drop it anywhere on the page.</li>
           <li>
@@ -57,6 +61,10 @@
         </p>
 
         <h2>What it renders</h2>
+        <p>
+          Markbeam renders GitHub-Flavored Markdown, Mermaid diagrams, LaTeX maths, callouts and
+          code with syntax highlighting. In full:
+        </p>
         <ul>
           <li>GitHub-Flavored Markdown: tables, task lists, footnotes, strikethrough,
             autolinks — with a stricter CommonMark mode if you want it.</li>
@@ -70,18 +78,22 @@
 
         <h2>Where the file goes: nowhere</h2>
         <p>
-          Reading happens in the page. The file is parsed by JavaScript already running in your
-          browser, and the text is kept in that browser's local storage so it is still there
-          when you come back. There is no upload step and no server copy — you can confirm that
-          in the network panel, which stays silent while you open and read.
+          The file stays in your browser. Code already running in the page reads and formats it,
+          and the text is kept in that browser's local storage so it is there when you come back.
+          Opening a file does not send its contents anywhere, and you can check that in the
+          browser's network panel.
         </p>
         <p>
-          Two consequences worth knowing. Clearing site data for this domain deletes the
-          documents, because that storage <em>is</em> the storage. And a document is capped at
-          1&nbsp;MiB, which matters only if you paste large images into it.
+          Two limits follow from that. Clearing the site data for this domain deletes your
+          documents. A document can hold at most 1&nbsp;MiB, which matters mainly if you paste
+          large images into it.
         </p>
 
         <h2>Reading a long document</h2>
+        <p>
+          Use the outline to jump between headings, search to find a word, and synced scrolling to
+          keep the source beside the text you are reading.
+        </p>
         <ul>
           <li><strong>Outline</strong> — <code>Ctrl</code>+<code>K</code> →
             <em>Document outline</em> lists every heading and jumps to it.</li>
@@ -94,8 +106,11 @@
 
         <h2>Taking it further</h2>
         <p>
-          Once a document is open you can
-          <a href="/markdown-to-pdf">export it as a PDF</a>, present it as
+          An open document can be exported, presented or saved to a repository without converting
+          it first.
+        </p>
+        <p>
+          You can <a href="/markdown-to-pdf">export it as a PDF</a>, present it as
           <a href="/markdown-slides">slides</a>, copy it as HTML with its table styling intact,
           or save it to a GitHub or GitLab repository you connect yourself. Everything is in the
           command palette on <code>Ctrl</code>+<code>K</code>.

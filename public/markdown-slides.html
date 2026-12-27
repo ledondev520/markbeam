@@ -29,12 +29,16 @@
         <h1>Slides from a Markdown file, in the browser</h1>
 
         <p class="lede">
-          A deck is a document with breaks in it. Write the talk as Markdown, separate the
-          slides with three dashes, and present it full-screen — or hand it over as a PDF, one
-          landscape page per slide.
+          To make slides from a Markdown file, put three dashes on a line of their own between
+          slides, with a blank line above them. Then present the deck full-screen from the
+          browser, or export it as a PDF with one landscape page per slide.
         </p>
 
         <h2>Writing the deck</h2>
+        <p>
+          Write each slide as normal Markdown and separate slides with <code>---</code>, like
+          this:
+        </p>
         <pre><code># The problem
 
 Nobody reads a 40-page document.
@@ -46,13 +50,16 @@ Nobody reads a 40-page document.
 - One idea per slide
 - Diagrams where words get long</code></pre>
         <p>
-          Anything Markdown does works on a slide: lists, tables, code with syntax
-          highlighting, images, maths, and <a href="/mermaid-diagrams">Mermaid diagrams</a>. The
-          slide shows exactly what the preview showed, because it is the rendered preview — the
-          nodes are cloned rather than re-rendered, so nothing can drift between the two.
+          Lists, tables, code with syntax highlighting, images, maths and <a
+          href="/mermaid-diagrams">Mermaid diagrams</a> all work on a slide. Each slide is a copy
+          of the preview, so it looks the same as it did while you were writing.
         </p>
 
         <h2>Presenting</h2>
+        <p>
+          Press <code>Ctrl</code>+<code>K</code>, choose <em>Present slides…</em>, and move with
+          the arrow keys:
+        </p>
         <ol class="steps">
           <li><code>Ctrl</code>+<code>K</code> → <em>Present slides…</em></li>
           <li><code>→</code>, <code>Space</code> or <code>Page Down</code> to advance;
@@ -61,28 +68,23 @@ Nobody reads a 40-page document.
           <li><code>Esc</code> leaves, and the cursor goes back where it was.</li>
         </ol>
         <p>
-          The overlay asks for full screen and carries on without it if the browser refuses —
-          a deck that fills the window is still a deck. One slide is on screen at a time, at a
-          readable width rather than stretched across a wide monitor.
+          Markbeam asks the browser for full screen. If the browser refuses, the deck fills the
+          window instead.
         </p>
 
         <h2>Exporting the deck</h2>
         <p>
-          <em>Export</em> in the toolbar → <em>Slides as PDF</em> gives one landscape
-          A4 page per slide. Each slide is fitted to the page by aspect ratio and centred, so a
-          two-line slide is not blown up to fill the sheet and a long one is not cut off at the
-          bottom. Like the <a href="/markdown-to-pdf">document export</a>, it renders locally
-          and forces light colours so the file is printable.
+          Click <em>Export</em> and choose <em>Slides as PDF</em>. You get one landscape A4 page
+          per slide, always in light colours, and each slide is scaled to fit its page. As with
+          the <a href="/markdown-to-pdf">document export</a>, your browser makes the file and the
+          pages are images.
         </p>
 
-        <h2>Why the split is on rendered rules, not on the text</h2>
+        <h2>When three dashes do not start a slide</h2>
         <p>
-          Three dashes in Markdown are not always a slide break. They also underline a setext
-          heading, fence YAML front matter, and mean nothing at all inside a code block.
-          Splitting the source text would break all three. Markbeam splits on the horizontal
-          rules the renderer actually produced, so a <code>---</code> inside a fenced block
-          stays part of your code sample — which is exactly what you would expect, and exactly
-          what the obvious implementation gets wrong.
+          Three dashes start a new slide only where Markdown draws a horizontal line. Inside a
+          code block they stay part of the code, and directly under a line of text they turn that
+          line into a heading. Leave a blank line above the dashes to be sure of a new slide.
         </p>
 
         <a class="cta" href="/">Write a deck →</a>
