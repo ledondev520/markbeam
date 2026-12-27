@@ -19,8 +19,16 @@ const loadSite = async () => {
   for (const name of names) {
     sources.set(name, await readFile(`public/${name}`, 'utf8'));
   }
+  // Width and height sit at a fixed place in a PNG header, so no image library is needed.
+  const imageSizes = {};
+  for (const name of files.filter((entry) => entry.endsWith('.png'))) {
+    const bytes = await readFile(`public/${name}`);
+    imageSizes[name.replaceAll('\\', '/')] = `${bytes.readUInt32BE(16)}x${bytes.readUInt32BE(20)}`;
+  }
+
   return {
     sources,
+    imageSizes,
     files: new Set(files.map((name) => name.replaceAll('\\', '/'))),
     sitemap: await readFile('public/sitemap.xml', 'utf8'),
     workflow: await readFile('.github/workflows/ci.yml', 'utf8'),
@@ -98,6 +106,8 @@ const BREAKS = {
     edit(site, PAGE, '<li><a href="/guides">Guides</a></li>', ''),
   'guides show an author and the dates in their markup': (site) =>
     edit(site, PAGE, '31 August 2026', '1 August 2026'),
+  'social cards are complete on every page': (site) =>
+    edit(site, PAGE, 'property="og:image:height" content="630"', 'property="og:image:height" content="600"'),
   'the deploy smoke test covers every indexable page': (site) => ({
     ...site,
     workflow: site.workflow.replaceAll('markdown-viewer', 'markdown-reader')

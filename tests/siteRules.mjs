@@ -402,6 +402,23 @@ export const RULES = {
       ];
     }),
 
+  'social cards are complete on every page': ({ pages, imageSizes }) =>
+    pages
+      .filter(({ file }) => !NOINDEX_FILES.has(file))
+      .flatMap(({ file, meta }) => {
+        const size = imageSizes[internalPath(meta('og:image') || '')?.slice(1)];
+        return [
+          ...['og:site_name', 'og:image:alt'].filter((key) => !meta(key)).map((key) => `${file} has no ${key}`),
+          ...(meta('twitter:card') === 'summary_large_image' ? [] : [`${file} has no large card`]),
+          ...['title', 'description', 'image']
+            .filter((key) => !meta(`twitter:${key}`) || meta(`twitter:${key}`) !== meta(`og:${key}`))
+            .map((key) => `${file}: twitter:${key} differs from og:${key}`),
+          ...(size === '1200x630' && `${meta('og:image:width')}x${meta('og:image:height')}` === size
+            ? []
+            : [`${file}: the image is ${size}, the tags say ${meta('og:image:width')}x${meta('og:image:height')}`])
+        ];
+      }),
+
   'the deploy smoke test covers every indexable page': ({ pages, workflow }) => {
     const covered = new Set(
       [...workflow.matchAll(/^\s*paths="([^"]*)"/gm)].flatMap(([, list]) => list.split(/\s+/))
