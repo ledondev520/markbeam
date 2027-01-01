@@ -18,6 +18,9 @@
 
 const API = 'https://api.github.com';
 
+/** Encode each repository path segment while keeping separators intact. */
+export const encodePath = (path) => String(path || '').split('/').map(encodeURIComponent).join('/');
+
 /** `octocat/notes` → `{ owner, repo }`, or null when it is not that shape. */
 export const parseRepo = (value) => {
   const match = /^\s*([\w.-]+)\s*\/\s*([\w.-]+?)(?:\.git)?\s*$/.exec(String(value || ''));
@@ -140,7 +143,7 @@ export const listMarkdown = async (token, { owner, repo }) => {
 };
 
 export const readFile = async (token, { owner, repo }, path) => {
-  const result = await request(token, `/repos/${owner}/${repo}/contents/${encodeURI(path)}`);
+  const result = await request(token, `/repos/${owner}/${repo}/contents/${encodePath(path)}`);
   if (!result.ok) {
     return result;
   }
@@ -177,7 +180,7 @@ export const writeFile = async (token, target, path, text, message) => {
   }
 
   const { owner, repo } = target;
-  return request(token, `/repos/${owner}/${repo}/contents/${encodeURI(path)}`, {
+  return request(token, `/repos/${owner}/${repo}/contents/${encodePath(path)}`, {
     method: 'PUT',
     body: {
       message: message || `Update ${path} from Markbeam`,
